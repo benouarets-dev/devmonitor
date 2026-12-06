@@ -1,0 +1,97 @@
+---
+name: devmonitor
+description: Set up, check or remove devmonitor, the Python engine that streams Claude Code session, subagent and todo activity into the opngw dashboard (~/Projects/opngw-dashboard, data/tasks.d). Use when the user asks to install devmonitor as a hook, to start or stop its engine, to see why the dashboard shows no or stale sessions, or to report a task to the dashboard by hand.
+---
+
+# devmonitor
+
+devmonitor lives in `~/Projects/devmonitor` (Python 3.11+, standard library only).
+It has two parts:
+
+- **Hook** (`devmonitor hook`): Claude Code calls it on every hook event with the
+  event JSON on stdin. It updates that session's state in
+  `~/.local/state/devmonitor/sessions/` and rewrites the session's task file
+  `claude-<project>-<id8>.json` in the dashboard's `data/tasks.d/` at once.
+  It never prints and always exits 0, and it logs errors to
+  `~/.local/state/devmonitor/hook.log`.
+- **Engine** (`devmonitor run`): a loop (every 2 s) that adds what needs a clock:
+  "no event for N min" notes, finished subagents expiring, ended sessions (after
+  15 min) and stale ones (6 h without an event) leaving the dashboard, and
+  cleanup of orphaned `claude-*` files that carry `"generator": "devmonitor"`.
+  It never touches other task files.
+
+Run everything through the wrapper `~/Projects/devmonitor/bin/devmonitor`. It needs no
+install. `~/.local/bin` may not hold a link to it.
+
+## What the dashboard shows per session
+
+| Task | State |
+| --- | --- |
+| Session (latest prompt as title) | `running` during a turn (note: current tool), `blocked` on a permission prompt or a failed turn, `done` when the turn has finished or the session has ended |
+| `Agent: <description>` per subagent | `running` until SubagentStop, then `done` for 1 h |
+| TodoWrite / TaskCreate / TaskUpdate items | pending → `queued`, in_progress → `running`, completed → `done` |
+
+## Set it up as a hook
+
+Do these steps in order. Ask the user before step 3, because it edits their global Claude Code settings.
+
+1. Run the gate: `~/Projects/devmonitor/scripts/check.sh`. It must print `check: ok`.
+2. Preview the hooks: `~/Projects/devmonitor/bin/devmonitor install hooks --dry-run`.
+3. Install the hooks: `~/Projects/devmonitor/bin/devmonitor install hooks`.
+   - This edits `~/.claude/settings.json`. Pass `--settings <path>` to edit a project's
+     `.claude/settings.json` instead.
+   - It adds one entry per event (SessionStart, UserPromptSubmit, Pre/PostToolUse,
+     PostToolUseFailure, PermissionRequest, Notification, Stop, StopFailure,
+     SubagentStart/Stop, SessionEnd).
+   - Hooks that belong to other tools stay as they are. Running it again replaces the
+     old devmonitor entries instead of adding duplicates.
+   - It saves a backup as `settings.json.devmonitor-bak`.
+4. Install the engine as a systemd user service:
+   `~/Projects/devmonitor/bin/devmonitor install service --enable`.
+   For a single foreground run, use `devmonitor run` instead.
+5. Optionally link this skill globally: `devmonitor install skill`. This creates the
+   symlink `~/.claude/skills/devmonitor`.
+6. Verify the setup:
+   - Run `devmonitor status`. The engine should show as running, and the current
+     session should appear after its next event.
+   - Open the dashboard's Tasks page (dashboard on :8790).
+
+Hooks take effect in sessions that start after the install. A running session may need
+`/hooks` or a restart.
+
+## Check and troubleshoot
+
+- Run `devmonitor status`. It shows the engine pid, its last tick and every session with
+  phase, idle minutes and current activity. Add `--json` for the full state.
+- **No session files:** check that the hooks are in settings.json
+  (`grep -c "devmonitor hook" ~/.claude/settings.json` should print 12). Also check that
+  `tasks dir` in `status` exists.
+- **Errors:** run `tail ~/.local/state/devmonitor/hook.log`.
+- **Engine not running:** run `systemctl --user status devmonitor` and
+  `journalctl --user -u devmonitor -n 50`.
+- **Wrong dashboard path:** set `tasks_dir` in `~/.config/devmonitor/config.toml` or the
+  env var `DEVMONITOR_TASKS_DIR`. Other keys are `interval`, `quiet_after_min`,
+  `stale_after_h`, `keep_ended_min`, `keep_agents_min` and `prefix`.
+
+## Report a task by hand
+
+This command does the same as the dashboard's `pnpm task`. It works for scripts and
+for sessions without hooks:
+
+```bash
+devmonitor task <owner> "<title>" running|blocked|queued|done ["note"] [--estimate 30]
+devmonitor task <owner> "<title>" --remove
+devmonitor task <owner> --clear
+```
+
+## Remove
+
+Run `devmonitor uninstall hooks`, `devmonitor uninstall service` and
+`devmonitor uninstall skill`, or `devmonitor uninstall all` for all three.
+Removing the hooks leaves every other hook in place.
+
+## Changing devmonitor
+
+- Keep it standard library only. The hook has to start in about 40 ms.
+- Add tests in `tests/` for every change and run `scripts/check.sh` before committing.
+- Update this skill in the same commit as any change to commands, events or task mapping.

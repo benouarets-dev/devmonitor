@@ -1,0 +1,67 @@
+# devmonitor
+
+Streams Claude Code activity into the opngw dashboard
+(`~/Projects/opngw-dashboard`). Every session, subagent and todo item shows up as a
+task in `data/tasks.d/` and updates while you work. The dashboard re-reads that folder
+every 15 s.
+
+Python 3.11+, standard library only, nothing to install.
+
+```
+Claude Code ──hook event (stdin JSON)──▶ devmonitor hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json
+                                                         └─▶ data/tasks.d/claude-<project>-<id8>.json
+devmonitor run (every 2 s) ── quiet notes, expiry, cleanup ──▶ data/tasks.d/
+```
+
+## Quick start
+
+```bash
+bin/devmonitor install hooks --dry-run      # preview
+bin/devmonitor install hooks                # ~/.claude/settings.json, keeps foreign hooks, writes a backup
+bin/devmonitor install service --enable     # engine as systemd user service
+bin/devmonitor install skill                # ~/.claude/skills/devmonitor -> skills/devmonitor
+bin/devmonitor status
+```
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `hook` | Handles one hook event. Never prints, always exits 0, logs errors to `~/.local/state/devmonitor/hook.log` |
+| `run [--once] [--interval S]` | Runs the engine loop |
+| `status [--json]` | Shows the engine heartbeat and all sessions |
+| `task <owner> <title> <state> [note]` | Writes a manual task report (same format as the dashboard's `pnpm task`) |
+| `install` / `uninstall hooks\|skill\|service\|all` | Wires devmonitor into Claude Code, or removes it |
+
+## Mapping
+
+- **Session task.** The title is the latest prompt.
+  - `running` while Claude works. The note is the current tool, e.g. `Bash: cargo test`, plus "no event for N min" when it goes quiet.
+  - `blocked` on a permission prompt or a failed turn.
+  - `done` when the turn has finished or the session has ended.
+- **Subagents.** Each one appears as `Agent: <description>`, running until SubagentStop. It stays visible for 1 h after it finishes.
+- **TodoWrite and TaskCreate/TaskUpdate items.** pending → queued, in_progress → running, completed → done.
+- **Expiry.** Ended sessions disappear after 15 min. Sessions without an event for 6 h disappear too.
+- **Cleanup.** devmonitor only deletes `claude-*` files that it generated itself.
+
+## Configuration
+
+The config file is `~/.config/devmonitor/config.toml`. Every key is optional:
+
+```toml
+tasks_dir = "~/Projects/opngw-dashboard/data/tasks.d"
+interval = 2
+quiet_after_min = 10
+stale_after_h = 6
+keep_ended_min = 15
+keep_agents_min = 60
+prefix = "claude-"
+```
+
+The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR` and
+`DEVMONITOR_CONFIG` override the config file.
+
+## Development
+
+`scripts/check.sh` is the only gate. Update `skills/devmonitor/SKILL.md` in the same
+commit as any behaviour change.

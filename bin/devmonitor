@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Runs devmonitor straight from this checkout, no install needed.
+here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 -m devmonitor "$@"
