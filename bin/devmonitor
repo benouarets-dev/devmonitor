@@ -13,4 +13,4 @@ if [ -z "$py" ]; then
   conf="${DEVMONITOR_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/devmonitor/config.toml}"
   [ -f "$conf" ] && py="$(sed -n 's/^python *= *"\(.*\)" *$/\1/p' "$conf" | head -1)"
 fi
-exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" "${py:-python3}" -m devmonitor "$@"
+exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" "${py:-python3}" -P -m devmonitor "$@"
