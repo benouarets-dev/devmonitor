@@ -220,6 +220,8 @@ rm -rf ~/.local/state/devmonitor            # optional: state and usage offsets
 - **Docs:** update `skills/devmonitor/SKILL.md` and this README in the same commit as any
   change to behaviour.
 - **File contract:** check changes with the dashboard maintainers first.
+- **Branches:** changes land through feature branches with fast-forward merges. See
+  `CLAUDE.md`.
 
 ## License
 

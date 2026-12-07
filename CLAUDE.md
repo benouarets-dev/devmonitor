@@ -23,6 +23,20 @@
 - **Docs in the same commit.** Update README.md and SKILL.md together with any change to
   behaviour.
 - **Language.** Everything in the repo is in English.
-- **Commits.** Commit and push every green step on `main` (pull --rebase first).
+- **Branches, never directly on `main`:**
+  - Work on `<session>/<type>/<topic>`, where type is feat, fix, docs, chore, refactor or
+    test, for example `devmonitor/fix/stuck-running`.
+  - Use your own worktree:
+    `git -C ~/Projects/devmonitor worktree add -b <branch> ~/.cache/<session>/wt/devmonitor origin/main`.
+    Never use the shared checkout and never /tmp.
+  - Commit each green step and push the branch right after.
+  - Merge when green:
+    1. `git fetch origin && git rebase origin/main`;
+    2. `scripts/check.sh`;
+    3. `git push origin <branch>:main` (fast-forward only, no merge commits, no PRs);
+    4. delete the branch on origin and locally, and remove the worktree;
+    5. `git -C ~/Projects/devmonitor pull --ff-only`.
+  - Tell opngw-ceo the branch name before you start and the hashes after the merge.
+  - No AI attribution in commits.
 - **Restart the engine** after code changes: `systemctl --user restart devmonitor`.
   Hooks load the new code on their own with the next event.
