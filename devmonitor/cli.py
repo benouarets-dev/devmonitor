@@ -339,6 +339,14 @@ def cmd_remote(cfg, args) -> int:
     return 0
 
 
+def cmd_update(cfg, args) -> int:
+    from devmonitor import update
+
+    if args.post:
+        return update.post(cfg, args.post)
+    return update.pull(check_only=args.check, force=args.force)
+
+
 def cmd_msg(cfg, args) -> int:
     from devmonitor import mail
 
@@ -407,6 +415,11 @@ def build_parser() -> argparse.ArgumentParser:
     ms.add_argument("--session", help="inbox: session id (default: this session)")
     ms.add_argument("--peek", action="store_true", help="inbox: do not consume")
 
+    up = sub.add_parser("update", help="pull the newest devmonitor and apply it (hooks, service, engine restart)")
+    up.add_argument("--check", action="store_true", help="only report whether an update is available")
+    up.add_argument("--force", action="store_true", help="re-apply even when already up to date")
+    up.add_argument("--post", metavar="OLD", help=argparse.SUPPRESS)
+
     sub.add_parser("sync", help="install per-project hooks into new repos and worktrees under project_roots")
 
     for name, fn_help in (("install", "install into Claude Code"), ("uninstall", "remove from Claude Code")):
@@ -437,6 +450,7 @@ COMMANDS = {
     "sync": cmd_sync,
     "remote": cmd_remote,
     "msg": cmd_msg,
+    "update": cmd_update,
     "install": cmd_install,
     "uninstall": cmd_uninstall,
 }

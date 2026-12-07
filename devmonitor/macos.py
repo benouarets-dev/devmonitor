@@ -57,10 +57,16 @@ def build_app(app: Path | None = None, compile: bool = True) -> Path:
     """Writes the bundle, compiles the launcher and signs it ad hoc. Returns the launcher path.
     Raises RuntimeError when no C compiler is available (xcode-select --install)."""
     app = app or app_dir()
+    exe = launcher_path(app)
+    stamp = _stamp()
+    stamp_file = app.parent / f"{app.name}.stamp"
+    if compile and exe.exists() and stamp_file.exists() and stamp_file.read_text() == stamp \
+            and subprocess.run(["codesign", "--verify", str(app)], capture_output=True).returncode == 0:
+        # Unchanged: keep the signed bundle, or macOS would ask for Local Network again.
+        return exe
     contents = app / "Contents"
     (contents / "MacOS").mkdir(parents=True, exist_ok=True)
     (contents / "Info.plist").write_text(INFO_PLIST.format(bundle_id=BUNDLE_ID, executable=EXECUTABLE))
-    exe = launcher_path(app)
     if not compile:
         return exe
     cc = subprocess.run(["xcrun", "--find", "clang"], capture_output=True, text=True)
@@ -72,7 +78,16 @@ def build_app(app: Path | None = None, compile: bool = True) -> Path:
                            "xcode-select --install") from None
     subprocess.run(["codesign", "--force", "--sign", "-", "--identifier", BUNDLE_ID, str(app)],
                    check=True, capture_output=True)
+    stamp_file.write_text(stamp)
     return exe
+
+
+def _stamp() -> str:
+    import hashlib
+
+    h = hashlib.sha256(LAUNCHER_SRC.read_bytes())
+    h.update(INFO_PLIST.encode() + BUNDLE_ID.encode())
+    return h.hexdigest()
 
 
 def blocked_by_local_network(error: str | None) -> bool:
