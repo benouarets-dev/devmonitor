@@ -1,0 +1,418 @@
+{
+ "kind": "events",
+ "initial": {
+  "session_id": "abcdef1234"
+ },
+ "steps": [
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "long build"
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1800000000000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "WebFetch",
+    "tool_use_id": "w1",
+    "tool_input": {
+     "url": "https://x/?k=SECRET"
+    }
+   },
+   "now": "2026-12-07T10:01:00+01:00",
+   "now_ms": 1800000060000
+  }
+ ],
+ "after": [
+  {
+   "step": 0,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "UserPromptSubmit",
+    "agents": {},
+    "prompt": "long build",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000000000
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "long build",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "thinking",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [],
+    "usage": null
+   }
+  },
+  {
+   "step": 1,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:01:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "prompt": "long build",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "WebFetch",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000060000,
+    "tool_calls": [
+     {
+      "id": "w1",
+      "tool": "WebFetch",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "WebFetch"
+     }
+    ],
+    "tool_seq": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "long build",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "running",
+      "note": "WebFetch",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "w1",
+      "tool": "WebFetch",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "WebFetch"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "renders": [
+  {
+   "now": "2026-12-07T10:01:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "long build",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "running",
+      "note": "WebFetch",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "w1",
+      "tool": "WebFetch",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "WebFetch"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "now": "2026-12-07T10:12:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "long build",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "running",
+      "note": "WebFetch · no event for 11 min",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "w1",
+      "tool": "WebFetch",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "WebFetch"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "now": "2026-12-07T10:25:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "long build",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "running",
+      "note": "WebFetch · no event for 24 min",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "w1",
+      "tool": "WebFetch",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "WebFetch"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "now": "2026-12-07T13:20:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "long build",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "running",
+      "note": "WebFetch · no event for 3 h",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "w1",
+      "tool": "WebFetch",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "WebFetch"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "now": "2026-12-08T12:00:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "long build",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "running",
+      "note": "WebFetch · no event for 25 h",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "long build",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "w1",
+      "tool": "WebFetch",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "WebFetch"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "prune": null,
+ "transcripts": null,
+ "usage_summary": null
+}

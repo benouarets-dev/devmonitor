@@ -1,0 +1,213 @@
+{
+ "kind": "events",
+ "initial": {
+  "session_id": "abcdef1234",
+  "agents": {
+   "a9": {
+    "title": "t",
+    "state": "running",
+    "started": "2026-12-07T10:00:00+01:00",
+    "transcript_path": "{TMP}/a9.jsonl"
+   }
+  }
+ },
+ "steps": [
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "count",
+    "transcript_path": "{TMP}/sess.jsonl"
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1800000000000
+  }
+ ],
+ "after": [
+  {
+   "step": 0,
+   "session": {
+    "session_id": "abcdef1234",
+    "agents": {
+     "a9": {
+      "title": "t",
+      "state": "running",
+      "started": "2026-12-07T10:00:00+01:00",
+      "transcript_path": "{TMP}/a9.jsonl"
+     }
+    },
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "UserPromptSubmit",
+    "transcript_path": "{TMP}/sess.jsonl",
+    "prompt": "count",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "count",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000000000
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "count",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "thinking",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: t",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a9",
+      "parent_agent_id": null,
+      "model": null,
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "count",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [],
+    "usage": null
+   }
+  }
+ ],
+ "renders": [
+  {
+   "now": "2026-12-07T10:01:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "count",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "thinking",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: t",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a9",
+      "parent_agent_id": null,
+      "model": null,
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "count",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [],
+    "usage": {
+     "total": {
+      "input_tokens": 14,
+      "output_tokens": 14,
+      "cache_read_tokens": 100,
+      "cache_creation_tokens": 0
+     },
+     "models": [
+      {
+       "model": "haiku",
+       "input_tokens": 3,
+       "output_tokens": 4,
+       "cache_read_tokens": 0,
+       "cache_creation_tokens": 0
+      },
+      {
+       "model": "opus",
+       "input_tokens": 11,
+       "output_tokens": 10,
+       "cache_read_tokens": 100,
+       "cache_creation_tokens": 0
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "prune": null,
+ "transcripts": {
+  "sess.jsonl": "{\"type\": \"assistant\", \"message\": {\"id\": \"m1\", \"model\": \"opus\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}}}\n{\"type\": \"assistant\", \"message\": {\"id\": \"m1\", \"model\": \"opus\", \"usage\": {\"input_tokens\": 10, \"output_tokens\": 9, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}}}\n{\"type\": \"user\", \"message\": {\"content\": \"hi\"}}\n{\"type\": \"assistant\", \"message\": {\"id\": \"m2\", \"model\": \"opus\", \"usage\": {\"input_tokens\": 1, \"output_tokens\": 1, \"cache_read_input_tokens\": 100, \"cache_creation_input_tokens\": 0}}}\n{\"type\": \"assistant\", \"message\": {\"id\": \"syn\", \"model\": \"<synthetic>\", \"usage\": {\"input_tokens\": 5, \"output_tokens\": 5, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}}}\n{\"type\": \"assi",
+  "sess/subagents/agent-a1.jsonl": "{\"type\": \"assistant\", \"message\": {\"id\": \"s1\", \"model\": \"haiku\", \"usage\": {\"input_tokens\": 3, \"output_tokens\": 4, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}}}\n",
+  "a9.jsonl": "{\"type\": \"assistant\", \"message\": {\"id\": \"s9\", \"model\": \"sonnet\", \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0, \"cache_read_input_tokens\": 0, \"cache_creation_input_tokens\": 0}}}\n"
+ },
+ "usage_summary": {
+  "total": {
+   "input_tokens": 14,
+   "output_tokens": 14,
+   "cache_read_tokens": 100,
+   "cache_creation_tokens": 0
+  },
+  "models": [
+   {
+    "model": "haiku",
+    "input_tokens": 3,
+    "output_tokens": 4,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0
+   },
+   {
+    "model": "opus",
+    "input_tokens": 11,
+    "output_tokens": 10,
+    "cache_read_tokens": 100,
+    "cache_creation_tokens": 0
+   }
+  ]
+ }
+}

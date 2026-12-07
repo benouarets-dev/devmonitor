@@ -1,0 +1,1479 @@
+{
+ "kind": "events",
+ "initial": {
+  "session_id": "abcdef1234"
+ },
+ "steps": [
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "go"
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Read",
+    "tool_use_id": "r1",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1500
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_use_id": "r1",
+    "tool_input": {
+     "file_path": "/x"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1200
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUseFailure",
+    "tool_name": "Bash",
+    "tool_use_id": "b2",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1600
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_use_id": "b2",
+    "tool_input": {
+     "description": "x"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1550
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "Stop"
+   },
+   "now": "2026-12-07T10:01:00+01:00",
+   "now_ms": 2000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Bash",
+    "tool_use_id": "b9",
+    "tool_input": {
+     "description": "late"
+    }
+   },
+   "now": "2026-12-07T10:01:00+01:00",
+   "now_ms": 1900
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "again"
+   },
+   "now": "2026-12-07T10:02:00+01:00",
+   "now_ms": 3000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_use_id": "r2",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:02:00+01:00",
+   "now_ms": 3200
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PermissionRequest",
+    "tool_name": "Read",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:02:00+01:00",
+   "now_ms": 3100
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Read",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:02:00+01:00",
+   "now_ms": 3300
+  }
+ ],
+ "after": [
+  {
+   "step": 0,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "UserPromptSubmit",
+    "agents": {},
+    "prompt": "go",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1000
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "go",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "thinking",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [],
+    "usage": null
+   }
+  },
+  {
+   "step": 1,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "PostToolUse",
+    "agents": {},
+    "prompt": "go",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1500,
+    "tools": 1,
+    "early_done": {
+     "r1": {
+      "failed": false,
+      "ms": 1500,
+      "error": "tool failed"
+     }
+    }
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "go",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "thinking · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [],
+    "usage": null
+   }
+  },
+  {
+   "step": 2,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "prompt": "go",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1500,
+    "tools": 1,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     }
+    ],
+    "tool_seq": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "go",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "thinking · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 3,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "PostToolUseFailure",
+    "agents": {},
+    "prompt": "go",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Bash (failed)",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "event_ms": 1600,
+    "tools": 2,
+    "early_done": {
+     "b2": {
+      "failed": true,
+      "ms": 1600,
+      "error": "tool failed"
+     }
+    },
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     }
+    ],
+    "tool_seq": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "go",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "Bash (failed) · 2 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 4,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "prompt": "go",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Bash (failed)",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "event_ms": 1600,
+    "tools": 2,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1550,
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     }
+    ],
+    "tool_seq": 2
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "go",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "Bash (failed) · 2 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 5,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "idle",
+    "last_event": "2026-12-07T10:01:00+01:00",
+    "last_hook": "Stop",
+    "agents": {},
+    "prompt": "go",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "event_ms": 2000,
+    "tools": 2,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1550,
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     }
+    ],
+    "tool_seq": 2
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "go",
+      "kind": "session",
+      "phase": "idle",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "done",
+      "note": "turn finished · waiting for the next prompt · 2 tool calls"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 6,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "idle",
+    "last_event": "2026-12-07T10:01:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "prompt": "go",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "event_ms": 2000,
+    "tools": 2,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1550,
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1900,
+      "duration_ms": null,
+      "summary": "late"
+     }
+    ],
+    "tool_seq": 3
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "go",
+      "kind": "session",
+      "phase": "idle",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "done",
+      "note": "turn finished · waiting for the next prompt · 2 tool calls"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "late"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 7,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:02:00+01:00",
+    "last_hook": "UserPromptSubmit",
+    "agents": {},
+    "prompt": "again",
+    "turn_started": "2026-12-07T10:02:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 2,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 3000,
+    "tools": 2,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1550,
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1900,
+      "duration_ms": null,
+      "summary": "late"
+     }
+    ],
+    "tool_seq": 3
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:02:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "again",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "state": "running",
+      "note": "thinking · 2 tool calls",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "late"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 8,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:02:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "prompt": "again",
+    "turn_started": "2026-12-07T10:02:00+01:00",
+    "waiting_reason": null,
+    "activity": "Read",
+    "run_seq": 2,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 3200,
+    "tools": 2,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1550,
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1900,
+      "duration_ms": null,
+      "summary": "late"
+     },
+     {
+      "id": "r2",
+      "tool": "Read",
+      "status": "running",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "started_ms": 3200,
+      "duration_ms": null,
+      "summary": "Read"
+     }
+    ],
+    "tool_seq": 4
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:02:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "again",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "state": "running",
+      "note": "Read · 2 tool calls",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "late"
+     },
+     {
+      "id": "r2",
+      "tool": "Read",
+      "status": "running",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "duration_ms": null,
+      "summary": "Read"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 9,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:02:00+01:00",
+    "last_hook": "PermissionRequest",
+    "agents": {},
+    "prompt": "again",
+    "turn_started": "2026-12-07T10:02:00+01:00",
+    "waiting_reason": null,
+    "activity": "Read",
+    "run_seq": 2,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 3200,
+    "tools": 2,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1550,
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1900,
+      "duration_ms": null,
+      "summary": "late"
+     },
+     {
+      "id": "r2",
+      "tool": "Read",
+      "status": "running",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "started_ms": 3200,
+      "duration_ms": null,
+      "summary": "Read"
+     }
+    ],
+    "tool_seq": 4
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:02:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "again",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "state": "running",
+      "note": "Read · 2 tool calls",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "late"
+     },
+     {
+      "id": "r2",
+      "tool": "Read",
+      "status": "running",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "duration_ms": null,
+      "summary": "Read"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 10,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:02:00+01:00",
+    "last_hook": "PostToolUse",
+    "agents": {},
+    "prompt": "again",
+    "turn_started": "2026-12-07T10:02:00+01:00",
+    "waiting_reason": null,
+    "activity": "Read",
+    "run_seq": 2,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 3300,
+    "tools": 3,
+    "early_done": {},
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1200,
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 1550,
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1900,
+      "duration_ms": null,
+      "summary": "late"
+     },
+     {
+      "id": "r2",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "started_ms": 3200,
+      "duration_ms": 100,
+      "summary": "Read"
+     }
+    ],
+    "tool_seq": 4
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:02:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "again",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "state": "running",
+      "note": "Read · 3 tool calls",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "late"
+     },
+     {
+      "id": "r2",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "duration_ms": 100,
+      "summary": "Read"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "renders": [
+  {
+   "now": "2026-12-07T10:03:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:02:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "again",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "state": "running",
+      "note": "Read · 3 tool calls",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "success",
+      "summary": "go",
+      "tool_calls": 2
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "again",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "r1",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 300,
+      "summary": "/x"
+     },
+     {
+      "id": "b2",
+      "tool": "Bash",
+      "status": "error",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": 50,
+      "summary": "x",
+      "error": "tool failed"
+     },
+     {
+      "id": "b9",
+      "tool": "Bash",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "late"
+     },
+     {
+      "id": "r2",
+      "tool": "Read",
+      "status": "success",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "duration_ms": 100,
+      "summary": "Read"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "prune": null,
+ "transcripts": null,
+ "usage_summary": null
+}

@@ -1,0 +1,4858 @@
+{
+ "kind": "events",
+ "initial": {
+  "session_id": "abcdef1234"
+ },
+ "steps": [
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g0",
+    "tool_input": {
+     "pattern": "p0"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 0
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g1",
+    "tool_input": {
+     "pattern": "p1"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g2",
+    "tool_input": {
+     "pattern": "p2"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 2
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g3",
+    "tool_input": {
+     "pattern": "p3"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 3
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g4",
+    "tool_input": {
+     "pattern": "p4"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 4
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g5",
+    "tool_input": {
+     "pattern": "p5"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 5
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g6",
+    "tool_input": {
+     "pattern": "p6"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 6
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g7",
+    "tool_input": {
+     "pattern": "p7"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 7
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g8",
+    "tool_input": {
+     "pattern": "p8"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 8
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g9",
+    "tool_input": {
+     "pattern": "p9"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 9
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g10",
+    "tool_input": {
+     "pattern": "p10"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 10
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g11",
+    "tool_input": {
+     "pattern": "p11"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 11
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g12",
+    "tool_input": {
+     "pattern": "p12"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 12
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g13",
+    "tool_input": {
+     "pattern": "p13"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 13
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "g14",
+    "tool_input": {
+     "pattern": "p14"
+    }
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 14
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x0",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 100
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x1",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 101
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x2",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 102
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x3",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 103
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x4",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 104
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x5",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 105
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x6",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 106
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x7",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 107
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x8",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 108
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x9",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 109
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x10",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 110
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x11",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 111
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x12",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 112
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x13",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 113
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x14",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 114
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x15",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 115
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x16",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 116
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x17",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 117
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x18",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 118
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x19",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 119
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x20",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 120
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x21",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 121
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x22",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 122
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x23",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 123
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Grep",
+    "tool_use_id": "x24",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 124
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p0"
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 200
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p1"
+   },
+   "now": "2026-12-07T10:00:06+01:00",
+   "now_ms": 201
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p2"
+   },
+   "now": "2026-12-07T10:00:12+01:00",
+   "now_ms": 202
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p3"
+   },
+   "now": "2026-12-07T10:00:18+01:00",
+   "now_ms": 203
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p4"
+   },
+   "now": "2026-12-07T10:00:24+01:00",
+   "now_ms": 204
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p5"
+   },
+   "now": "2026-12-07T10:00:30+01:00",
+   "now_ms": 205
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p6"
+   },
+   "now": "2026-12-07T10:00:36+01:00",
+   "now_ms": 206
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p7"
+   },
+   "now": "2026-12-07T10:00:42+01:00",
+   "now_ms": 207
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p8"
+   },
+   "now": "2026-12-07T10:00:48+01:00",
+   "now_ms": 208
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p9"
+   },
+   "now": "2026-12-07T10:00:54+01:00",
+   "now_ms": 209
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p10"
+   },
+   "now": "2026-12-07T10:01:00+01:00",
+   "now_ms": 210
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p11"
+   },
+   "now": "2026-12-07T10:01:06+01:00",
+   "now_ms": 211
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p12"
+   },
+   "now": "2026-12-07T10:01:12+01:00",
+   "now_ms": 212
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p13"
+   },
+   "now": "2026-12-07T10:01:18+01:00",
+   "now_ms": 213
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p14"
+   },
+   "now": "2026-12-07T10:01:24+01:00",
+   "now_ms": 214
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p15"
+   },
+   "now": "2026-12-07T10:01:30+01:00",
+   "now_ms": 215
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p16"
+   },
+   "now": "2026-12-07T10:01:36+01:00",
+   "now_ms": 216
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p17"
+   },
+   "now": "2026-12-07T10:01:42+01:00",
+   "now_ms": 217
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p18"
+   },
+   "now": "2026-12-07T10:01:48+01:00",
+   "now_ms": 218
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p19"
+   },
+   "now": "2026-12-07T10:01:54+01:00",
+   "now_ms": 219
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p20"
+   },
+   "now": "2026-12-07T10:02:00+01:00",
+   "now_ms": 220
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p21"
+   },
+   "now": "2026-12-07T10:02:06+01:00",
+   "now_ms": 221
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p22"
+   },
+   "now": "2026-12-07T10:02:12+01:00",
+   "now_ms": 222
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p23"
+   },
+   "now": "2026-12-07T10:02:18+01:00",
+   "now_ms": 223
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p24"
+   },
+   "now": "2026-12-07T10:02:24+01:00",
+   "now_ms": 224
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p25"
+   },
+   "now": "2026-12-07T10:02:30+01:00",
+   "now_ms": 225
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p26"
+   },
+   "now": "2026-12-07T10:02:36+01:00",
+   "now_ms": 226
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p27"
+   },
+   "now": "2026-12-07T10:02:42+01:00",
+   "now_ms": 227
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p28"
+   },
+   "now": "2026-12-07T10:02:48+01:00",
+   "now_ms": 228
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p29"
+   },
+   "now": "2026-12-07T10:02:54+01:00",
+   "now_ms": 229
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p30"
+   },
+   "now": "2026-12-07T10:03:00+01:00",
+   "now_ms": 230
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p31"
+   },
+   "now": "2026-12-07T10:03:06+01:00",
+   "now_ms": 231
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p32"
+   },
+   "now": "2026-12-07T10:03:12+01:00",
+   "now_ms": 232
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p33"
+   },
+   "now": "2026-12-07T10:03:18+01:00",
+   "now_ms": 233
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p34"
+   },
+   "now": "2026-12-07T10:03:24+01:00",
+   "now_ms": 234
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p35"
+   },
+   "now": "2026-12-07T10:03:30+01:00",
+   "now_ms": 235
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p36"
+   },
+   "now": "2026-12-07T10:03:36+01:00",
+   "now_ms": 236
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p37"
+   },
+   "now": "2026-12-07T10:03:42+01:00",
+   "now_ms": 237
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p38"
+   },
+   "now": "2026-12-07T10:03:48+01:00",
+   "now_ms": 238
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p39"
+   },
+   "now": "2026-12-07T10:03:54+01:00",
+   "now_ms": 239
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p40"
+   },
+   "now": "2026-12-07T10:04:00+01:00",
+   "now_ms": 240
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p41"
+   },
+   "now": "2026-12-07T10:04:06+01:00",
+   "now_ms": 241
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p42"
+   },
+   "now": "2026-12-07T10:04:12+01:00",
+   "now_ms": 242
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p43"
+   },
+   "now": "2026-12-07T10:04:18+01:00",
+   "now_ms": 243
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p44"
+   },
+   "now": "2026-12-07T10:04:24+01:00",
+   "now_ms": 244
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p45"
+   },
+   "now": "2026-12-07T10:04:30+01:00",
+   "now_ms": 245
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p46"
+   },
+   "now": "2026-12-07T10:04:36+01:00",
+   "now_ms": 246
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p47"
+   },
+   "now": "2026-12-07T10:04:42+01:00",
+   "now_ms": 247
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p48"
+   },
+   "now": "2026-12-07T10:04:48+01:00",
+   "now_ms": 248
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p49"
+   },
+   "now": "2026-12-07T10:04:54+01:00",
+   "now_ms": 249
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p50"
+   },
+   "now": "2026-12-07T10:05:00+01:00",
+   "now_ms": 250
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p51"
+   },
+   "now": "2026-12-07T10:05:06+01:00",
+   "now_ms": 251
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p52"
+   },
+   "now": "2026-12-07T10:05:12+01:00",
+   "now_ms": 252
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p53"
+   },
+   "now": "2026-12-07T10:05:18+01:00",
+   "now_ms": 253
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "p54"
+   },
+   "now": "2026-12-07T10:05:24+01:00",
+   "now_ms": 254
+  }
+ ],
+ "after": [
+  {
+   "step": 0,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "tool_calls": [
+     {
+      "id": "g0",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 0,
+      "duration_ms": null,
+      "summary": "p0"
+     }
+    ],
+    "tool_seq": 1,
+    "waiting_reason": null,
+    "activity": "Grep p0",
+    "event_ms": 0
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "Claude session in proj",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "Grep p0",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [],
+    "tool_calls": [
+     {
+      "id": "g0",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p0"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 30,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "PostToolUse",
+    "agents": {},
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 5,
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 6,
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 7,
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 8,
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 9,
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 10,
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 11,
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 12,
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 13,
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 14,
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "tool_seq": 15,
+    "waiting_reason": null,
+    "activity": "Grep p14",
+    "event_ms": 115,
+    "tools": 16,
+    "early_done": {
+     "x0": {
+      "failed": false,
+      "ms": 100,
+      "error": "tool failed"
+     },
+     "x1": {
+      "failed": false,
+      "ms": 101,
+      "error": "tool failed"
+     },
+     "x2": {
+      "failed": false,
+      "ms": 102,
+      "error": "tool failed"
+     },
+     "x3": {
+      "failed": false,
+      "ms": 103,
+      "error": "tool failed"
+     },
+     "x4": {
+      "failed": false,
+      "ms": 104,
+      "error": "tool failed"
+     },
+     "x5": {
+      "failed": false,
+      "ms": 105,
+      "error": "tool failed"
+     },
+     "x6": {
+      "failed": false,
+      "ms": 106,
+      "error": "tool failed"
+     },
+     "x7": {
+      "failed": false,
+      "ms": 107,
+      "error": "tool failed"
+     },
+     "x8": {
+      "failed": false,
+      "ms": 108,
+      "error": "tool failed"
+     },
+     "x9": {
+      "failed": false,
+      "ms": 109,
+      "error": "tool failed"
+     },
+     "x10": {
+      "failed": false,
+      "ms": 110,
+      "error": "tool failed"
+     },
+     "x11": {
+      "failed": false,
+      "ms": 111,
+      "error": "tool failed"
+     },
+     "x12": {
+      "failed": false,
+      "ms": 112,
+      "error": "tool failed"
+     },
+     "x13": {
+      "failed": false,
+      "ms": 113,
+      "error": "tool failed"
+     },
+     "x14": {
+      "failed": false,
+      "ms": 114,
+      "error": "tool failed"
+     },
+     "x15": {
+      "failed": false,
+      "ms": 115,
+      "error": "tool failed"
+     }
+    }
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "Claude session in proj",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "Grep p14 · 16 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [],
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 60,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:02:00+01:00",
+    "last_hook": "UserPromptSubmit",
+    "agents": {},
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 5,
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 6,
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 7,
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 8,
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 9,
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 10,
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 11,
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 12,
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 13,
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 14,
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "tool_seq": 15,
+    "waiting_reason": null,
+    "activity": null,
+    "event_ms": 220,
+    "tools": 25,
+    "early_done": {
+     "x5": {
+      "failed": false,
+      "ms": 105,
+      "error": "tool failed"
+     },
+     "x6": {
+      "failed": false,
+      "ms": 106,
+      "error": "tool failed"
+     },
+     "x7": {
+      "failed": false,
+      "ms": 107,
+      "error": "tool failed"
+     },
+     "x8": {
+      "failed": false,
+      "ms": 108,
+      "error": "tool failed"
+     },
+     "x9": {
+      "failed": false,
+      "ms": 109,
+      "error": "tool failed"
+     },
+     "x10": {
+      "failed": false,
+      "ms": 110,
+      "error": "tool failed"
+     },
+     "x11": {
+      "failed": false,
+      "ms": 111,
+      "error": "tool failed"
+     },
+     "x12": {
+      "failed": false,
+      "ms": 112,
+      "error": "tool failed"
+     },
+     "x13": {
+      "failed": false,
+      "ms": 113,
+      "error": "tool failed"
+     },
+     "x14": {
+      "failed": false,
+      "ms": 114,
+      "error": "tool failed"
+     },
+     "x15": {
+      "failed": false,
+      "ms": 115,
+      "error": "tool failed"
+     },
+     "x16": {
+      "failed": false,
+      "ms": 116,
+      "error": "tool failed"
+     },
+     "x17": {
+      "failed": false,
+      "ms": 117,
+      "error": "tool failed"
+     },
+     "x18": {
+      "failed": false,
+      "ms": 118,
+      "error": "tool failed"
+     },
+     "x19": {
+      "failed": false,
+      "ms": 119,
+      "error": "tool failed"
+     },
+     "x20": {
+      "failed": false,
+      "ms": 120,
+      "error": "tool failed"
+     },
+     "x21": {
+      "failed": false,
+      "ms": 121,
+      "error": "tool failed"
+     },
+     "x22": {
+      "failed": false,
+      "ms": 122,
+      "error": "tool failed"
+     },
+     "x23": {
+      "failed": false,
+      "ms": 123,
+      "error": "tool failed"
+     },
+     "x24": {
+      "failed": false,
+      "ms": 124,
+      "error": "tool failed"
+     }
+    },
+    "prompt": "p20",
+    "turn_started": "2026-12-07T10:02:00+01:00",
+    "run_seq": 21,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:00:06+01:00",
+      "outcome": "failed",
+      "summary": "p0",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:00:06+01:00",
+      "ended_at": "2026-12-07T10:00:12+01:00",
+      "outcome": "failed",
+      "summary": "p1",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-3",
+      "started_at": "2026-12-07T10:00:12+01:00",
+      "ended_at": "2026-12-07T10:00:18+01:00",
+      "outcome": "failed",
+      "summary": "p2",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-4",
+      "started_at": "2026-12-07T10:00:18+01:00",
+      "ended_at": "2026-12-07T10:00:24+01:00",
+      "outcome": "failed",
+      "summary": "p3",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-5",
+      "started_at": "2026-12-07T10:00:24+01:00",
+      "ended_at": "2026-12-07T10:00:30+01:00",
+      "outcome": "failed",
+      "summary": "p4",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-6",
+      "started_at": "2026-12-07T10:00:30+01:00",
+      "ended_at": "2026-12-07T10:00:36+01:00",
+      "outcome": "failed",
+      "summary": "p5",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-7",
+      "started_at": "2026-12-07T10:00:36+01:00",
+      "ended_at": "2026-12-07T10:00:42+01:00",
+      "outcome": "failed",
+      "summary": "p6",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-8",
+      "started_at": "2026-12-07T10:00:42+01:00",
+      "ended_at": "2026-12-07T10:00:48+01:00",
+      "outcome": "failed",
+      "summary": "p7",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-9",
+      "started_at": "2026-12-07T10:00:48+01:00",
+      "ended_at": "2026-12-07T10:00:54+01:00",
+      "outcome": "failed",
+      "summary": "p8",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-10",
+      "started_at": "2026-12-07T10:00:54+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "failed",
+      "summary": "p9",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-11",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "ended_at": "2026-12-07T10:01:06+01:00",
+      "outcome": "failed",
+      "summary": "p10",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-12",
+      "started_at": "2026-12-07T10:01:06+01:00",
+      "ended_at": "2026-12-07T10:01:12+01:00",
+      "outcome": "failed",
+      "summary": "p11",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-13",
+      "started_at": "2026-12-07T10:01:12+01:00",
+      "ended_at": "2026-12-07T10:01:18+01:00",
+      "outcome": "failed",
+      "summary": "p12",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-14",
+      "started_at": "2026-12-07T10:01:18+01:00",
+      "ended_at": "2026-12-07T10:01:24+01:00",
+      "outcome": "failed",
+      "summary": "p13",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-15",
+      "started_at": "2026-12-07T10:01:24+01:00",
+      "ended_at": "2026-12-07T10:01:30+01:00",
+      "outcome": "failed",
+      "summary": "p14",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-16",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "ended_at": "2026-12-07T10:01:36+01:00",
+      "outcome": "failed",
+      "summary": "p15",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-17",
+      "started_at": "2026-12-07T10:01:36+01:00",
+      "ended_at": "2026-12-07T10:01:42+01:00",
+      "outcome": "failed",
+      "summary": "p16",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-18",
+      "started_at": "2026-12-07T10:01:42+01:00",
+      "ended_at": "2026-12-07T10:01:48+01:00",
+      "outcome": "failed",
+      "summary": "p17",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-19",
+      "started_at": "2026-12-07T10:01:48+01:00",
+      "ended_at": "2026-12-07T10:01:54+01:00",
+      "outcome": "failed",
+      "summary": "p18",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-20",
+      "started_at": "2026-12-07T10:01:54+01:00",
+      "ended_at": "2026-12-07T10:02:00+01:00",
+      "outcome": "failed",
+      "summary": "p19",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-21",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "p20",
+      "tool_calls": 0
+     }
+    ]
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:02:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "p20",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "state": "running",
+      "note": "thinking · 25 tool calls",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:00:06+01:00",
+      "outcome": "failed",
+      "summary": "p0",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:00:06+01:00",
+      "ended_at": "2026-12-07T10:00:12+01:00",
+      "outcome": "failed",
+      "summary": "p1",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-3",
+      "started_at": "2026-12-07T10:00:12+01:00",
+      "ended_at": "2026-12-07T10:00:18+01:00",
+      "outcome": "failed",
+      "summary": "p2",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-4",
+      "started_at": "2026-12-07T10:00:18+01:00",
+      "ended_at": "2026-12-07T10:00:24+01:00",
+      "outcome": "failed",
+      "summary": "p3",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-5",
+      "started_at": "2026-12-07T10:00:24+01:00",
+      "ended_at": "2026-12-07T10:00:30+01:00",
+      "outcome": "failed",
+      "summary": "p4",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-6",
+      "started_at": "2026-12-07T10:00:30+01:00",
+      "ended_at": "2026-12-07T10:00:36+01:00",
+      "outcome": "failed",
+      "summary": "p5",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-7",
+      "started_at": "2026-12-07T10:00:36+01:00",
+      "ended_at": "2026-12-07T10:00:42+01:00",
+      "outcome": "failed",
+      "summary": "p6",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-8",
+      "started_at": "2026-12-07T10:00:42+01:00",
+      "ended_at": "2026-12-07T10:00:48+01:00",
+      "outcome": "failed",
+      "summary": "p7",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-9",
+      "started_at": "2026-12-07T10:00:48+01:00",
+      "ended_at": "2026-12-07T10:00:54+01:00",
+      "outcome": "failed",
+      "summary": "p8",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-10",
+      "started_at": "2026-12-07T10:00:54+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "failed",
+      "summary": "p9",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-11",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "ended_at": "2026-12-07T10:01:06+01:00",
+      "outcome": "failed",
+      "summary": "p10",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-12",
+      "started_at": "2026-12-07T10:01:06+01:00",
+      "ended_at": "2026-12-07T10:01:12+01:00",
+      "outcome": "failed",
+      "summary": "p11",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-13",
+      "started_at": "2026-12-07T10:01:12+01:00",
+      "ended_at": "2026-12-07T10:01:18+01:00",
+      "outcome": "failed",
+      "summary": "p12",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-14",
+      "started_at": "2026-12-07T10:01:18+01:00",
+      "ended_at": "2026-12-07T10:01:24+01:00",
+      "outcome": "failed",
+      "summary": "p13",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-15",
+      "started_at": "2026-12-07T10:01:24+01:00",
+      "ended_at": "2026-12-07T10:01:30+01:00",
+      "outcome": "failed",
+      "summary": "p14",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-16",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "ended_at": "2026-12-07T10:01:36+01:00",
+      "outcome": "failed",
+      "summary": "p15",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-17",
+      "started_at": "2026-12-07T10:01:36+01:00",
+      "ended_at": "2026-12-07T10:01:42+01:00",
+      "outcome": "failed",
+      "summary": "p16",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-18",
+      "started_at": "2026-12-07T10:01:42+01:00",
+      "ended_at": "2026-12-07T10:01:48+01:00",
+      "outcome": "failed",
+      "summary": "p17",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-19",
+      "started_at": "2026-12-07T10:01:48+01:00",
+      "ended_at": "2026-12-07T10:01:54+01:00",
+      "outcome": "failed",
+      "summary": "p18",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-20",
+      "started_at": "2026-12-07T10:01:54+01:00",
+      "ended_at": "2026-12-07T10:02:00+01:00",
+      "outcome": "failed",
+      "summary": "p19",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-21",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "p20",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 90,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:05:00+01:00",
+    "last_hook": "UserPromptSubmit",
+    "agents": {},
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 5,
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 6,
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 7,
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 8,
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 9,
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 10,
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 11,
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 12,
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 13,
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 14,
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "tool_seq": 15,
+    "waiting_reason": null,
+    "activity": null,
+    "event_ms": 250,
+    "tools": 25,
+    "early_done": {
+     "x5": {
+      "failed": false,
+      "ms": 105,
+      "error": "tool failed"
+     },
+     "x6": {
+      "failed": false,
+      "ms": 106,
+      "error": "tool failed"
+     },
+     "x7": {
+      "failed": false,
+      "ms": 107,
+      "error": "tool failed"
+     },
+     "x8": {
+      "failed": false,
+      "ms": 108,
+      "error": "tool failed"
+     },
+     "x9": {
+      "failed": false,
+      "ms": 109,
+      "error": "tool failed"
+     },
+     "x10": {
+      "failed": false,
+      "ms": 110,
+      "error": "tool failed"
+     },
+     "x11": {
+      "failed": false,
+      "ms": 111,
+      "error": "tool failed"
+     },
+     "x12": {
+      "failed": false,
+      "ms": 112,
+      "error": "tool failed"
+     },
+     "x13": {
+      "failed": false,
+      "ms": 113,
+      "error": "tool failed"
+     },
+     "x14": {
+      "failed": false,
+      "ms": 114,
+      "error": "tool failed"
+     },
+     "x15": {
+      "failed": false,
+      "ms": 115,
+      "error": "tool failed"
+     },
+     "x16": {
+      "failed": false,
+      "ms": 116,
+      "error": "tool failed"
+     },
+     "x17": {
+      "failed": false,
+      "ms": 117,
+      "error": "tool failed"
+     },
+     "x18": {
+      "failed": false,
+      "ms": 118,
+      "error": "tool failed"
+     },
+     "x19": {
+      "failed": false,
+      "ms": 119,
+      "error": "tool failed"
+     },
+     "x20": {
+      "failed": false,
+      "ms": 120,
+      "error": "tool failed"
+     },
+     "x21": {
+      "failed": false,
+      "ms": 121,
+      "error": "tool failed"
+     },
+     "x22": {
+      "failed": false,
+      "ms": 122,
+      "error": "tool failed"
+     },
+     "x23": {
+      "failed": false,
+      "ms": 123,
+      "error": "tool failed"
+     },
+     "x24": {
+      "failed": false,
+      "ms": 124,
+      "error": "tool failed"
+     }
+    },
+    "prompt": "p50",
+    "turn_started": "2026-12-07T10:05:00+01:00",
+    "run_seq": 51,
+    "runs": [
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:00:06+01:00",
+      "ended_at": "2026-12-07T10:00:12+01:00",
+      "outcome": "failed",
+      "summary": "p1",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-3",
+      "started_at": "2026-12-07T10:00:12+01:00",
+      "ended_at": "2026-12-07T10:00:18+01:00",
+      "outcome": "failed",
+      "summary": "p2",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-4",
+      "started_at": "2026-12-07T10:00:18+01:00",
+      "ended_at": "2026-12-07T10:00:24+01:00",
+      "outcome": "failed",
+      "summary": "p3",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-5",
+      "started_at": "2026-12-07T10:00:24+01:00",
+      "ended_at": "2026-12-07T10:00:30+01:00",
+      "outcome": "failed",
+      "summary": "p4",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-6",
+      "started_at": "2026-12-07T10:00:30+01:00",
+      "ended_at": "2026-12-07T10:00:36+01:00",
+      "outcome": "failed",
+      "summary": "p5",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-7",
+      "started_at": "2026-12-07T10:00:36+01:00",
+      "ended_at": "2026-12-07T10:00:42+01:00",
+      "outcome": "failed",
+      "summary": "p6",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-8",
+      "started_at": "2026-12-07T10:00:42+01:00",
+      "ended_at": "2026-12-07T10:00:48+01:00",
+      "outcome": "failed",
+      "summary": "p7",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-9",
+      "started_at": "2026-12-07T10:00:48+01:00",
+      "ended_at": "2026-12-07T10:00:54+01:00",
+      "outcome": "failed",
+      "summary": "p8",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-10",
+      "started_at": "2026-12-07T10:00:54+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "failed",
+      "summary": "p9",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-11",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "ended_at": "2026-12-07T10:01:06+01:00",
+      "outcome": "failed",
+      "summary": "p10",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-12",
+      "started_at": "2026-12-07T10:01:06+01:00",
+      "ended_at": "2026-12-07T10:01:12+01:00",
+      "outcome": "failed",
+      "summary": "p11",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-13",
+      "started_at": "2026-12-07T10:01:12+01:00",
+      "ended_at": "2026-12-07T10:01:18+01:00",
+      "outcome": "failed",
+      "summary": "p12",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-14",
+      "started_at": "2026-12-07T10:01:18+01:00",
+      "ended_at": "2026-12-07T10:01:24+01:00",
+      "outcome": "failed",
+      "summary": "p13",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-15",
+      "started_at": "2026-12-07T10:01:24+01:00",
+      "ended_at": "2026-12-07T10:01:30+01:00",
+      "outcome": "failed",
+      "summary": "p14",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-16",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "ended_at": "2026-12-07T10:01:36+01:00",
+      "outcome": "failed",
+      "summary": "p15",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-17",
+      "started_at": "2026-12-07T10:01:36+01:00",
+      "ended_at": "2026-12-07T10:01:42+01:00",
+      "outcome": "failed",
+      "summary": "p16",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-18",
+      "started_at": "2026-12-07T10:01:42+01:00",
+      "ended_at": "2026-12-07T10:01:48+01:00",
+      "outcome": "failed",
+      "summary": "p17",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-19",
+      "started_at": "2026-12-07T10:01:48+01:00",
+      "ended_at": "2026-12-07T10:01:54+01:00",
+      "outcome": "failed",
+      "summary": "p18",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-20",
+      "started_at": "2026-12-07T10:01:54+01:00",
+      "ended_at": "2026-12-07T10:02:00+01:00",
+      "outcome": "failed",
+      "summary": "p19",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-21",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": "2026-12-07T10:02:06+01:00",
+      "outcome": "failed",
+      "summary": "p20",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-22",
+      "started_at": "2026-12-07T10:02:06+01:00",
+      "ended_at": "2026-12-07T10:02:12+01:00",
+      "outcome": "failed",
+      "summary": "p21",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-23",
+      "started_at": "2026-12-07T10:02:12+01:00",
+      "ended_at": "2026-12-07T10:02:18+01:00",
+      "outcome": "failed",
+      "summary": "p22",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-24",
+      "started_at": "2026-12-07T10:02:18+01:00",
+      "ended_at": "2026-12-07T10:02:24+01:00",
+      "outcome": "failed",
+      "summary": "p23",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-25",
+      "started_at": "2026-12-07T10:02:24+01:00",
+      "ended_at": "2026-12-07T10:02:30+01:00",
+      "outcome": "failed",
+      "summary": "p24",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-26",
+      "started_at": "2026-12-07T10:02:30+01:00",
+      "ended_at": "2026-12-07T10:02:36+01:00",
+      "outcome": "failed",
+      "summary": "p25",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-27",
+      "started_at": "2026-12-07T10:02:36+01:00",
+      "ended_at": "2026-12-07T10:02:42+01:00",
+      "outcome": "failed",
+      "summary": "p26",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-28",
+      "started_at": "2026-12-07T10:02:42+01:00",
+      "ended_at": "2026-12-07T10:02:48+01:00",
+      "outcome": "failed",
+      "summary": "p27",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-29",
+      "started_at": "2026-12-07T10:02:48+01:00",
+      "ended_at": "2026-12-07T10:02:54+01:00",
+      "outcome": "failed",
+      "summary": "p28",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-30",
+      "started_at": "2026-12-07T10:02:54+01:00",
+      "ended_at": "2026-12-07T10:03:00+01:00",
+      "outcome": "failed",
+      "summary": "p29",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-31",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "ended_at": "2026-12-07T10:03:06+01:00",
+      "outcome": "failed",
+      "summary": "p30",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-32",
+      "started_at": "2026-12-07T10:03:06+01:00",
+      "ended_at": "2026-12-07T10:03:12+01:00",
+      "outcome": "failed",
+      "summary": "p31",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-33",
+      "started_at": "2026-12-07T10:03:12+01:00",
+      "ended_at": "2026-12-07T10:03:18+01:00",
+      "outcome": "failed",
+      "summary": "p32",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-34",
+      "started_at": "2026-12-07T10:03:18+01:00",
+      "ended_at": "2026-12-07T10:03:24+01:00",
+      "outcome": "failed",
+      "summary": "p33",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-35",
+      "started_at": "2026-12-07T10:03:24+01:00",
+      "ended_at": "2026-12-07T10:03:30+01:00",
+      "outcome": "failed",
+      "summary": "p34",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-36",
+      "started_at": "2026-12-07T10:03:30+01:00",
+      "ended_at": "2026-12-07T10:03:36+01:00",
+      "outcome": "failed",
+      "summary": "p35",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-37",
+      "started_at": "2026-12-07T10:03:36+01:00",
+      "ended_at": "2026-12-07T10:03:42+01:00",
+      "outcome": "failed",
+      "summary": "p36",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-38",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "ended_at": "2026-12-07T10:03:48+01:00",
+      "outcome": "failed",
+      "summary": "p37",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-39",
+      "started_at": "2026-12-07T10:03:48+01:00",
+      "ended_at": "2026-12-07T10:03:54+01:00",
+      "outcome": "failed",
+      "summary": "p38",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-40",
+      "started_at": "2026-12-07T10:03:54+01:00",
+      "ended_at": "2026-12-07T10:04:00+01:00",
+      "outcome": "failed",
+      "summary": "p39",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-41",
+      "started_at": "2026-12-07T10:04:00+01:00",
+      "ended_at": "2026-12-07T10:04:06+01:00",
+      "outcome": "failed",
+      "summary": "p40",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-42",
+      "started_at": "2026-12-07T10:04:06+01:00",
+      "ended_at": "2026-12-07T10:04:12+01:00",
+      "outcome": "failed",
+      "summary": "p41",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-43",
+      "started_at": "2026-12-07T10:04:12+01:00",
+      "ended_at": "2026-12-07T10:04:18+01:00",
+      "outcome": "failed",
+      "summary": "p42",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-44",
+      "started_at": "2026-12-07T10:04:18+01:00",
+      "ended_at": "2026-12-07T10:04:24+01:00",
+      "outcome": "failed",
+      "summary": "p43",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-45",
+      "started_at": "2026-12-07T10:04:24+01:00",
+      "ended_at": "2026-12-07T10:04:30+01:00",
+      "outcome": "failed",
+      "summary": "p44",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-46",
+      "started_at": "2026-12-07T10:04:30+01:00",
+      "ended_at": "2026-12-07T10:04:36+01:00",
+      "outcome": "failed",
+      "summary": "p45",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-47",
+      "started_at": "2026-12-07T10:04:36+01:00",
+      "ended_at": "2026-12-07T10:04:42+01:00",
+      "outcome": "failed",
+      "summary": "p46",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-48",
+      "started_at": "2026-12-07T10:04:42+01:00",
+      "ended_at": "2026-12-07T10:04:48+01:00",
+      "outcome": "failed",
+      "summary": "p47",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-49",
+      "started_at": "2026-12-07T10:04:48+01:00",
+      "ended_at": "2026-12-07T10:04:54+01:00",
+      "outcome": "failed",
+      "summary": "p48",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-50",
+      "started_at": "2026-12-07T10:04:54+01:00",
+      "ended_at": "2026-12-07T10:05:00+01:00",
+      "outcome": "failed",
+      "summary": "p49",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-51",
+      "started_at": "2026-12-07T10:05:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "p50",
+      "tool_calls": 0
+     }
+    ]
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:05:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "p50",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:05:00+01:00",
+      "state": "running",
+      "note": "thinking · 25 tool calls",
+      "started": "2026-12-07T10:05:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-2",
+      "started_at": "2026-12-07T10:00:06+01:00",
+      "ended_at": "2026-12-07T10:00:12+01:00",
+      "outcome": "failed",
+      "summary": "p1",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-3",
+      "started_at": "2026-12-07T10:00:12+01:00",
+      "ended_at": "2026-12-07T10:00:18+01:00",
+      "outcome": "failed",
+      "summary": "p2",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-4",
+      "started_at": "2026-12-07T10:00:18+01:00",
+      "ended_at": "2026-12-07T10:00:24+01:00",
+      "outcome": "failed",
+      "summary": "p3",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-5",
+      "started_at": "2026-12-07T10:00:24+01:00",
+      "ended_at": "2026-12-07T10:00:30+01:00",
+      "outcome": "failed",
+      "summary": "p4",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-6",
+      "started_at": "2026-12-07T10:00:30+01:00",
+      "ended_at": "2026-12-07T10:00:36+01:00",
+      "outcome": "failed",
+      "summary": "p5",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-7",
+      "started_at": "2026-12-07T10:00:36+01:00",
+      "ended_at": "2026-12-07T10:00:42+01:00",
+      "outcome": "failed",
+      "summary": "p6",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-8",
+      "started_at": "2026-12-07T10:00:42+01:00",
+      "ended_at": "2026-12-07T10:00:48+01:00",
+      "outcome": "failed",
+      "summary": "p7",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-9",
+      "started_at": "2026-12-07T10:00:48+01:00",
+      "ended_at": "2026-12-07T10:00:54+01:00",
+      "outcome": "failed",
+      "summary": "p8",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-10",
+      "started_at": "2026-12-07T10:00:54+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "failed",
+      "summary": "p9",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-11",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "ended_at": "2026-12-07T10:01:06+01:00",
+      "outcome": "failed",
+      "summary": "p10",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-12",
+      "started_at": "2026-12-07T10:01:06+01:00",
+      "ended_at": "2026-12-07T10:01:12+01:00",
+      "outcome": "failed",
+      "summary": "p11",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-13",
+      "started_at": "2026-12-07T10:01:12+01:00",
+      "ended_at": "2026-12-07T10:01:18+01:00",
+      "outcome": "failed",
+      "summary": "p12",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-14",
+      "started_at": "2026-12-07T10:01:18+01:00",
+      "ended_at": "2026-12-07T10:01:24+01:00",
+      "outcome": "failed",
+      "summary": "p13",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-15",
+      "started_at": "2026-12-07T10:01:24+01:00",
+      "ended_at": "2026-12-07T10:01:30+01:00",
+      "outcome": "failed",
+      "summary": "p14",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-16",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "ended_at": "2026-12-07T10:01:36+01:00",
+      "outcome": "failed",
+      "summary": "p15",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-17",
+      "started_at": "2026-12-07T10:01:36+01:00",
+      "ended_at": "2026-12-07T10:01:42+01:00",
+      "outcome": "failed",
+      "summary": "p16",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-18",
+      "started_at": "2026-12-07T10:01:42+01:00",
+      "ended_at": "2026-12-07T10:01:48+01:00",
+      "outcome": "failed",
+      "summary": "p17",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-19",
+      "started_at": "2026-12-07T10:01:48+01:00",
+      "ended_at": "2026-12-07T10:01:54+01:00",
+      "outcome": "failed",
+      "summary": "p18",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-20",
+      "started_at": "2026-12-07T10:01:54+01:00",
+      "ended_at": "2026-12-07T10:02:00+01:00",
+      "outcome": "failed",
+      "summary": "p19",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-21",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": "2026-12-07T10:02:06+01:00",
+      "outcome": "failed",
+      "summary": "p20",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-22",
+      "started_at": "2026-12-07T10:02:06+01:00",
+      "ended_at": "2026-12-07T10:02:12+01:00",
+      "outcome": "failed",
+      "summary": "p21",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-23",
+      "started_at": "2026-12-07T10:02:12+01:00",
+      "ended_at": "2026-12-07T10:02:18+01:00",
+      "outcome": "failed",
+      "summary": "p22",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-24",
+      "started_at": "2026-12-07T10:02:18+01:00",
+      "ended_at": "2026-12-07T10:02:24+01:00",
+      "outcome": "failed",
+      "summary": "p23",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-25",
+      "started_at": "2026-12-07T10:02:24+01:00",
+      "ended_at": "2026-12-07T10:02:30+01:00",
+      "outcome": "failed",
+      "summary": "p24",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-26",
+      "started_at": "2026-12-07T10:02:30+01:00",
+      "ended_at": "2026-12-07T10:02:36+01:00",
+      "outcome": "failed",
+      "summary": "p25",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-27",
+      "started_at": "2026-12-07T10:02:36+01:00",
+      "ended_at": "2026-12-07T10:02:42+01:00",
+      "outcome": "failed",
+      "summary": "p26",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-28",
+      "started_at": "2026-12-07T10:02:42+01:00",
+      "ended_at": "2026-12-07T10:02:48+01:00",
+      "outcome": "failed",
+      "summary": "p27",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-29",
+      "started_at": "2026-12-07T10:02:48+01:00",
+      "ended_at": "2026-12-07T10:02:54+01:00",
+      "outcome": "failed",
+      "summary": "p28",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-30",
+      "started_at": "2026-12-07T10:02:54+01:00",
+      "ended_at": "2026-12-07T10:03:00+01:00",
+      "outcome": "failed",
+      "summary": "p29",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-31",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "ended_at": "2026-12-07T10:03:06+01:00",
+      "outcome": "failed",
+      "summary": "p30",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-32",
+      "started_at": "2026-12-07T10:03:06+01:00",
+      "ended_at": "2026-12-07T10:03:12+01:00",
+      "outcome": "failed",
+      "summary": "p31",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-33",
+      "started_at": "2026-12-07T10:03:12+01:00",
+      "ended_at": "2026-12-07T10:03:18+01:00",
+      "outcome": "failed",
+      "summary": "p32",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-34",
+      "started_at": "2026-12-07T10:03:18+01:00",
+      "ended_at": "2026-12-07T10:03:24+01:00",
+      "outcome": "failed",
+      "summary": "p33",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-35",
+      "started_at": "2026-12-07T10:03:24+01:00",
+      "ended_at": "2026-12-07T10:03:30+01:00",
+      "outcome": "failed",
+      "summary": "p34",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-36",
+      "started_at": "2026-12-07T10:03:30+01:00",
+      "ended_at": "2026-12-07T10:03:36+01:00",
+      "outcome": "failed",
+      "summary": "p35",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-37",
+      "started_at": "2026-12-07T10:03:36+01:00",
+      "ended_at": "2026-12-07T10:03:42+01:00",
+      "outcome": "failed",
+      "summary": "p36",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-38",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "ended_at": "2026-12-07T10:03:48+01:00",
+      "outcome": "failed",
+      "summary": "p37",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-39",
+      "started_at": "2026-12-07T10:03:48+01:00",
+      "ended_at": "2026-12-07T10:03:54+01:00",
+      "outcome": "failed",
+      "summary": "p38",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-40",
+      "started_at": "2026-12-07T10:03:54+01:00",
+      "ended_at": "2026-12-07T10:04:00+01:00",
+      "outcome": "failed",
+      "summary": "p39",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-41",
+      "started_at": "2026-12-07T10:04:00+01:00",
+      "ended_at": "2026-12-07T10:04:06+01:00",
+      "outcome": "failed",
+      "summary": "p40",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-42",
+      "started_at": "2026-12-07T10:04:06+01:00",
+      "ended_at": "2026-12-07T10:04:12+01:00",
+      "outcome": "failed",
+      "summary": "p41",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-43",
+      "started_at": "2026-12-07T10:04:12+01:00",
+      "ended_at": "2026-12-07T10:04:18+01:00",
+      "outcome": "failed",
+      "summary": "p42",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-44",
+      "started_at": "2026-12-07T10:04:18+01:00",
+      "ended_at": "2026-12-07T10:04:24+01:00",
+      "outcome": "failed",
+      "summary": "p43",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-45",
+      "started_at": "2026-12-07T10:04:24+01:00",
+      "ended_at": "2026-12-07T10:04:30+01:00",
+      "outcome": "failed",
+      "summary": "p44",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-46",
+      "started_at": "2026-12-07T10:04:30+01:00",
+      "ended_at": "2026-12-07T10:04:36+01:00",
+      "outcome": "failed",
+      "summary": "p45",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-47",
+      "started_at": "2026-12-07T10:04:36+01:00",
+      "ended_at": "2026-12-07T10:04:42+01:00",
+      "outcome": "failed",
+      "summary": "p46",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-48",
+      "started_at": "2026-12-07T10:04:42+01:00",
+      "ended_at": "2026-12-07T10:04:48+01:00",
+      "outcome": "failed",
+      "summary": "p47",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-49",
+      "started_at": "2026-12-07T10:04:48+01:00",
+      "ended_at": "2026-12-07T10:04:54+01:00",
+      "outcome": "failed",
+      "summary": "p48",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-50",
+      "started_at": "2026-12-07T10:04:54+01:00",
+      "ended_at": "2026-12-07T10:05:00+01:00",
+      "outcome": "failed",
+      "summary": "p49",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-51",
+      "started_at": "2026-12-07T10:05:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "p50",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 94,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:05:24+01:00",
+    "last_hook": "UserPromptSubmit",
+    "agents": {},
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 5,
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 6,
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 7,
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 8,
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 9,
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 10,
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 11,
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 12,
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 13,
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "started_ms": 14,
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "tool_seq": 15,
+    "waiting_reason": null,
+    "activity": null,
+    "event_ms": 254,
+    "tools": 25,
+    "early_done": {
+     "x5": {
+      "failed": false,
+      "ms": 105,
+      "error": "tool failed"
+     },
+     "x6": {
+      "failed": false,
+      "ms": 106,
+      "error": "tool failed"
+     },
+     "x7": {
+      "failed": false,
+      "ms": 107,
+      "error": "tool failed"
+     },
+     "x8": {
+      "failed": false,
+      "ms": 108,
+      "error": "tool failed"
+     },
+     "x9": {
+      "failed": false,
+      "ms": 109,
+      "error": "tool failed"
+     },
+     "x10": {
+      "failed": false,
+      "ms": 110,
+      "error": "tool failed"
+     },
+     "x11": {
+      "failed": false,
+      "ms": 111,
+      "error": "tool failed"
+     },
+     "x12": {
+      "failed": false,
+      "ms": 112,
+      "error": "tool failed"
+     },
+     "x13": {
+      "failed": false,
+      "ms": 113,
+      "error": "tool failed"
+     },
+     "x14": {
+      "failed": false,
+      "ms": 114,
+      "error": "tool failed"
+     },
+     "x15": {
+      "failed": false,
+      "ms": 115,
+      "error": "tool failed"
+     },
+     "x16": {
+      "failed": false,
+      "ms": 116,
+      "error": "tool failed"
+     },
+     "x17": {
+      "failed": false,
+      "ms": 117,
+      "error": "tool failed"
+     },
+     "x18": {
+      "failed": false,
+      "ms": 118,
+      "error": "tool failed"
+     },
+     "x19": {
+      "failed": false,
+      "ms": 119,
+      "error": "tool failed"
+     },
+     "x20": {
+      "failed": false,
+      "ms": 120,
+      "error": "tool failed"
+     },
+     "x21": {
+      "failed": false,
+      "ms": 121,
+      "error": "tool failed"
+     },
+     "x22": {
+      "failed": false,
+      "ms": 122,
+      "error": "tool failed"
+     },
+     "x23": {
+      "failed": false,
+      "ms": 123,
+      "error": "tool failed"
+     },
+     "x24": {
+      "failed": false,
+      "ms": 124,
+      "error": "tool failed"
+     }
+    },
+    "prompt": "p54",
+    "turn_started": "2026-12-07T10:05:24+01:00",
+    "run_seq": 55,
+    "runs": [
+     {
+      "id": "run-6",
+      "started_at": "2026-12-07T10:00:30+01:00",
+      "ended_at": "2026-12-07T10:00:36+01:00",
+      "outcome": "failed",
+      "summary": "p5",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-7",
+      "started_at": "2026-12-07T10:00:36+01:00",
+      "ended_at": "2026-12-07T10:00:42+01:00",
+      "outcome": "failed",
+      "summary": "p6",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-8",
+      "started_at": "2026-12-07T10:00:42+01:00",
+      "ended_at": "2026-12-07T10:00:48+01:00",
+      "outcome": "failed",
+      "summary": "p7",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-9",
+      "started_at": "2026-12-07T10:00:48+01:00",
+      "ended_at": "2026-12-07T10:00:54+01:00",
+      "outcome": "failed",
+      "summary": "p8",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-10",
+      "started_at": "2026-12-07T10:00:54+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "failed",
+      "summary": "p9",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-11",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "ended_at": "2026-12-07T10:01:06+01:00",
+      "outcome": "failed",
+      "summary": "p10",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-12",
+      "started_at": "2026-12-07T10:01:06+01:00",
+      "ended_at": "2026-12-07T10:01:12+01:00",
+      "outcome": "failed",
+      "summary": "p11",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-13",
+      "started_at": "2026-12-07T10:01:12+01:00",
+      "ended_at": "2026-12-07T10:01:18+01:00",
+      "outcome": "failed",
+      "summary": "p12",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-14",
+      "started_at": "2026-12-07T10:01:18+01:00",
+      "ended_at": "2026-12-07T10:01:24+01:00",
+      "outcome": "failed",
+      "summary": "p13",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-15",
+      "started_at": "2026-12-07T10:01:24+01:00",
+      "ended_at": "2026-12-07T10:01:30+01:00",
+      "outcome": "failed",
+      "summary": "p14",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-16",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "ended_at": "2026-12-07T10:01:36+01:00",
+      "outcome": "failed",
+      "summary": "p15",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-17",
+      "started_at": "2026-12-07T10:01:36+01:00",
+      "ended_at": "2026-12-07T10:01:42+01:00",
+      "outcome": "failed",
+      "summary": "p16",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-18",
+      "started_at": "2026-12-07T10:01:42+01:00",
+      "ended_at": "2026-12-07T10:01:48+01:00",
+      "outcome": "failed",
+      "summary": "p17",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-19",
+      "started_at": "2026-12-07T10:01:48+01:00",
+      "ended_at": "2026-12-07T10:01:54+01:00",
+      "outcome": "failed",
+      "summary": "p18",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-20",
+      "started_at": "2026-12-07T10:01:54+01:00",
+      "ended_at": "2026-12-07T10:02:00+01:00",
+      "outcome": "failed",
+      "summary": "p19",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-21",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": "2026-12-07T10:02:06+01:00",
+      "outcome": "failed",
+      "summary": "p20",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-22",
+      "started_at": "2026-12-07T10:02:06+01:00",
+      "ended_at": "2026-12-07T10:02:12+01:00",
+      "outcome": "failed",
+      "summary": "p21",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-23",
+      "started_at": "2026-12-07T10:02:12+01:00",
+      "ended_at": "2026-12-07T10:02:18+01:00",
+      "outcome": "failed",
+      "summary": "p22",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-24",
+      "started_at": "2026-12-07T10:02:18+01:00",
+      "ended_at": "2026-12-07T10:02:24+01:00",
+      "outcome": "failed",
+      "summary": "p23",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-25",
+      "started_at": "2026-12-07T10:02:24+01:00",
+      "ended_at": "2026-12-07T10:02:30+01:00",
+      "outcome": "failed",
+      "summary": "p24",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-26",
+      "started_at": "2026-12-07T10:02:30+01:00",
+      "ended_at": "2026-12-07T10:02:36+01:00",
+      "outcome": "failed",
+      "summary": "p25",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-27",
+      "started_at": "2026-12-07T10:02:36+01:00",
+      "ended_at": "2026-12-07T10:02:42+01:00",
+      "outcome": "failed",
+      "summary": "p26",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-28",
+      "started_at": "2026-12-07T10:02:42+01:00",
+      "ended_at": "2026-12-07T10:02:48+01:00",
+      "outcome": "failed",
+      "summary": "p27",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-29",
+      "started_at": "2026-12-07T10:02:48+01:00",
+      "ended_at": "2026-12-07T10:02:54+01:00",
+      "outcome": "failed",
+      "summary": "p28",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-30",
+      "started_at": "2026-12-07T10:02:54+01:00",
+      "ended_at": "2026-12-07T10:03:00+01:00",
+      "outcome": "failed",
+      "summary": "p29",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-31",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "ended_at": "2026-12-07T10:03:06+01:00",
+      "outcome": "failed",
+      "summary": "p30",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-32",
+      "started_at": "2026-12-07T10:03:06+01:00",
+      "ended_at": "2026-12-07T10:03:12+01:00",
+      "outcome": "failed",
+      "summary": "p31",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-33",
+      "started_at": "2026-12-07T10:03:12+01:00",
+      "ended_at": "2026-12-07T10:03:18+01:00",
+      "outcome": "failed",
+      "summary": "p32",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-34",
+      "started_at": "2026-12-07T10:03:18+01:00",
+      "ended_at": "2026-12-07T10:03:24+01:00",
+      "outcome": "failed",
+      "summary": "p33",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-35",
+      "started_at": "2026-12-07T10:03:24+01:00",
+      "ended_at": "2026-12-07T10:03:30+01:00",
+      "outcome": "failed",
+      "summary": "p34",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-36",
+      "started_at": "2026-12-07T10:03:30+01:00",
+      "ended_at": "2026-12-07T10:03:36+01:00",
+      "outcome": "failed",
+      "summary": "p35",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-37",
+      "started_at": "2026-12-07T10:03:36+01:00",
+      "ended_at": "2026-12-07T10:03:42+01:00",
+      "outcome": "failed",
+      "summary": "p36",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-38",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "ended_at": "2026-12-07T10:03:48+01:00",
+      "outcome": "failed",
+      "summary": "p37",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-39",
+      "started_at": "2026-12-07T10:03:48+01:00",
+      "ended_at": "2026-12-07T10:03:54+01:00",
+      "outcome": "failed",
+      "summary": "p38",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-40",
+      "started_at": "2026-12-07T10:03:54+01:00",
+      "ended_at": "2026-12-07T10:04:00+01:00",
+      "outcome": "failed",
+      "summary": "p39",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-41",
+      "started_at": "2026-12-07T10:04:00+01:00",
+      "ended_at": "2026-12-07T10:04:06+01:00",
+      "outcome": "failed",
+      "summary": "p40",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-42",
+      "started_at": "2026-12-07T10:04:06+01:00",
+      "ended_at": "2026-12-07T10:04:12+01:00",
+      "outcome": "failed",
+      "summary": "p41",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-43",
+      "started_at": "2026-12-07T10:04:12+01:00",
+      "ended_at": "2026-12-07T10:04:18+01:00",
+      "outcome": "failed",
+      "summary": "p42",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-44",
+      "started_at": "2026-12-07T10:04:18+01:00",
+      "ended_at": "2026-12-07T10:04:24+01:00",
+      "outcome": "failed",
+      "summary": "p43",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-45",
+      "started_at": "2026-12-07T10:04:24+01:00",
+      "ended_at": "2026-12-07T10:04:30+01:00",
+      "outcome": "failed",
+      "summary": "p44",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-46",
+      "started_at": "2026-12-07T10:04:30+01:00",
+      "ended_at": "2026-12-07T10:04:36+01:00",
+      "outcome": "failed",
+      "summary": "p45",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-47",
+      "started_at": "2026-12-07T10:04:36+01:00",
+      "ended_at": "2026-12-07T10:04:42+01:00",
+      "outcome": "failed",
+      "summary": "p46",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-48",
+      "started_at": "2026-12-07T10:04:42+01:00",
+      "ended_at": "2026-12-07T10:04:48+01:00",
+      "outcome": "failed",
+      "summary": "p47",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-49",
+      "started_at": "2026-12-07T10:04:48+01:00",
+      "ended_at": "2026-12-07T10:04:54+01:00",
+      "outcome": "failed",
+      "summary": "p48",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-50",
+      "started_at": "2026-12-07T10:04:54+01:00",
+      "ended_at": "2026-12-07T10:05:00+01:00",
+      "outcome": "failed",
+      "summary": "p49",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-51",
+      "started_at": "2026-12-07T10:05:00+01:00",
+      "ended_at": "2026-12-07T10:05:06+01:00",
+      "outcome": "failed",
+      "summary": "p50",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-52",
+      "started_at": "2026-12-07T10:05:06+01:00",
+      "ended_at": "2026-12-07T10:05:12+01:00",
+      "outcome": "failed",
+      "summary": "p51",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-53",
+      "started_at": "2026-12-07T10:05:12+01:00",
+      "ended_at": "2026-12-07T10:05:18+01:00",
+      "outcome": "failed",
+      "summary": "p52",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-54",
+      "started_at": "2026-12-07T10:05:18+01:00",
+      "ended_at": "2026-12-07T10:05:24+01:00",
+      "outcome": "failed",
+      "summary": "p53",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-55",
+      "started_at": "2026-12-07T10:05:24+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "p54",
+      "tool_calls": 0
+     }
+    ]
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:05:24+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "p54",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:05:24+01:00",
+      "state": "running",
+      "note": "thinking · 25 tool calls",
+      "started": "2026-12-07T10:05:24+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-6",
+      "started_at": "2026-12-07T10:00:30+01:00",
+      "ended_at": "2026-12-07T10:00:36+01:00",
+      "outcome": "failed",
+      "summary": "p5",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-7",
+      "started_at": "2026-12-07T10:00:36+01:00",
+      "ended_at": "2026-12-07T10:00:42+01:00",
+      "outcome": "failed",
+      "summary": "p6",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-8",
+      "started_at": "2026-12-07T10:00:42+01:00",
+      "ended_at": "2026-12-07T10:00:48+01:00",
+      "outcome": "failed",
+      "summary": "p7",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-9",
+      "started_at": "2026-12-07T10:00:48+01:00",
+      "ended_at": "2026-12-07T10:00:54+01:00",
+      "outcome": "failed",
+      "summary": "p8",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-10",
+      "started_at": "2026-12-07T10:00:54+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "failed",
+      "summary": "p9",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-11",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "ended_at": "2026-12-07T10:01:06+01:00",
+      "outcome": "failed",
+      "summary": "p10",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-12",
+      "started_at": "2026-12-07T10:01:06+01:00",
+      "ended_at": "2026-12-07T10:01:12+01:00",
+      "outcome": "failed",
+      "summary": "p11",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-13",
+      "started_at": "2026-12-07T10:01:12+01:00",
+      "ended_at": "2026-12-07T10:01:18+01:00",
+      "outcome": "failed",
+      "summary": "p12",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-14",
+      "started_at": "2026-12-07T10:01:18+01:00",
+      "ended_at": "2026-12-07T10:01:24+01:00",
+      "outcome": "failed",
+      "summary": "p13",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-15",
+      "started_at": "2026-12-07T10:01:24+01:00",
+      "ended_at": "2026-12-07T10:01:30+01:00",
+      "outcome": "failed",
+      "summary": "p14",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-16",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "ended_at": "2026-12-07T10:01:36+01:00",
+      "outcome": "failed",
+      "summary": "p15",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-17",
+      "started_at": "2026-12-07T10:01:36+01:00",
+      "ended_at": "2026-12-07T10:01:42+01:00",
+      "outcome": "failed",
+      "summary": "p16",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-18",
+      "started_at": "2026-12-07T10:01:42+01:00",
+      "ended_at": "2026-12-07T10:01:48+01:00",
+      "outcome": "failed",
+      "summary": "p17",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-19",
+      "started_at": "2026-12-07T10:01:48+01:00",
+      "ended_at": "2026-12-07T10:01:54+01:00",
+      "outcome": "failed",
+      "summary": "p18",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-20",
+      "started_at": "2026-12-07T10:01:54+01:00",
+      "ended_at": "2026-12-07T10:02:00+01:00",
+      "outcome": "failed",
+      "summary": "p19",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-21",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": "2026-12-07T10:02:06+01:00",
+      "outcome": "failed",
+      "summary": "p20",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-22",
+      "started_at": "2026-12-07T10:02:06+01:00",
+      "ended_at": "2026-12-07T10:02:12+01:00",
+      "outcome": "failed",
+      "summary": "p21",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-23",
+      "started_at": "2026-12-07T10:02:12+01:00",
+      "ended_at": "2026-12-07T10:02:18+01:00",
+      "outcome": "failed",
+      "summary": "p22",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-24",
+      "started_at": "2026-12-07T10:02:18+01:00",
+      "ended_at": "2026-12-07T10:02:24+01:00",
+      "outcome": "failed",
+      "summary": "p23",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-25",
+      "started_at": "2026-12-07T10:02:24+01:00",
+      "ended_at": "2026-12-07T10:02:30+01:00",
+      "outcome": "failed",
+      "summary": "p24",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-26",
+      "started_at": "2026-12-07T10:02:30+01:00",
+      "ended_at": "2026-12-07T10:02:36+01:00",
+      "outcome": "failed",
+      "summary": "p25",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-27",
+      "started_at": "2026-12-07T10:02:36+01:00",
+      "ended_at": "2026-12-07T10:02:42+01:00",
+      "outcome": "failed",
+      "summary": "p26",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-28",
+      "started_at": "2026-12-07T10:02:42+01:00",
+      "ended_at": "2026-12-07T10:02:48+01:00",
+      "outcome": "failed",
+      "summary": "p27",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-29",
+      "started_at": "2026-12-07T10:02:48+01:00",
+      "ended_at": "2026-12-07T10:02:54+01:00",
+      "outcome": "failed",
+      "summary": "p28",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-30",
+      "started_at": "2026-12-07T10:02:54+01:00",
+      "ended_at": "2026-12-07T10:03:00+01:00",
+      "outcome": "failed",
+      "summary": "p29",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-31",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "ended_at": "2026-12-07T10:03:06+01:00",
+      "outcome": "failed",
+      "summary": "p30",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-32",
+      "started_at": "2026-12-07T10:03:06+01:00",
+      "ended_at": "2026-12-07T10:03:12+01:00",
+      "outcome": "failed",
+      "summary": "p31",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-33",
+      "started_at": "2026-12-07T10:03:12+01:00",
+      "ended_at": "2026-12-07T10:03:18+01:00",
+      "outcome": "failed",
+      "summary": "p32",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-34",
+      "started_at": "2026-12-07T10:03:18+01:00",
+      "ended_at": "2026-12-07T10:03:24+01:00",
+      "outcome": "failed",
+      "summary": "p33",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-35",
+      "started_at": "2026-12-07T10:03:24+01:00",
+      "ended_at": "2026-12-07T10:03:30+01:00",
+      "outcome": "failed",
+      "summary": "p34",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-36",
+      "started_at": "2026-12-07T10:03:30+01:00",
+      "ended_at": "2026-12-07T10:03:36+01:00",
+      "outcome": "failed",
+      "summary": "p35",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-37",
+      "started_at": "2026-12-07T10:03:36+01:00",
+      "ended_at": "2026-12-07T10:03:42+01:00",
+      "outcome": "failed",
+      "summary": "p36",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-38",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "ended_at": "2026-12-07T10:03:48+01:00",
+      "outcome": "failed",
+      "summary": "p37",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-39",
+      "started_at": "2026-12-07T10:03:48+01:00",
+      "ended_at": "2026-12-07T10:03:54+01:00",
+      "outcome": "failed",
+      "summary": "p38",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-40",
+      "started_at": "2026-12-07T10:03:54+01:00",
+      "ended_at": "2026-12-07T10:04:00+01:00",
+      "outcome": "failed",
+      "summary": "p39",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-41",
+      "started_at": "2026-12-07T10:04:00+01:00",
+      "ended_at": "2026-12-07T10:04:06+01:00",
+      "outcome": "failed",
+      "summary": "p40",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-42",
+      "started_at": "2026-12-07T10:04:06+01:00",
+      "ended_at": "2026-12-07T10:04:12+01:00",
+      "outcome": "failed",
+      "summary": "p41",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-43",
+      "started_at": "2026-12-07T10:04:12+01:00",
+      "ended_at": "2026-12-07T10:04:18+01:00",
+      "outcome": "failed",
+      "summary": "p42",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-44",
+      "started_at": "2026-12-07T10:04:18+01:00",
+      "ended_at": "2026-12-07T10:04:24+01:00",
+      "outcome": "failed",
+      "summary": "p43",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-45",
+      "started_at": "2026-12-07T10:04:24+01:00",
+      "ended_at": "2026-12-07T10:04:30+01:00",
+      "outcome": "failed",
+      "summary": "p44",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-46",
+      "started_at": "2026-12-07T10:04:30+01:00",
+      "ended_at": "2026-12-07T10:04:36+01:00",
+      "outcome": "failed",
+      "summary": "p45",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-47",
+      "started_at": "2026-12-07T10:04:36+01:00",
+      "ended_at": "2026-12-07T10:04:42+01:00",
+      "outcome": "failed",
+      "summary": "p46",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-48",
+      "started_at": "2026-12-07T10:04:42+01:00",
+      "ended_at": "2026-12-07T10:04:48+01:00",
+      "outcome": "failed",
+      "summary": "p47",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-49",
+      "started_at": "2026-12-07T10:04:48+01:00",
+      "ended_at": "2026-12-07T10:04:54+01:00",
+      "outcome": "failed",
+      "summary": "p48",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-50",
+      "started_at": "2026-12-07T10:04:54+01:00",
+      "ended_at": "2026-12-07T10:05:00+01:00",
+      "outcome": "failed",
+      "summary": "p49",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-51",
+      "started_at": "2026-12-07T10:05:00+01:00",
+      "ended_at": "2026-12-07T10:05:06+01:00",
+      "outcome": "failed",
+      "summary": "p50",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-52",
+      "started_at": "2026-12-07T10:05:06+01:00",
+      "ended_at": "2026-12-07T10:05:12+01:00",
+      "outcome": "failed",
+      "summary": "p51",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-53",
+      "started_at": "2026-12-07T10:05:12+01:00",
+      "ended_at": "2026-12-07T10:05:18+01:00",
+      "outcome": "failed",
+      "summary": "p52",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-54",
+      "started_at": "2026-12-07T10:05:18+01:00",
+      "ended_at": "2026-12-07T10:05:24+01:00",
+      "outcome": "failed",
+      "summary": "p53",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-55",
+      "started_at": "2026-12-07T10:05:24+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "p54",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "renders": [
+  {
+   "now": "2026-12-07T10:10:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:05:24+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "p54",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:05:24+01:00",
+      "state": "running",
+      "note": "thinking · 25 tool calls",
+      "started": "2026-12-07T10:05:24+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-6",
+      "started_at": "2026-12-07T10:00:30+01:00",
+      "ended_at": "2026-12-07T10:00:36+01:00",
+      "outcome": "failed",
+      "summary": "p5",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-7",
+      "started_at": "2026-12-07T10:00:36+01:00",
+      "ended_at": "2026-12-07T10:00:42+01:00",
+      "outcome": "failed",
+      "summary": "p6",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-8",
+      "started_at": "2026-12-07T10:00:42+01:00",
+      "ended_at": "2026-12-07T10:00:48+01:00",
+      "outcome": "failed",
+      "summary": "p7",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-9",
+      "started_at": "2026-12-07T10:00:48+01:00",
+      "ended_at": "2026-12-07T10:00:54+01:00",
+      "outcome": "failed",
+      "summary": "p8",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-10",
+      "started_at": "2026-12-07T10:00:54+01:00",
+      "ended_at": "2026-12-07T10:01:00+01:00",
+      "outcome": "failed",
+      "summary": "p9",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-11",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "ended_at": "2026-12-07T10:01:06+01:00",
+      "outcome": "failed",
+      "summary": "p10",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-12",
+      "started_at": "2026-12-07T10:01:06+01:00",
+      "ended_at": "2026-12-07T10:01:12+01:00",
+      "outcome": "failed",
+      "summary": "p11",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-13",
+      "started_at": "2026-12-07T10:01:12+01:00",
+      "ended_at": "2026-12-07T10:01:18+01:00",
+      "outcome": "failed",
+      "summary": "p12",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-14",
+      "started_at": "2026-12-07T10:01:18+01:00",
+      "ended_at": "2026-12-07T10:01:24+01:00",
+      "outcome": "failed",
+      "summary": "p13",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-15",
+      "started_at": "2026-12-07T10:01:24+01:00",
+      "ended_at": "2026-12-07T10:01:30+01:00",
+      "outcome": "failed",
+      "summary": "p14",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-16",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "ended_at": "2026-12-07T10:01:36+01:00",
+      "outcome": "failed",
+      "summary": "p15",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-17",
+      "started_at": "2026-12-07T10:01:36+01:00",
+      "ended_at": "2026-12-07T10:01:42+01:00",
+      "outcome": "failed",
+      "summary": "p16",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-18",
+      "started_at": "2026-12-07T10:01:42+01:00",
+      "ended_at": "2026-12-07T10:01:48+01:00",
+      "outcome": "failed",
+      "summary": "p17",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-19",
+      "started_at": "2026-12-07T10:01:48+01:00",
+      "ended_at": "2026-12-07T10:01:54+01:00",
+      "outcome": "failed",
+      "summary": "p18",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-20",
+      "started_at": "2026-12-07T10:01:54+01:00",
+      "ended_at": "2026-12-07T10:02:00+01:00",
+      "outcome": "failed",
+      "summary": "p19",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-21",
+      "started_at": "2026-12-07T10:02:00+01:00",
+      "ended_at": "2026-12-07T10:02:06+01:00",
+      "outcome": "failed",
+      "summary": "p20",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-22",
+      "started_at": "2026-12-07T10:02:06+01:00",
+      "ended_at": "2026-12-07T10:02:12+01:00",
+      "outcome": "failed",
+      "summary": "p21",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-23",
+      "started_at": "2026-12-07T10:02:12+01:00",
+      "ended_at": "2026-12-07T10:02:18+01:00",
+      "outcome": "failed",
+      "summary": "p22",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-24",
+      "started_at": "2026-12-07T10:02:18+01:00",
+      "ended_at": "2026-12-07T10:02:24+01:00",
+      "outcome": "failed",
+      "summary": "p23",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-25",
+      "started_at": "2026-12-07T10:02:24+01:00",
+      "ended_at": "2026-12-07T10:02:30+01:00",
+      "outcome": "failed",
+      "summary": "p24",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-26",
+      "started_at": "2026-12-07T10:02:30+01:00",
+      "ended_at": "2026-12-07T10:02:36+01:00",
+      "outcome": "failed",
+      "summary": "p25",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-27",
+      "started_at": "2026-12-07T10:02:36+01:00",
+      "ended_at": "2026-12-07T10:02:42+01:00",
+      "outcome": "failed",
+      "summary": "p26",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-28",
+      "started_at": "2026-12-07T10:02:42+01:00",
+      "ended_at": "2026-12-07T10:02:48+01:00",
+      "outcome": "failed",
+      "summary": "p27",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-29",
+      "started_at": "2026-12-07T10:02:48+01:00",
+      "ended_at": "2026-12-07T10:02:54+01:00",
+      "outcome": "failed",
+      "summary": "p28",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-30",
+      "started_at": "2026-12-07T10:02:54+01:00",
+      "ended_at": "2026-12-07T10:03:00+01:00",
+      "outcome": "failed",
+      "summary": "p29",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-31",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "ended_at": "2026-12-07T10:03:06+01:00",
+      "outcome": "failed",
+      "summary": "p30",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-32",
+      "started_at": "2026-12-07T10:03:06+01:00",
+      "ended_at": "2026-12-07T10:03:12+01:00",
+      "outcome": "failed",
+      "summary": "p31",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-33",
+      "started_at": "2026-12-07T10:03:12+01:00",
+      "ended_at": "2026-12-07T10:03:18+01:00",
+      "outcome": "failed",
+      "summary": "p32",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-34",
+      "started_at": "2026-12-07T10:03:18+01:00",
+      "ended_at": "2026-12-07T10:03:24+01:00",
+      "outcome": "failed",
+      "summary": "p33",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-35",
+      "started_at": "2026-12-07T10:03:24+01:00",
+      "ended_at": "2026-12-07T10:03:30+01:00",
+      "outcome": "failed",
+      "summary": "p34",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-36",
+      "started_at": "2026-12-07T10:03:30+01:00",
+      "ended_at": "2026-12-07T10:03:36+01:00",
+      "outcome": "failed",
+      "summary": "p35",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-37",
+      "started_at": "2026-12-07T10:03:36+01:00",
+      "ended_at": "2026-12-07T10:03:42+01:00",
+      "outcome": "failed",
+      "summary": "p36",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-38",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "ended_at": "2026-12-07T10:03:48+01:00",
+      "outcome": "failed",
+      "summary": "p37",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-39",
+      "started_at": "2026-12-07T10:03:48+01:00",
+      "ended_at": "2026-12-07T10:03:54+01:00",
+      "outcome": "failed",
+      "summary": "p38",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-40",
+      "started_at": "2026-12-07T10:03:54+01:00",
+      "ended_at": "2026-12-07T10:04:00+01:00",
+      "outcome": "failed",
+      "summary": "p39",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-41",
+      "started_at": "2026-12-07T10:04:00+01:00",
+      "ended_at": "2026-12-07T10:04:06+01:00",
+      "outcome": "failed",
+      "summary": "p40",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-42",
+      "started_at": "2026-12-07T10:04:06+01:00",
+      "ended_at": "2026-12-07T10:04:12+01:00",
+      "outcome": "failed",
+      "summary": "p41",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-43",
+      "started_at": "2026-12-07T10:04:12+01:00",
+      "ended_at": "2026-12-07T10:04:18+01:00",
+      "outcome": "failed",
+      "summary": "p42",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-44",
+      "started_at": "2026-12-07T10:04:18+01:00",
+      "ended_at": "2026-12-07T10:04:24+01:00",
+      "outcome": "failed",
+      "summary": "p43",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-45",
+      "started_at": "2026-12-07T10:04:24+01:00",
+      "ended_at": "2026-12-07T10:04:30+01:00",
+      "outcome": "failed",
+      "summary": "p44",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-46",
+      "started_at": "2026-12-07T10:04:30+01:00",
+      "ended_at": "2026-12-07T10:04:36+01:00",
+      "outcome": "failed",
+      "summary": "p45",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-47",
+      "started_at": "2026-12-07T10:04:36+01:00",
+      "ended_at": "2026-12-07T10:04:42+01:00",
+      "outcome": "failed",
+      "summary": "p46",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-48",
+      "started_at": "2026-12-07T10:04:42+01:00",
+      "ended_at": "2026-12-07T10:04:48+01:00",
+      "outcome": "failed",
+      "summary": "p47",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-49",
+      "started_at": "2026-12-07T10:04:48+01:00",
+      "ended_at": "2026-12-07T10:04:54+01:00",
+      "outcome": "failed",
+      "summary": "p48",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-50",
+      "started_at": "2026-12-07T10:04:54+01:00",
+      "ended_at": "2026-12-07T10:05:00+01:00",
+      "outcome": "failed",
+      "summary": "p49",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-51",
+      "started_at": "2026-12-07T10:05:00+01:00",
+      "ended_at": "2026-12-07T10:05:06+01:00",
+      "outcome": "failed",
+      "summary": "p50",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-52",
+      "started_at": "2026-12-07T10:05:06+01:00",
+      "ended_at": "2026-12-07T10:05:12+01:00",
+      "outcome": "failed",
+      "summary": "p51",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-53",
+      "started_at": "2026-12-07T10:05:12+01:00",
+      "ended_at": "2026-12-07T10:05:18+01:00",
+      "outcome": "failed",
+      "summary": "p52",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-54",
+      "started_at": "2026-12-07T10:05:18+01:00",
+      "ended_at": "2026-12-07T10:05:24+01:00",
+      "outcome": "failed",
+      "summary": "p53",
+      "tool_calls": 0
+     },
+     {
+      "id": "run-55",
+      "started_at": "2026-12-07T10:05:24+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "p54",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "g5",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p5"
+     },
+     {
+      "id": "g6",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p6"
+     },
+     {
+      "id": "g7",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p7"
+     },
+     {
+      "id": "g8",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p8"
+     },
+     {
+      "id": "g9",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p9"
+     },
+     {
+      "id": "g10",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p10"
+     },
+     {
+      "id": "g11",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p11"
+     },
+     {
+      "id": "g12",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p12"
+     },
+     {
+      "id": "g13",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p13"
+     },
+     {
+      "id": "g14",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "duration_ms": null,
+      "summary": "p14"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "prune": null,
+ "transcripts": null,
+ "usage_summary": null
+}

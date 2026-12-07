@@ -1,0 +1,119 @@
+{
+ "kind": "process",
+ "cases": [
+  {
+   "proc": {
+    "pid": 4242,
+    "agent": "pi",
+    "cwd": "/nonexistent-golden/work/proj"
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "session": {
+    "session_id": "pi-pid4242",
+    "agent": "pi",
+    "pid": 4242,
+    "project": "proj",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "last_event": "2026-12-07T10:00:00+01:00"
+   },
+   "render": {
+    "owner": "Pi · proj",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "pi",
+    "session_id": "pi-pid4242",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "process",
+    "tasks": [
+     {
+      "title": "Pi session in proj",
+      "state": "running",
+      "kind": "session",
+      "phase": "unknown",
+      "note": "process seen · no devmonitor adapter",
+      "updated_at": "2026-12-07T10:00:00+01:00"
+     }
+    ]
+   }
+  },
+  {
+   "proc": {
+    "pid": 7,
+    "agent": "unknownagent",
+    "cwd": ""
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "session": {
+    "session_id": "unknownagent-pid7",
+    "agent": "unknownagent",
+    "pid": 7,
+    "project": null,
+    "project_dir": null,
+    "cwd": "",
+    "last_event": "2026-12-07T10:00:00+01:00"
+   },
+   "render": {
+    "owner": "unknownagent · pid 7",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "unknownagent",
+    "session_id": "unknownagent-pid7",
+    "session_name": null,
+    "project_dir": null,
+    "source": "process",
+    "tasks": [
+     {
+      "title": "unknownagent session in ?",
+      "state": "running",
+      "kind": "session",
+      "phase": "unknown",
+      "note": "process seen · no devmonitor adapter",
+      "updated_at": "2026-12-07T10:00:00+01:00"
+     }
+    ]
+   }
+  },
+  {
+   "proc": {
+    "pid": 8,
+    "agent": "gemini",
+    "cwd": "/"
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "session": {
+    "session_id": "gemini-pid8",
+    "agent": "gemini",
+    "pid": 8,
+    "project": "",
+    "project_dir": "/",
+    "cwd": "/",
+    "last_event": "2026-12-07T10:00:00+01:00"
+   },
+   "render": {
+    "owner": "Gemini CLI · pid 8",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "gemini",
+    "session_id": "gemini-pid8",
+    "session_name": null,
+    "project_dir": "/",
+    "source": "process",
+    "tasks": [
+     {
+      "title": "Gemini CLI session in /",
+      "state": "running",
+      "kind": "session",
+      "phase": "unknown",
+      "note": "process seen · no devmonitor adapter",
+      "updated_at": "2026-12-07T10:00:00+01:00"
+     }
+    ]
+   }
+  }
+ ]
+}

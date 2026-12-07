@@ -1,0 +1,3000 @@
+{
+ "kind": "events",
+ "initial": {
+  "session_id": "abcdef1234"
+ },
+ "steps": [
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "research"
+   },
+   "now": "2026-12-07T10:00:00+01:00",
+   "now_ms": 1800000000000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Agent",
+    "tool_use_id": "ag1",
+    "tool_input": {
+     "description": "Search repos",
+     "subagent_type": "Explore",
+     "model": "haiku"
+    }
+   },
+   "now": "2026-12-07T10:01:00+01:00",
+   "now_ms": 1800000060000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Task",
+    "tool_use_id": "ag2",
+    "tool_input": {
+     "description": "Research hooks",
+     "subagent_type": "general-purpose"
+    }
+   },
+   "now": "2026-12-07T10:01:30+01:00",
+   "now_ms": 1800000090000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SubagentStart",
+    "agent_id": "a1",
+    "agent_type": "Explore"
+   },
+   "now": "2026-12-07T10:02:00+01:00",
+   "now_ms": 1800000120000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "agent_id": "a1",
+    "tool_name": "Grep",
+    "tool_use_id": "g1",
+    "tool_input": {
+     "pattern": "foo"
+    }
+   },
+   "now": "2026-12-07T10:03:00+01:00",
+   "now_ms": 1800000180000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PostToolUse",
+    "agent_id": "a1",
+    "tool_name": "Grep",
+    "tool_use_id": "g1",
+    "tool_input": {}
+   },
+   "now": "2026-12-07T10:03:30+01:00",
+   "now_ms": 1800000210000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "PreToolUse",
+    "agent_id": "a1",
+    "tool_name": "Agent",
+    "tool_use_id": "ag3",
+    "tool_input": {
+     "description": "inner"
+    }
+   },
+   "now": "2026-12-07T10:03:42+01:00",
+   "now_ms": 1800000222000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SubagentStop",
+    "agent_id": "a2",
+    "agent_type": "general-purpose",
+    "model": "sonnet",
+    "agent_transcript_path": "/x/a2.jsonl"
+   },
+   "now": "2026-12-07T10:05:00+01:00",
+   "now_ms": 1800000300000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SubagentStart",
+    "agent_id": "a2",
+    "agent_type": "general-purpose"
+   },
+   "now": "2026-12-07T10:04:00+01:00",
+   "now_ms": 1800000240000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SubagentStart",
+    "agent_id": "a3"
+   },
+   "now": "2026-12-07T10:05:30+01:00",
+   "now_ms": 1800000330000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SubagentStop",
+    "agent_id": "p1",
+    "agent_type": ""
+   },
+   "now": "2026-12-07T10:06:00+01:00",
+   "now_ms": 1800000360000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SubagentStop",
+    "agent_id": "a1",
+    "agent_type": "Explore"
+   },
+   "now": "2026-12-07T10:07:00+01:00",
+   "now_ms": 1800000420000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SubagentStop",
+    "agent_id": "a4",
+    "agent_type": "Plan"
+   },
+   "now": "2026-12-07T10:08:00+01:00",
+   "now_ms": 1800000480000
+  },
+  {
+   "event": {
+    "session_id": "abcdef1234",
+    "cwd": "/nonexistent-golden/work/proj",
+    "hook_event_name": "SessionEnd",
+    "reason": "exit"
+   },
+   "now": "2026-12-07T10:09:00+01:00",
+   "now_ms": 1800000540000
+  }
+ ],
+ "after": [
+  {
+   "step": 0,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:00:00+01:00",
+    "last_hook": "UserPromptSubmit",
+    "agents": {},
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000000000
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:00:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:00:00+01:00",
+      "state": "running",
+      "note": "thinking",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [],
+    "usage": null
+   }
+  },
+  {
+   "step": 1,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:01:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Search repos",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000060000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     }
+    ],
+    "tool_seq": 1,
+    "pending_agents": [
+     {
+      "description": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku"
+     }
+    ]
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:00+01:00",
+      "state": "running",
+      "note": "Agent: Search repos",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 2,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:01:30+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {},
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000090000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     }
+    ],
+    "tool_seq": 2,
+    "pending_agents": [
+     {
+      "description": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku"
+     },
+     {
+      "description": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": null
+     }
+    ]
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:01:30+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:01:30+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks",
+      "started": "2026-12-07T10:00:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 3,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:02:00+01:00",
+    "last_hook": "SubagentStart",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:02:00+01:00",
+      "ended": null,
+      "activity": null
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000120000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     }
+    ],
+    "tool_seq": 2,
+    "pending_agents": [
+     {
+      "description": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": null
+     }
+    ]
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:02:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:02:00+01:00",
+      "note": "Explore",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 4,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:03:00+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:03:00+01:00",
+      "ended": null,
+      "activity": "Grep foo"
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "event_ms": 1800000180000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": null,
+      "summary": "foo",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 3,
+    "pending_agents": [
+     {
+      "description": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": null
+     }
+    ]
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:03:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:03:00+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:03:00+01:00",
+      "note": "Explore · Grep foo",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 0
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": null,
+      "summary": "foo",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 5,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:03:30+01:00",
+    "last_hook": "PostToolUse",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:03:30+01:00",
+      "ended": null,
+      "activity": "Grep foo"
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000210000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 3,
+    "pending_agents": [
+     {
+      "description": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": null
+     }
+    ],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:03:30+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:03:30+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:03:30+01:00",
+      "note": "Explore · Grep foo",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 6,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:03:42+01:00",
+    "last_hook": "PreToolUse",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:03:42+01:00",
+      "ended": null,
+      "activity": "Agent: inner"
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000222000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [
+     {
+      "description": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": null
+     },
+     {
+      "description": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null
+     }
+    ],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:03:42+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:03:42+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:03:42+01:00",
+      "note": "Explore · Agent: inner",
+      "started": "2026-12-07T10:02:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 7,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:05:00+01:00",
+    "last_hook": "SubagentStop",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:03:42+01:00",
+      "ended": null,
+      "activity": "Agent: inner"
+     },
+     "a2": {
+      "title": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": "sonnet",
+      "started": "2026-12-07T10:05:00+01:00",
+      "state": "done",
+      "ended": "2026-12-07T10:05:00+01:00",
+      "updated": "2026-12-07T10:05:00+01:00",
+      "activity": null,
+      "transcript_path": "/x/a2.jsonl"
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000300000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [
+     {
+      "description": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null
+     }
+    ],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:05:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:05:00+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:03:42+01:00",
+      "note": "Explore · Agent: inner",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:05:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:05:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 8,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:04:00+01:00",
+    "last_hook": "SubagentStart",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:03:42+01:00",
+      "ended": null,
+      "activity": "Agent: inner"
+     },
+     "a2": {
+      "title": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": "sonnet",
+      "state": "done",
+      "started": "2026-12-07T10:04:00+01:00",
+      "updated": "2026-12-07T10:04:00+01:00",
+      "ended": "2026-12-07T10:04:00+01:00",
+      "activity": null
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000300000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [
+     {
+      "description": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null
+     }
+    ],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:04:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:03:42+01:00",
+      "note": "Explore · Agent: inner",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 9,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:05:30+01:00",
+    "last_hook": "SubagentStart",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:03:42+01:00",
+      "ended": null,
+      "activity": "Agent: inner"
+     },
+     "a2": {
+      "title": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": "sonnet",
+      "state": "done",
+      "started": "2026-12-07T10:04:00+01:00",
+      "updated": "2026-12-07T10:04:00+01:00",
+      "ended": "2026-12-07T10:04:00+01:00",
+      "activity": null
+     },
+     "a3": {
+      "title": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null,
+      "state": "running",
+      "started": "2026-12-07T10:05:30+01:00",
+      "updated": "2026-12-07T10:05:30+01:00",
+      "ended": null,
+      "activity": null
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000330000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:05:30+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:03:42+01:00",
+      "note": "Explore · Agent: inner",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: inner",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a3",
+      "parent_agent_id": "a1",
+      "model": null,
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "started": "2026-12-07T10:05:30+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 10,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:06:00+01:00",
+    "last_hook": "SubagentStop",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "running",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:03:42+01:00",
+      "ended": null,
+      "activity": "Agent: inner"
+     },
+     "a2": {
+      "title": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": "sonnet",
+      "state": "done",
+      "started": "2026-12-07T10:04:00+01:00",
+      "updated": "2026-12-07T10:04:00+01:00",
+      "ended": "2026-12-07T10:04:00+01:00",
+      "activity": null
+     },
+     "a3": {
+      "title": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null,
+      "state": "running",
+      "started": "2026-12-07T10:05:30+01:00",
+      "updated": "2026-12-07T10:05:30+01:00",
+      "ended": null,
+      "activity": null
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000360000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:06:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:06:00+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:03:42+01:00",
+      "note": "Explore · Agent: inner",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: inner",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a3",
+      "parent_agent_id": "a1",
+      "model": null,
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "started": "2026-12-07T10:05:30+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 11,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:07:00+01:00",
+    "last_hook": "SubagentStop",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "done",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:07:00+01:00",
+      "ended": "2026-12-07T10:07:00+01:00",
+      "activity": null
+     },
+     "a2": {
+      "title": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": "sonnet",
+      "state": "done",
+      "started": "2026-12-07T10:04:00+01:00",
+      "updated": "2026-12-07T10:04:00+01:00",
+      "ended": "2026-12-07T10:04:00+01:00",
+      "activity": null
+     },
+     "a3": {
+      "title": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null,
+      "state": "running",
+      "started": "2026-12-07T10:05:30+01:00",
+      "updated": "2026-12-07T10:05:30+01:00",
+      "ended": null,
+      "activity": null
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000420000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:07:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:07:00+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: inner",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a3",
+      "parent_agent_id": "a1",
+      "model": null,
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "started": "2026-12-07T10:05:30+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:07:00+01:00",
+      "note": "Explore",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 12,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "working",
+    "last_event": "2026-12-07T10:08:00+01:00",
+    "last_hook": "SubagentStop",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "done",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:07:00+01:00",
+      "ended": "2026-12-07T10:07:00+01:00",
+      "activity": null
+     },
+     "a2": {
+      "title": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": "sonnet",
+      "state": "done",
+      "started": "2026-12-07T10:04:00+01:00",
+      "updated": "2026-12-07T10:04:00+01:00",
+      "ended": "2026-12-07T10:04:00+01:00",
+      "activity": null
+     },
+     "a3": {
+      "title": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null,
+      "state": "running",
+      "started": "2026-12-07T10:05:30+01:00",
+      "updated": "2026-12-07T10:05:30+01:00",
+      "ended": null,
+      "activity": null
+     },
+     "a4": {
+      "title": "Plan",
+      "type": "Plan",
+      "parent": null,
+      "model": null,
+      "started": "2026-12-07T10:08:00+01:00",
+      "state": "done",
+      "ended": "2026-12-07T10:08:00+01:00",
+      "updated": "2026-12-07T10:08:00+01:00",
+      "activity": null
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": "Agent: Research hooks",
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000480000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [],
+    "tools": 1
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:08:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "working",
+      "updated_at": "2026-12-07T10:08:00+01:00",
+      "state": "running",
+      "note": "Agent: Research hooks · 1 tool calls",
+      "started": "2026-12-07T10:00:00+01:00"
+     },
+     {
+      "title": "Agent: inner",
+      "state": "running",
+      "kind": "agent",
+      "agent_id": "a3",
+      "parent_agent_id": "a1",
+      "model": null,
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "started": "2026-12-07T10:05:30+01:00"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:07:00+01:00",
+      "note": "Explore",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     },
+     {
+      "title": "Agent: Plan",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a4",
+      "parent_agent_id": null,
+      "model": null,
+      "updated_at": "2026-12-07T10:08:00+01:00",
+      "note": "Plan",
+      "started": "2026-12-07T10:08:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": null,
+      "outcome": "running",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "step": 13,
+   "session": {
+    "session_id": "abcdef1234",
+    "project_dir": "/nonexistent-golden/work/proj",
+    "project": "proj",
+    "cwd": "/nonexistent-golden/work/proj",
+    "started": "2026-12-07T10:00:00+01:00",
+    "phase": "ended",
+    "last_event": "2026-12-07T10:09:00+01:00",
+    "last_hook": "SessionEnd",
+    "agents": {
+     "a1": {
+      "title": "Search repos",
+      "type": "Explore",
+      "parent": null,
+      "model": "haiku",
+      "state": "done",
+      "started": "2026-12-07T10:02:00+01:00",
+      "updated": "2026-12-07T10:07:00+01:00",
+      "ended": "2026-12-07T10:07:00+01:00",
+      "activity": null
+     },
+     "a2": {
+      "title": "Research hooks",
+      "type": "general-purpose",
+      "parent": null,
+      "model": "sonnet",
+      "state": "done",
+      "started": "2026-12-07T10:04:00+01:00",
+      "updated": "2026-12-07T10:04:00+01:00",
+      "ended": "2026-12-07T10:04:00+01:00",
+      "activity": null
+     },
+     "a3": {
+      "title": "inner",
+      "type": null,
+      "parent": "a1",
+      "model": null,
+      "state": "done",
+      "started": "2026-12-07T10:05:30+01:00",
+      "updated": "2026-12-07T10:05:30+01:00",
+      "ended": "2026-12-07T10:09:00+01:00",
+      "activity": null
+     },
+     "a4": {
+      "title": "Plan",
+      "type": "Plan",
+      "parent": null,
+      "model": null,
+      "started": "2026-12-07T10:08:00+01:00",
+      "state": "done",
+      "ended": "2026-12-07T10:08:00+01:00",
+      "updated": "2026-12-07T10:08:00+01:00",
+      "activity": null
+     }
+    },
+    "prompt": "research",
+    "turn_started": "2026-12-07T10:00:00+01:00",
+    "waiting_reason": null,
+    "activity": null,
+    "run_seq": 1,
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:09:00+01:00",
+      "outcome": "failed",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "event_ms": 1800000540000,
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "started_ms": 1800000060000,
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "started_ms": 1800000090000,
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "started_ms": 1800000180000,
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "started_ms": 1800000222000,
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "tool_seq": 4,
+    "pending_agents": [],
+    "tools": 1,
+    "ended": "2026-12-07T10:09:00+01:00",
+    "end_reason": "exit"
+   },
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:09:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "ended",
+      "updated_at": "2026-12-07T10:09:00+01:00",
+      "state": "done",
+      "note": "session ended (exit) · 1 tool calls"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:07:00+01:00",
+      "note": "Explore",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     },
+     {
+      "title": "Agent: inner",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a3",
+      "parent_agent_id": "a1",
+      "model": null,
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "started": "2026-12-07T10:05:30+01:00"
+     },
+     {
+      "title": "Agent: Plan",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a4",
+      "parent_agent_id": null,
+      "model": null,
+      "updated_at": "2026-12-07T10:08:00+01:00",
+      "note": "Plan",
+      "started": "2026-12-07T10:08:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:09:00+01:00",
+      "outcome": "failed",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "renders": [
+  {
+   "now": "2026-12-07T10:09:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:09:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "ended",
+      "updated_at": "2026-12-07T10:09:00+01:00",
+      "state": "done",
+      "note": "session ended (exit) · 1 tool calls"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:07:00+01:00",
+      "note": "Explore",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     },
+     {
+      "title": "Agent: inner",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a3",
+      "parent_agent_id": "a1",
+      "model": null,
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "started": "2026-12-07T10:05:30+01:00"
+     },
+     {
+      "title": "Agent: Plan",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a4",
+      "parent_agent_id": null,
+      "model": null,
+      "updated_at": "2026-12-07T10:08:00+01:00",
+      "note": "Plan",
+      "started": "2026-12-07T10:08:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:09:00+01:00",
+      "outcome": "failed",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "now": "2026-12-07T10:30:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:09:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "ended",
+      "updated_at": "2026-12-07T10:09:00+01:00",
+      "state": "done",
+      "note": "session ended (exit) · 1 tool calls"
+     },
+     {
+      "title": "Agent: Search repos",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a1",
+      "parent_agent_id": null,
+      "model": "haiku",
+      "updated_at": "2026-12-07T10:07:00+01:00",
+      "note": "Explore",
+      "started": "2026-12-07T10:02:00+01:00"
+     },
+     {
+      "title": "Agent: Research hooks",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a2",
+      "parent_agent_id": null,
+      "model": "sonnet",
+      "updated_at": "2026-12-07T10:04:00+01:00",
+      "note": "general-purpose",
+      "started": "2026-12-07T10:04:00+01:00"
+     },
+     {
+      "title": "Agent: inner",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a3",
+      "parent_agent_id": "a1",
+      "model": null,
+      "updated_at": "2026-12-07T10:05:30+01:00",
+      "started": "2026-12-07T10:05:30+01:00"
+     },
+     {
+      "title": "Agent: Plan",
+      "state": "done",
+      "kind": "agent",
+      "agent_id": "a4",
+      "parent_agent_id": null,
+      "model": null,
+      "updated_at": "2026-12-07T10:08:00+01:00",
+      "note": "Plan",
+      "started": "2026-12-07T10:08:00+01:00"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:09:00+01:00",
+      "outcome": "failed",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "now": "2026-12-07T11:20:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:09:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "ended",
+      "updated_at": "2026-12-07T10:09:00+01:00",
+      "state": "done",
+      "note": "session ended (exit) · 1 tool calls"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:09:00+01:00",
+      "outcome": "failed",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  },
+  {
+   "now": "2026-12-07T15:00:00+01:00",
+   "render": {
+    "owner": "proj · abcdef12",
+    "updated": "2026-12-07T10:09:00+01:00",
+    "generator": "devmonitor",
+    "host": "golden-host",
+    "agent": "claude",
+    "session_id": "abcdef1234",
+    "session_name": null,
+    "project_dir": "/nonexistent-golden/work/proj",
+    "source": "hooks",
+    "tasks": [
+     {
+      "title": "research",
+      "kind": "session",
+      "phase": "ended",
+      "updated_at": "2026-12-07T10:09:00+01:00",
+      "state": "done",
+      "note": "session ended (exit) · 1 tool calls"
+     }
+    ],
+    "runs": [
+     {
+      "id": "run-1",
+      "started_at": "2026-12-07T10:00:00+01:00",
+      "ended_at": "2026-12-07T10:09:00+01:00",
+      "outcome": "failed",
+      "summary": "research",
+      "tool_calls": 1
+     }
+    ],
+    "tool_calls": [
+     {
+      "id": "ag1",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:00+01:00",
+      "duration_ms": null,
+      "summary": "Search repos"
+     },
+     {
+      "id": "ag2",
+      "tool": "Task",
+      "status": "running",
+      "started_at": "2026-12-07T10:01:30+01:00",
+      "duration_ms": null,
+      "summary": "Research hooks"
+     },
+     {
+      "id": "g1",
+      "tool": "Grep",
+      "status": "success",
+      "started_at": "2026-12-07T10:03:00+01:00",
+      "duration_ms": 30000,
+      "summary": "foo",
+      "agent_id": "a1"
+     },
+     {
+      "id": "ag3",
+      "tool": "Agent",
+      "status": "running",
+      "started_at": "2026-12-07T10:03:42+01:00",
+      "duration_ms": null,
+      "summary": "inner",
+      "agent_id": "a1"
+     }
+    ],
+    "usage": null
+   }
+  }
+ ],
+ "prune": {
+  "now": "2026-12-08T16:00:00+01:00",
+  "dropped": [
+   "a1",
+   "a2",
+   "a3",
+   "a4"
+  ],
+  "session": {
+   "session_id": "abcdef1234",
+   "project_dir": "/nonexistent-golden/work/proj",
+   "project": "proj",
+   "cwd": "/nonexistent-golden/work/proj",
+   "started": "2026-12-07T10:00:00+01:00",
+   "phase": "ended",
+   "last_event": "2026-12-07T10:09:00+01:00",
+   "last_hook": "SessionEnd",
+   "agents": {},
+   "prompt": "research",
+   "turn_started": "2026-12-07T10:00:00+01:00",
+   "waiting_reason": null,
+   "activity": null,
+   "run_seq": 1,
+   "runs": [
+    {
+     "id": "run-1",
+     "started_at": "2026-12-07T10:00:00+01:00",
+     "ended_at": "2026-12-07T10:09:00+01:00",
+     "outcome": "failed",
+     "summary": "research",
+     "tool_calls": 1
+    }
+   ],
+   "event_ms": 1800000540000,
+   "tool_calls": [
+    {
+     "id": "ag1",
+     "tool": "Agent",
+     "status": "running",
+     "started_at": "2026-12-07T10:01:00+01:00",
+     "started_ms": 1800000060000,
+     "duration_ms": null,
+     "summary": "Search repos"
+    },
+    {
+     "id": "ag2",
+     "tool": "Task",
+     "status": "running",
+     "started_at": "2026-12-07T10:01:30+01:00",
+     "started_ms": 1800000090000,
+     "duration_ms": null,
+     "summary": "Research hooks"
+    },
+    {
+     "id": "g1",
+     "tool": "Grep",
+     "status": "success",
+     "started_at": "2026-12-07T10:03:00+01:00",
+     "started_ms": 1800000180000,
+     "duration_ms": 30000,
+     "summary": "foo",
+     "agent_id": "a1"
+    },
+    {
+     "id": "ag3",
+     "tool": "Agent",
+     "status": "running",
+     "started_at": "2026-12-07T10:03:42+01:00",
+     "started_ms": 1800000222000,
+     "duration_ms": null,
+     "summary": "inner",
+     "agent_id": "a1"
+    }
+   ],
+   "tool_seq": 4,
+   "pending_agents": [],
+   "tools": 1,
+   "ended": "2026-12-07T10:09:00+01:00",
+   "end_reason": "exit"
+  }
+ },
+ "transcripts": null,
+ "usage_summary": null
+}
