@@ -48,6 +48,10 @@ def _patterns() -> dict:
             attr=re.compile(r'([\w-]+)="([^"]*)"'),
             cmd_name=re.compile(r"<command-name>(.*?)</command-name>", re.S),
             cmd_args=re.compile(r"<command-args>(.*?)</command-args>", re.S),
+            task_note=re.compile(r"<task-notification>(.*?)(?:</task-notification>|$)", re.S),
+            task_status=re.compile(r"<status>(.*?)</status>", re.S),
+            task_summary=re.compile(r"<summary>(.*?)</summary>", re.S),
+            quoted=re.compile(r'"([^"]{1,200})"'),
             hash_id=re.compile(r"#(\d+)"),
             number=re.compile(r"\b(\d+)\b"),
         )
@@ -72,6 +76,19 @@ def prompt_title(prompt: Any, limit: int = 120) -> str:
             name = "/" + name
         args = p["cmd_args"].search(text)
         return short(f"{name} {first_line(args.group(1)) if args else ''}".strip(), limit)
+    note = p["task_note"].search(text)
+    if note:
+        # A background task finished: never show its id or output path, only the
+        # status and its description (the quoted part of the summary).
+        body = note.group(1)
+        status = p["task_status"].search(body)
+        summary = p["task_summary"].search(body)
+        label = ""
+        if summary:
+            quoted = p["quoted"].search(summary.group(1))
+            label = quoted.group(1) if quoted else first_line(summary.group(1))
+        state = first_line(status.group(1)) if status else "finished"
+        return short(f"Background task {state}: {label}" if label else f"Background task {state}", limit)
     cross = p["cross"].search(text)
     if cross:
         attrs = dict(p["attr"].findall(cross.group(1)))
@@ -146,6 +163,11 @@ def _close_run(session: dict, now: str, outcome: str) -> None:
     if run:
         run["ended_at"] = now
         run["outcome"] = outcome
+
+
+def close_open_run(session: dict, now: str, outcome: str) -> None:
+    """Public for the engine (registry says idle, Stop never arrived)."""
+    _close_run(session, now, outcome)
 
 
 def _set_run_outcome(session: dict, outcome: str) -> None:

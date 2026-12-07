@@ -69,6 +69,10 @@ Each file is `data/tasks.d/claude-<project>-<id8>.json` and is written atomicall
   - `outcome` is `running`, `waiting` (permission prompt open), `success` (Stop) or `failed`.
   - `failed` means StopFailure, a SessionEnd during the run, or a new prompt before
     the run's Stop, which usually means an interrupt.
+  - The engine closes a run as `success` if the registry has reported the session
+    `idle` for more than 20 s without a Stop event.
+- **Prompt titles:** task notifications (`<task-notification>`) become
+  `Background task <status>: <description>`. Task ids and output paths never appear.
 - **`tool_calls`:** the last 10 calls,
   `[{id, tool, status, started_at, duration_ms, summary, agent_id?, error?}]`.
   - `status` is `running`, `success` or `error`; `error` is `tool failed` or `interrupted`.

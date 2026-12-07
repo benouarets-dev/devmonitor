@@ -69,6 +69,7 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
                 changes["in_registry"] = True
             if entry.get("name") and entry["name"] != session.get("name"):
                 changes["name"] = entry["name"]
+        close_run = False
         agent_models: dict[str, str] = {}
         if session.get("transcript_path") and (session.get("phase") != "ended" or not session.get("usage_final")):
             try:
@@ -78,13 +79,31 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
             if session.get("phase") == "ended":
                 changes["usage_final"] = True
             agent_models = _agent_models(session, state or {})
+        if (
+            entry
+            and entry.get("status") == "idle"
+            and session.get("phase") == "working"
+            and (age_seconds(session.get("last_event"), now) or 0) > REGISTRY_IDLE_GRACE
+        ):
+            # Claude Code says the session is idle, but its Stop never reached us (turns
+            # started by a cross-session message or a task notification, or a lost async
+            # event): close the turn instead of leaving it "running" on the dashboard.
+            changes.update(phase="idle", activity=None)
+            close_run = True
         if not entry and session.get("in_registry") and session.get("phase") != "ended":
             # The process is gone without a SessionEnd event (crash, kill).
             changes.update(phase="ended", ended=now.isoformat(timespec="seconds"),
                            end_reason="process exited", activity=None)
         if changes or agent_models:
             with store.edit_session(cfg, session["session_id"]) as s:
+                if close_run and s.get("phase") != "working":
+                    changes = {}  # a hook got there first
+                    close_run = False
                 s.update(changes)
+                if close_run:
+                    from devmonitor.events import close_open_run
+
+                    close_open_run(s, now.isoformat(timespec="seconds"), "success")
                 for agent_id, model in agent_models.items():
                     if agent_id in (s.get("agents") or {}):
                         s["agents"][agent_id]["model"] = model
@@ -127,6 +146,10 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
 
 
 HEARTBEAT_EVERY = 10.0
+
+
+# Seconds a session must have been quiet before the registry's "idle" closes its turn.
+REGISTRY_IDLE_GRACE = 20.0
 
 
 def heartbeat_path(cfg: Config):

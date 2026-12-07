@@ -104,11 +104,15 @@ devmonitor writes one file per session: `data/tasks.d/claude-<project>-<id8>.jso
   sessions find it.
 - **The session task** comes first. Its title is the latest prompt, cleaned up: slash
   commands become `/cmd args`, messages from other sessions become
-  `Message from <name>: …`.
+  `Message from <name>: …`, and finished background tasks become
+  `Background task <status>: <description>` (never their id or output path).
   - `running` while Claude works. The note is the current tool, e.g.
     `Bash: Run the test suite`, plus "no event for N min" when it goes quiet.
   - `blocked` while a permission prompt is open or after a failed turn.
   - `done` when the turn has finished or the session has ended.
+  - If Claude Code's registry has reported the session `idle` for more than 20 s while
+    devmonitor still shows it working, the engine closes the turn. That happens when a
+    Stop event never arrives, e.g. for turns started by a message or a task notification.
 - **Agent tasks** (`Agent: <description>`) are `running` until the subagent stops, then
   `done` for 1 h. They carry `model` and `parent_agent_id`.
 - **Todo tasks** come from TodoWrite and TaskCreate/TaskUpdate: pending → queued,

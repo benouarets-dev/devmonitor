@@ -129,6 +129,18 @@ class EventTests(unittest.TestCase):
         self.assertEqual(prompt_title("x" * 300)[-1], "…")
         self.assertEqual(len(prompt_title("x" * 300)), 120)
 
+    def test_task_notification_title(self):
+        from devmonitor.events import prompt_title
+        note = ('<task-notification> <task-id>bi567qaf3</task-id> <tool-use-id>toolu_1</tool-use-id> '
+                '<output-file>/tmp/x/tasks/bi567qaf3.output</output-file> <status>failed</status> '
+                '<summary>Background command "Push rebased branch and run gate" failed with exit code 1</summary>'
+                '</task-notification>')
+        title = prompt_title(note)
+        self.assertEqual(title, "Background task failed: Push rebased branch and run gate")
+        self.assertNotIn("bi567qaf3", title)
+        self.assertEqual(prompt_title("<task-notification><task-id>x1</task-id></task-notification>"),
+                         "Background task finished")
+
     def test_describe_tool(self):
         self.assertEqual(describe_tool("mcp__github__create_pr", {}), "github: create_pr")
         self.assertEqual(describe_tool("Edit", {"file_path": "/a/b/c.py"}, "/a"), "Edit b/c.py")
@@ -303,6 +315,26 @@ class RegistryTests(TempCase):
         self.assertEqual(plain["owner"], "opngw-dash")
         self.assertEqual(plain["source"], "registry")
         self.assertEqual(plain["tasks"][0]["state"], "done")
+
+    def test_registry_idle_closes_stuck_turn(self):
+        self._register("hooked01", "devmonitor", status="idle")
+        with store.edit_session(self.cfg, "hooked01") as s:
+            apply_event(s, ev("UserPromptSubmit", prompt="msg"), iso(0), 1)
+        engine.tick(self.cfg, T0 + timedelta(seconds=5))  # within the grace period: untouched
+        self.assertEqual(store.read_json(store.session_path(self.cfg, "hooked01"))["phase"], "working")
+        engine.tick(self.cfg, T0 + timedelta(minutes=1))
+        s = store.read_json(store.session_path(self.cfg, "hooked01"))
+        self.assertEqual(s["phase"], "idle")
+        self.assertEqual(s["runs"][-1]["outcome"], "success")
+        out = json.loads((self.cfg.tasks_dir / "claude-devmonitor-hooked01.json").read_text())
+        self.assertEqual(out["tasks"][0]["state"], "done")
+
+    def test_registry_busy_keeps_turn(self):
+        self._register("hooked01", "devmonitor", status="busy")
+        with store.edit_session(self.cfg, "hooked01") as s:
+            apply_event(s, ev("UserPromptSubmit", prompt="long build"), iso(0), 1)
+        engine.tick(self.cfg, T0 + timedelta(minutes=30))
+        self.assertEqual(store.read_json(store.session_path(self.cfg, "hooked01"))["phase"], "working")
 
     def test_exited_process_ends_session(self):
         self._register("hooked01", "devmonitor")
