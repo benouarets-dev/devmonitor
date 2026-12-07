@@ -12,6 +12,7 @@ from devmonitor import store
 
 REPO = Path(__file__).resolve().parent.parent
 WRAPPER = REPO / "bin" / "devmonitor"
+HOOK_ENTRY = REPO / "bin" / "devmonitor-hook"
 SKILL_SRC = REPO / "skills" / "devmonitor"
 
 # Every event devmonitor understands. No matcher: each entry matches all.
@@ -29,7 +30,8 @@ HOOK_EVENTS = (
     "SubagentStop",
     "SessionEnd",
 )
-MARKER = "devmonitor hook"
+# Both the current and the old wrapper-based command mark a hook as ours.
+MARKERS = ("devmonitor-hook", "devmonitor hook")
 
 
 def default_settings() -> Path:
@@ -37,12 +39,24 @@ def default_settings() -> Path:
 
 
 def hook_command(executable: Path | None = None) -> str:
-    # The command must end in "devmonitor hook" so uninstall can find it.
-    return f"{executable or WRAPPER} hook"
+    """The command written into settings: python3 -S straight on the hook entry.
+
+    No shell wrapper and no site import: the hook runs twice per tool call in every
+    session, and both cost more than the hook itself. `executable` is for tests.
+    """
+    if executable is not None:
+        return f"{executable} hook"
+    import shlex
+
+    return f"python3 -S {shlex.quote(str(HOOK_ENTRY))}"
 
 
 def _is_ours(entry: dict) -> bool:
-    return any(MARKER in str(h.get("command", "")) for h in entry.get("hooks", []) if isinstance(h, dict))
+    return any(
+        any(m in str(h.get("command", "")) for m in MARKERS)
+        for h in entry.get("hooks", [])
+        if isinstance(h, dict)
+    )
 
 
 def merge_hooks(settings: dict, command: str, events=HOOK_EVENTS) -> dict:
@@ -50,8 +64,9 @@ def merge_hooks(settings: dict, command: str, events=HOOK_EVENTS) -> dict:
     strip_hooks(settings)
     hooks = settings.setdefault("hooks", {})
     for event in events:
+        # async: Claude Code does not wait for the hook (devmonitor only observes).
         hooks.setdefault(event, []).append(
-            {"hooks": [{"type": "command", "command": command, "timeout": 5}]}
+            {"hooks": [{"type": "command", "command": command, "timeout": 10, "async": True}]}
         )
     return settings
 
@@ -120,11 +135,39 @@ def has_hooks(project: Path, command: str) -> bool:
     for event in HOOK_EVENTS:
         entries = hooks.get(event) or []
         if not any(
-            isinstance(h, dict) and h.get("command") == command
+            isinstance(h, dict) and h.get("command") == command and h.get("async") is True
             for e in entries if isinstance(e, dict) for h in e.get("hooks", [])
         ):
             return False
     return True
+
+
+def _mtime(path: Path) -> int:
+    try:
+        return path.stat().st_mtime_ns
+    except OSError:
+        return 0
+
+
+def sync_signature(roots: list[Path]) -> tuple:
+    """Cheap fingerprint of everything that can add a project folder or break its hooks:
+    the roots' listings, each repo's .git/worktrees and each known settings file.
+    Only stat calls, no git process."""
+    parts: list = []
+    for root in roots:
+        parts.append((str(root), _mtime(root)))
+        for repo in git_projects(root):
+            parts.append((str(repo), _mtime(repo / ".git" / "worktrees"), _mtime(project_settings(repo))))
+            wt_dir = repo / ".git" / "worktrees"
+            if wt_dir.is_dir():
+                for wt in wt_dir.iterdir():
+                    gitdir = wt / "gitdir"
+                    try:
+                        checkout = Path(gitdir.read_text().strip()).parent
+                    except OSError:
+                        continue
+                    parts.append((str(checkout), _mtime(project_settings(checkout))))
+    return tuple(parts)
 
 
 def sync_hooks(roots: list[Path], command: str | None = None) -> list[str]:

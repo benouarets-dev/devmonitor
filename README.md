@@ -19,9 +19,9 @@ Python 3.11+, standard library only, nothing to install.
 
 ```
 Claude Code session (in a repo or worktree under ~/Projects)
-  │ hook event, JSON on stdin   (per-project hooks in <repo>/.claude/settings.local.json)
+  │ hook event, JSON on stdin, async   (per-project hooks in <repo>/.claude/settings.local.json)
   ▼
-devmonitor hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json   (session state, locked)
+devmonitor-hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json   (session state, locked)
                 └─▶ data/tasks.d/claude-<project>-<id8>.json        (rendered at once)
 
 devmonitor run   (systemd user service, every 2 s)
@@ -29,12 +29,27 @@ devmonitor run   (systemd user service, every 2 s)
   ├─ reads transcript JSONL incrementally    token usage per model, subagent models
   ├─ re-renders all sessions                 "no event for N min", expiry, orphan cleanup
   └─ every 30 s: hook sync                    per-project hooks into new repos and all git worktrees
+                                              (git only runs when a stat fingerprint changed)
 ```
 
-- **The hook** runs on every Claude Code event. It needs about 40 ms, never prints and
-  always exits 0. Errors go to `~/.local/state/devmonitor/hook.log`, so a broken hook
-  can never disturb a session.
+- **The hook** runs on every Claude Code event, twice per tool call.
+  - It is registered as `async`, so Claude Code never waits for it. Sessions pay no
+    latency for devmonitor.
+  - The command is `python3 -S <repo>/bin/devmonitor-hook`. There is no shell wrapper,
+    no site import, and only the imports one event needs.
+  - The work itself takes about 3 ms. The rest is Python's start-up.
+  - It never prints and always exits 0. Errors go to `~/.local/state/devmonitor/hook.log`,
+    so a broken hook can never disturb a session.
+  - Async hooks can reach the session lock out of order. Each hook carries the time its
+    process started, and an older event never turns the session's phase back. A
+    PostToolUse that overtakes its PreToolUse is settled when the start arrives, with
+    the correct duration.
 - **The engine** adds everything that needs a clock or reads more than one event.
+  - It writes files only when their content changed, and its heartbeat at most every 10 s.
+  - Transcripts are read from the last offset only.
+  - The hook sync fingerprints the roots, the `.git/worktrees` folders and the settings
+    files with stat calls. It only starts `git` when that fingerprint changes.
+  - Old hook entries (older command, not async) are migrated automatically.
 - **Per-project hooks.** Hooks are installed per project, never globally. Each repo and
   each of its worktrees (Orca workspaces, agent worktrees) gets its own
   `.claude/settings.local.json`. That file is git-ignored and never committed. The engine
@@ -73,7 +88,7 @@ Running sessions pick up the new settings at their next event. If one does not, 
 
 | Command | Purpose |
 | --- | --- |
-| `hook` | Handles one hook event (JSON on stdin). Called by Claude Code, not by you |
+| `hook` | Handles one hook event (JSON on stdin), the same as `bin/devmonitor-hook`. For manual tests; Claude Code calls `bin/devmonitor-hook` |
 | `run [--once] [--interval S]` | Runs the engine loop |
 | `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine also does this every 30 s) |
 | `status [--json]` | Shows the engine heartbeat, the sessions with hooks and the live sessions without hooks |
@@ -169,7 +184,7 @@ engine needs a restart after config changes: `systemctl --user restart devmonito
 - **A session is missing or shows "no hooks".** It was started outside `project_roots`.
   Check the folder in `devmonitor status`, and add its root to `project_roots` if needed.
 - **The hook seems to do nothing.** Check
-  `grep -c "devmonitor hook" <dir>/.claude/settings.local.json`; it should print 12.
+  `grep -c "devmonitor-hook" <dir>/.claude/settings.local.json`; it should print 12.
   Also check `~/.local/state/devmonitor/hook.log`.
 - **The engine is down.** Check `systemctl --user status devmonitor` and
   `journalctl --user -u devmonitor -n 50`.

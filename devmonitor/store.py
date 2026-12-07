@@ -5,19 +5,25 @@ from __future__ import annotations
 import fcntl
 import json
 import os
-import re
-import tempfile
+import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
 from devmonitor.config import Config
 
-_SAFE = re.compile(r"[^A-Za-z0-9_.-]+")
+_SAFE_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-")
 
 
 def safe_name(value: str) -> str:
-    return _SAFE.sub("-", value).strip("-.") or "unknown"
+    """Runs of unsafe characters become one "-" (no `re`: keeps the hook's startup small)."""
+    out: list[str] = []
+    for ch in str(value):
+        if ch in _SAFE_CHARS:
+            out.append(ch)
+        elif not out or out[-1] != "-":
+            out.append("-")
+    return "".join(out).strip("-.") or "unknown"
 
 
 def read_json(path: Path) -> Any:
@@ -37,14 +43,14 @@ def write_json(path: Path, data: Any, *, only_if_changed: bool = False) -> bool:
         except FileNotFoundError:
             pass
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    tmp = path.parent / f".{path.name}.{os.getpid()}.{time.monotonic_ns()}.tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
     try:
         with os.fdopen(fd, "w") as fh:
             fh.write(text)
-        os.chmod(tmp, 0o644)
         os.replace(tmp, path)
     except BaseException:
-        Path(tmp).unlink(missing_ok=True)
+        tmp.unlink(missing_ok=True)
         raise
     return True
 

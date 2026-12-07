@@ -11,7 +11,6 @@ import argparse
 import json
 import os
 import sys
-import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,38 +21,14 @@ from devmonitor.render import age_seconds, now_iso, output_path, render_session
 TASK_STATES = ("running", "blocked", "queued", "done")
 
 
-def _log_error(cfg, exc: BaseException) -> None:
-    """Hooks must never disturb Claude Code: errors go to a small log file."""
-    try:
-        log = cfg.state_dir / "hook.log"
-        log.parent.mkdir(parents=True, exist_ok=True)
-        if log.exists() and log.stat().st_size > 256 * 1024:
-            log.write_text("")
-        with open(log, "a") as fh:
-            fh.write(f"{now_iso()} {exc!r}\n{traceback.format_exc()}\n")
-    except OSError:
-        pass
-
-
 def cmd_hook(cfg, args) -> int:
-    from devmonitor.events import apply_event
+    """Same as bin/devmonitor-hook, for manual tests: `devmonitor hook < event.json`."""
+    from devmonitor import hook
 
     try:
-        raw = sys.stdin.read()
-        event = json.loads(raw) if raw.strip() else {}
-        session_id = event.get("session_id")
-        if not session_id:
-            return 0
-        from devmonitor import registry
-
-        event.setdefault("session_name", registry.name_of(cfg.claude_sessions_dir, session_id))
-        now = now_iso()
-        with store.edit_session(cfg, session_id) as session:
-            apply_event(session, event, now)
-            snapshot = dict(session)
-        store.write_json(output_path(cfg, snapshot), render_session(cfg, snapshot), only_if_changed=True)
+        hook.handle(sys.stdin.read(), cfg)
     except Exception as exc:  # noqa: BLE001 - a hook must always exit 0
-        _log_error(cfg, exc)
+        hook._log_error(cfg, exc)
     return 0
 
 
@@ -75,7 +50,7 @@ def cmd_status(cfg, args) -> int:
         try:
             os.kill(int(beat["pid"]), 0)
             age = age_seconds(beat.get("last_tick"), now) or 0
-            alive = age < max(10.0, 5 * float(beat.get("interval") or 2))
+            alive = age < 3 * max(float(beat.get("heartbeat_every") or 10), float(beat.get("interval") or 2))
         except (OSError, KeyError, ValueError):
             alive = False
     sessions = store.list_sessions(cfg)

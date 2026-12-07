@@ -2,8 +2,11 @@
 
 - **Usage:** read `skills/devmonitor/SKILL.md` first. It is the reference for setup,
   troubleshooting and the file contract.
-- **Standard library only.** No dependencies. `devmonitor hook` runs on every Claude
-  Code event and must start in about 40 ms.
+- **Standard library only.** No dependencies.
+- **Keep the hook path lean.** `bin/devmonitor-hook` runs async on every Claude Code event.
+  Its modules must not pull in heavy imports; `test_hook_imports_stay_small` checks this.
+- **Order the events.** Hooks run async, so events can arrive out of order. Keep the
+  `event_ms` ordering rules in `events.apply_event`.
 - **Hooks never fail.** `cmd_hook` always exits 0, prints nothing and logs to
   `hook.log`.
 - **No secrets in output.** Tool summaries come only from `events.tool_detail`, and

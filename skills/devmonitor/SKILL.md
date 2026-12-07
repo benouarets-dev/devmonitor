@@ -8,12 +8,17 @@ description: Set up, check or remove devmonitor, the Python engine that streams 
 devmonitor lives in `~/Projects/devmonitor` (Python 3.11+, standard library only).
 It has two parts:
 
-- **Hook** (`devmonitor hook`): Claude Code calls it on every hook event with the
+- **Hook** (`python3 -S ~/Projects/devmonitor/bin/devmonitor-hook`, registered as `async`
+  so Claude Code never waits for it): Claude Code calls it on every hook event with the
   event JSON on stdin. It updates that session's state in
   `~/.local/state/devmonitor/sessions/` and rewrites the session's task file
   `claude-<project>-<id8>.json` in the dashboard's `data/tasks.d/` at once.
   It never prints and always exits 0, and it logs errors to
   `~/.local/state/devmonitor/hook.log`.
+  - Async events may reach the lock out of order. Each one carries its process start
+    time (`event_ms`), so late events cannot turn the phase back.
+  - A PostToolUse that overtakes its PreToolUse waits in `early_done` until the start
+    arrives.
 - **Engine** (`devmonitor run`): a loop (every 2 s) that adds what needs a clock:
   "no event for N min" notes, finished subagents expiring, ended sessions (after
   15 min) and stale ones (6 h without an event) leaving the dashboard, and
@@ -32,6 +37,9 @@ The wrapper needs no install.
 repos too, such as Orca workspaces under `~/orca/workspaces` and agent worktrees.
 New repos and worktrees are covered automatically, so no manual reinstall is needed.
 `devmonitor sync` does the same once by hand.
+- The engine only starts `git` when a stat fingerprint changes: the root listings,
+  `.git/worktrees` and the settings files.
+- It replaces outdated devmonitor entries (old wrapper command, or not async) in place.
 
 ## What the dashboard shows per session
 
@@ -133,7 +141,7 @@ session may need `/hooks` or a restart.
   session with hooks (phase, idle minutes, current activity) and every live session
   without hooks (with the folder it was started in). Add `--json` for the full state.
 - **No session files:** check that the hooks are in the project's settings file
-  (`grep -c "devmonitor hook" <dir>/.claude/settings.local.json` should print 12).
+  (`grep -c "devmonitor-hook" <dir>/.claude/settings.local.json` should print 12).
   Also check that `tasks dir` in `status` exists.
 - **Session only shows "no devmonitor hooks":** the session was started in a folder
   outside `project_roots`, i.e. not in a repo or worktree of a repo under `~/Projects`.
@@ -166,6 +174,9 @@ Removing the hooks leaves every other hook in place.
 
 ## Changing devmonitor
 
-- Keep it standard library only. The hook has to start in about 40 ms.
+- Keep it standard library only.
+- On the hook path (`hook.py`, `events.py`, `render.py`, `store.py`, `config.py`), do not
+  import argparse, tempfile, dataclasses, traceback, shutil or subprocess at module level.
+  `test_hook_imports_stay_small` checks this.
 - Add tests in `tests/` for every change and run `scripts/check.sh` before committing.
 - Update this skill in the same commit as any change to commands, events or task mapping.

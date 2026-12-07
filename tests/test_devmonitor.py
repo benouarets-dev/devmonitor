@@ -172,6 +172,28 @@ class RunAndToolCallTests(unittest.TestCase):
         self.assertEqual(calls[1]["duration_ms"], 600)
         self.assertNotIn("started_ms", calls[0])
 
+    def test_async_out_of_order(self):
+        s = {"session_id": "abcdef1234"}
+        apply_event(s, ev("UserPromptSubmit", prompt="go"), iso(0), 1000)
+        # PostToolUse (started at 1500) wins the lock before its PreToolUse (started at 1200).
+        apply_event(s, ev("PostToolUse", tool_name="Read", tool_use_id="r1", tool_input={}), iso(0), 1500)
+        apply_event(s, ev("PreToolUse", tool_name="Read", tool_use_id="r1", tool_input={"file_path": "/x"}), iso(0), 1200)
+        call = s["tool_calls"][-1]
+        self.assertEqual((call["status"], call["duration_ms"]), ("success", 300))
+        self.assertEqual(s["early_done"], {})
+        # Stop arrives, then a late PreToolUse from before it: the session stays idle.
+        apply_event(s, ev("Stop"), iso(1), 2000)
+        apply_event(s, ev("PreToolUse", tool_name="Bash", tool_use_id="b9", tool_input={"description": "late"}), iso(1), 1900)
+        self.assertEqual(s["phase"], "idle")
+        self.assertIsNone(s["activity"])
+        self.assertEqual(s["runs"][-1]["outcome"], "success")
+        self.assertEqual(s["tool_calls"][-1]["id"], "b9")  # bookkeeping still applied
+        # A late PermissionRequest does not reopen "waiting" after newer events.
+        apply_event(s, ev("UserPromptSubmit", prompt="again"), iso(2), 3000)
+        apply_event(s, ev("PreToolUse", tool_name="Read", tool_use_id="r2", tool_input={}), iso(2), 3200)
+        apply_event(s, ev("PermissionRequest", tool_name="Read", tool_input={}), iso(2), 3100)
+        self.assertEqual((s["phase"], s["runs"][-1]["outcome"]), ("working", "running"))
+
     def test_tool_calls_capped(self):
         s = {"session_id": "abcdef1234"}
         for i in range(15):
@@ -297,6 +319,14 @@ class RegistryTests(TempCase):
         self.assertEqual(agents["a2"]["title"], "Agent: inner")
 
 
+class StoreTests(unittest.TestCase):
+    def test_safe_name(self):
+        self.assertEqual(store.safe_name("opngw · abc/def"), "opngw-abc-def")
+        self.assertEqual(store.safe_name("../..//x"), "x")
+        self.assertEqual(store.safe_name("é"), "unknown")
+        self.assertEqual(store.safe_name("a_b.c-d"), "a_b.c-d")
+
+
 class InstallTests(TempCase):
     def test_merge_keeps_foreign_hooks(self):
         settings = {"theme": "dark", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "other"}]}]}}
@@ -314,6 +344,23 @@ class InstallTests(TempCase):
         data = json.loads(path.read_text())
         self.assertEqual(set(data["hooks"]), set(install.HOOK_EVENTS))
         self.assertTrue((Path(self.tmp.name) / "settings.json.devmonitor-bak").exists())
+        entry = data["hooks"]["PreToolUse"][0]["hooks"][0]
+        self.assertTrue(entry["async"])
+
+    def test_sync_migrates_old_sync_hooks(self):
+        proj = Path(self.tmp.name) / "p"
+        settings = install.project_settings(proj)
+        settings.parent.mkdir(parents=True)
+        old = {"hooks": {e: [{"hooks": [{"type": "command", "command": "/r/bin/devmonitor hook", "timeout": 5}]}]
+                         for e in install.HOOK_EVENTS}}
+        settings.write_text(json.dumps(old))
+        new_cmd = install.hook_command()
+        self.assertFalse(install.has_hooks(proj, new_cmd))
+        install.install_hooks(settings, new_cmd)
+        self.assertTrue(install.has_hooks(proj, new_cmd))
+        data = json.loads(settings.read_text())
+        self.assertEqual(len(data["hooks"]["Stop"]), 1)  # old entry replaced, not duplicated
+        self.assertIn("python3 -S", data["hooks"]["Stop"][0]["hooks"][0]["command"])
 
 
 class ProjectInstallTests(TempCase):
@@ -344,6 +391,14 @@ class ProjectInstallTests(TempCase):
         self.assertEqual(sorted(done), sorted([str(repo.resolve()), str(wt.resolve())]))
         self.assertTrue(install.has_hooks(wt, "/r/bin/devmonitor hook"))
         self.assertEqual(install.sync_hooks([root], "/r/bin/devmonitor hook"), [])  # idempotent
+        sig = install.sync_signature([root])
+        self.assertEqual(install.sync_signature([root]), sig)  # stable while nothing changes
+        wt2 = Path(self.tmp.name) / "elsewhere" / "wt2"
+        subprocess.run(["git", "-C", str(repo), "worktree", "add", "-q", str(wt2)], check=True, env=env)
+        self.assertNotEqual(install.sync_signature([root]), sig)  # a new worktree is noticed
+        (install.project_settings(wt) ).write_text("{}")  # hooks removed by hand
+        self.assertEqual(sorted(install.sync_hooks([root], "/r/bin/devmonitor hook")),
+                         sorted([str(wt.resolve()), str(wt2.resolve())]))
 
     def test_requires_a_target(self):
         r = subprocess.run([str(REPO / "bin" / "devmonitor"), "install", "hooks"], capture_output=True, text=True)
@@ -364,6 +419,29 @@ class CliTests(TempCase):
         self.assertEqual(r.stdout, "")
         out = json.loads((self.cfg.tasks_dir / "claude-devmonitor-abcdef12.json").read_text())
         self.assertEqual(out["tasks"][0]["state"], "running")
+
+    def test_fast_hook_entry(self):
+        env = {**os.environ, "DEVMONITOR_TASKS_DIR": str(self.cfg.tasks_dir),
+               "DEVMONITOR_STATE_DIR": str(self.cfg.state_dir), "DEVMONITOR_CONFIG": "/nonexistent",
+               "DEVMONITOR_CLAUDE_SESSIONS": str(self.cfg.claude_sessions_dir)}
+        cmd = ["python3", "-S", str(REPO / "bin" / "devmonitor-hook")]
+        r = subprocess.run(cmd, input=json.dumps(ev("UserPromptSubmit", prompt="fast")), env=env,
+                           capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
+        out = json.loads((self.cfg.tasks_dir / "claude-devmonitor-abcdef12.json").read_text())
+        self.assertEqual(out["tasks"][0]["title"], "fast")
+        # Broken input: still exit 0, silent, logged.
+        r = subprocess.run(cmd, input="{oops", env=env, capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
+        self.assertTrue((self.cfg.state_dir / "hook.log").exists())
+
+    def test_hook_imports_stay_small(self):
+        code = ("import sys; sys.path.insert(0, %r); import devmonitor.hook, devmonitor.events, "
+                "devmonitor.render, devmonitor.store; "
+                "print(','.join(m for m in ('argparse','tempfile','dataclasses','traceback','shutil','subprocess') if m in sys.modules))"
+                % str(REPO))
+        r = subprocess.run(["python3", "-S", "-c", code], capture_output=True, text=True, check=True)
+        self.assertEqual(r.stdout.strip(), "")
 
     def test_hook_never_fails(self):
         r = self._run("hook", stdin="{not json")

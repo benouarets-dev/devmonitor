@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -15,37 +14,49 @@ def _xdg(var: str, fallback: str) -> Path:
 CONFIG_FILE = _xdg("XDG_CONFIG_HOME", ".config") / "devmonitor" / "config.toml"
 
 
-@dataclass
 class Config:
-    # Folder the dashboard reads (opngw-dashboard/data/tasks.d).
-    tasks_dir: Path
-    # Folder for per-session state, locks, engine heartbeat and hook log.
-    state_dir: Path
-    # Engine tick in seconds.
-    interval: float = 2.0
-    # A working session without any event for this long gets a "quiet" note.
-    quiet_after: float = 10 * 60
-    # Sessions without any event for this long are removed from the dashboard.
-    stale_after: float = 6 * 3600
-    # Ended sessions stay visible (as done) for this long.
-    keep_ended: float = 15 * 60
-    # Finished subagents stay listed for this long.
-    keep_agents: float = 60 * 60
-    # File name prefix of generated task files; only these are ever deleted.
-    prefix: str = "claude-"
-    # Claude Code's live session registry (names, status).
-    claude_sessions_dir: Path = Path.home() / ".claude" / "sessions"
-    # Show live sessions from the registry that have no hook state yet.
-    registry_sessions: bool = True
-    # Roots whose git repos (and all their worktrees, e.g. Orca workspaces) get
-    # per-project hooks kept in place by the engine. Empty list: no auto sync.
-    project_roots: list = None  # type: ignore[assignment]
-    # Seconds between hook syncs.
-    sync_interval: float = 30.0
+    """Settings; a plain class (no dataclasses import) to keep the hook's startup small."""
 
-    def __post_init__(self):
-        if self.project_roots is None:
-            self.project_roots = [Path.home() / "Projects"]
+    def __init__(
+        self,
+        tasks_dir: Path,
+        state_dir: Path,
+        interval: float = 2.0,
+        quiet_after: float = 10 * 60,
+        stale_after: float = 6 * 3600,
+        keep_ended: float = 15 * 60,
+        keep_agents: float = 60 * 60,
+        prefix: str = "claude-",
+        claude_sessions_dir: Path | None = None,
+        registry_sessions: bool = True,
+        project_roots: list | None = None,
+        sync_interval: float = 30.0,
+    ):
+        # Folder the dashboard reads (opngw-dashboard/data/tasks.d).
+        self.tasks_dir = tasks_dir
+        # Folder for per-session state, locks, usage offsets, engine heartbeat, hook log.
+        self.state_dir = state_dir
+        # Engine tick in seconds.
+        self.interval = interval
+        # A working session without any event for this long gets a "quiet" note.
+        self.quiet_after = quiet_after
+        # Sessions without any event for this long are removed from the dashboard.
+        self.stale_after = stale_after
+        # Ended sessions stay visible (as done) for this long.
+        self.keep_ended = keep_ended
+        # Finished subagents stay listed for this long.
+        self.keep_agents = keep_agents
+        # File name prefix of generated task files; only these are ever deleted.
+        self.prefix = prefix
+        # Claude Code's live session registry (names, status).
+        self.claude_sessions_dir = claude_sessions_dir or Path.home() / ".claude" / "sessions"
+        # Show live sessions from the registry that have no hook state yet.
+        self.registry_sessions = registry_sessions
+        # Roots whose git repos (and all their worktrees) get per-project hooks kept in
+        # place by the engine. Empty list: no auto sync.
+        self.project_roots = [Path.home() / "Projects"] if project_roots is None else project_roots
+        # Seconds between hook syncs.
+        self.sync_interval = sync_interval
 
     @property
     def sessions_dir(self) -> Path:

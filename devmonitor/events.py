@@ -11,7 +11,6 @@ Session state (stored per session id):
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from typing import Any
 
@@ -30,16 +29,29 @@ def first_line(text: Any, limit: int = 120) -> str:
     return ""
 
 
-# Blocks that are context for the model, not what the user asked: dropped with their content.
-_DROP_BLOCKS = re.compile(
-    r"<(system-reminder|local-command-stdout|local-command-stderr|command-message)\b[^>]*>.*?</\1>",
-    re.S,
-)
-_TAG = re.compile(r"</?[A-Za-z][\w:-]*(?:\s[^<>]*)?/?>")
-_CROSS = re.compile(r"<cross-session-message\b([^>]*)>(.*?)(?:</cross-session-message>|$)", re.S)
-_ATTR = re.compile(r'([\w-]+)="([^"]*)"')
-_CMD_NAME = re.compile(r"<command-name>(.*?)</command-name>", re.S)
-_CMD_ARGS = re.compile(r"<command-args>(.*?)</command-args>", re.S)
+_PATTERNS: dict = {}
+
+
+def _patterns() -> dict:
+    """Compiled on first use: most hook events never need `re`."""
+    if not _PATTERNS:
+        import re
+
+        _PATTERNS.update(
+            # Blocks that are context for the model, not what the user asked: dropped with content.
+            drop=re.compile(
+                r"<(system-reminder|local-command-stdout|local-command-stderr|command-message)\b[^>]*>.*?</\1>",
+                re.S,
+            ),
+            tag=re.compile(r"</?[A-Za-z][\w:-]*(?:\s[^<>]*)?/?>"),
+            cross=re.compile(r"<cross-session-message\b([^>]*)>(.*?)(?:</cross-session-message>|$)", re.S),
+            attr=re.compile(r'([\w-]+)="([^"]*)"'),
+            cmd_name=re.compile(r"<command-name>(.*?)</command-name>", re.S),
+            cmd_args=re.compile(r"<command-args>(.*?)</command-args>", re.S),
+            hash_id=re.compile(r"#(\d+)"),
+            number=re.compile(r"\b(\d+)\b"),
+        )
+    return _PATTERNS
 
 
 def prompt_title(prompt: Any, limit: int = 120) -> str:
@@ -50,20 +62,23 @@ def prompt_title(prompt: Any, limit: int = 120) -> str:
     system reminders dropped.
     """
     text = str(prompt or "")
-    cmd = _CMD_NAME.search(text)
+    if "<" not in text:
+        return first_line(text, limit)
+    p = _patterns()
+    cmd = p["cmd_name"].search(text)
     if cmd:
         name = cmd.group(1).strip()
         if not name.startswith("/"):
             name = "/" + name
-        args = _CMD_ARGS.search(text)
+        args = p["cmd_args"].search(text)
         return short(f"{name} {first_line(args.group(1)) if args else ''}".strip(), limit)
-    cross = _CROSS.search(text)
+    cross = p["cross"].search(text)
     if cross:
-        attrs = dict(_ATTR.findall(cross.group(1)))
+        attrs = dict(p["attr"].findall(cross.group(1)))
         sender = attrs.get("from-name") or attrs.get("from") or "another session"
-        body = first_line(_TAG.sub("", _DROP_BLOCKS.sub("", cross.group(2))), limit)
+        body = first_line(p["tag"].sub("", p["drop"].sub("", cross.group(2))), limit)
         return short(f"Message from {sender}: {body}" if body else f"Message from {sender}", limit)
-    return first_line(_TAG.sub("", _DROP_BLOCKS.sub("", text)), limit)
+    return first_line(p["tag"].sub("", p["drop"].sub("", text)), limit)
 
 
 def project_root(cwd: str) -> Path:
@@ -154,6 +169,12 @@ def _start_tool_call(session: dict, event: dict, tool: str, inp: dict, cwd, now:
     }
     if event.get("agent_id"):
         call["agent_id"] = event["agent_id"]
+    early = (session.get("early_done") or {}).pop(call["id"], None)
+    if early:  # its PostToolUse got the lock first
+        call["status"] = "error" if early["failed"] else "success"
+        call["duration_ms"] = max(0, int(early["ms"]) - now_ms)
+        if early["failed"]:
+            call["error"] = early["error"]
     calls.append(call)
     del calls[:-MAX_TOOL_CALLS]
 
@@ -164,9 +185,18 @@ def _finish_tool_call(session: dict, event: dict, tool: str, failed: bool, now_m
     call = None
     if tid:
         call = next((c for c in reversed(calls) if c["id"] == str(tid)), None)
-    if call is None:
+    if call is None and not tid:
         call = next((c for c in reversed(calls) if c["status"] == "running" and c["tool"] == tool_label(tool)), None)
     if call is None:
+        if tid:  # arrived before its PreToolUse: settle it when the start shows up
+            early = session.setdefault("early_done", {})
+            early[str(tid)] = {
+                "failed": failed,
+                "ms": now_ms,
+                "error": "interrupted" if event.get("is_interrupt") else "tool failed",
+            }
+            for key in list(early)[:-20]:
+                del early[key]
         return
     call["status"] = "error" if failed else "success"
     if call.get("started_ms") is not None:
@@ -207,7 +237,8 @@ def _find_id(value: Any) -> str | None:
         try:
             return _find_id(json.loads(value))
         except (json.JSONDecodeError, ValueError):
-            m = re.search(r"#(\d+)", value) or re.search(r"\b(\d+)\b", value)
+            p = _patterns()
+            m = p["hash_id"].search(value) or p["number"].search(value)
             return m.group(1) if m else None
     return None
 
@@ -262,12 +293,40 @@ def _apply_task_tool(session: dict, tool: str, inp: dict, response: Any, now: st
                 task["started"] = now
 
 
+# Events that open or close a run; they always apply, even when they arrive late.
+RUN_BOUNDARIES = ("UserPromptSubmit", "Stop", "StopFailure", "SessionEnd", "SessionStart")
+_PHASE_KEYS = ("phase", "activity", "waiting_reason", "turn_started")
+
+
 def apply_event(session: dict, event: dict, now: str, now_ms: int | None = None) -> dict:
-    """Mutates and returns `session` for one hook payload."""
+    """Mutates and returns `session` for one hook payload.
+
+    Hooks run async (in the background), so two events of one session can reach the
+    lock out of order. `now_ms` is the moment the hook process started. An event
+    older than the newest one already applied still updates its bookkeeping (tool
+    calls, todos, agents, counters) but must not turn the session's phase back.
+    """
     if now_ms is None:
         import time
 
         now_ms = int(time.time() * 1000)
+    newest = int(session.get("event_ms") or 0)
+    name = event.get("hook_event_name") or ""
+    keep = None
+    if now_ms < newest and name not in RUN_BOUNDARIES:
+        run = _open_run(session)
+        keep = ({k: session.get(k) for k in _PHASE_KEYS}, run.get("outcome") if run else None)
+    _apply(session, event, now, now_ms)
+    if keep is not None:
+        session.update(keep[0])
+        run = _open_run(session)
+        if run is not None and keep[1]:
+            run["outcome"] = keep[1]
+    session["event_ms"] = max(newest, now_ms)
+    return session
+
+
+def _apply(session: dict, event: dict, now: str, now_ms: int) -> dict:
     name = event.get("hook_event_name") or ""
     cwd = event.get("cwd") or session.get("cwd")
     if cwd and not session.get("project_dir"):

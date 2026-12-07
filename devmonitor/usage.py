@@ -45,11 +45,12 @@ def _add(totals: dict, model: str, counts: dict, sign: int = 1) -> None:
         bucket[k] = bucket.get(k, 0) + sign * v
 
 
-def _read_file(path: Path, entry: dict, totals: dict) -> None:
+def _read_file(path: Path, entry: dict, totals: dict) -> bool:
+    """Reads appended lines; returns True when the state changed."""
     try:
         size = path.stat().st_size
     except OSError:
-        return
+        return False
     offset = int(entry.get("offset") or 0)
     if size < offset:  # rewritten or truncated: start over for this file
         for model, counts in (entry.get("contrib") or {}).items():
@@ -57,7 +58,7 @@ def _read_file(path: Path, entry: dict, totals: dict) -> None:
         entry.clear()
         offset = 0
     if size == offset:
-        return
+        return False
     recent: dict = entry.setdefault("recent", {})
     contrib: dict = entry.setdefault("contrib", {})
     with open(path, "rb") as fh:
@@ -65,7 +66,7 @@ def _read_file(path: Path, entry: dict, totals: dict) -> None:
         chunk = fh.read(size - offset)
     end = chunk.rfind(b"\n")
     if end < 0:
-        return  # no complete line yet
+        return False  # no complete line yet
     for raw in chunk[: end + 1].splitlines():
         if b'"usage"' not in raw or b'"assistant"' not in raw:
             continue
@@ -93,6 +94,7 @@ def _read_file(path: Path, entry: dict, totals: dict) -> None:
             while len(recent) > RECENT_IDS:
                 recent.pop(next(iter(recent)))
     entry["offset"] = offset + end + 1
+    return True
 
 
 def transcript_files(session: dict) -> list[Path]:
@@ -119,10 +121,10 @@ def update(cfg: Config, session: dict) -> dict:
     """Reads new transcript lines and returns the stored usage state."""
     path = usage_path(cfg, session["session_id"])
     state = store.read_json(path) or {"files": {}, "totals": {}}
-    before = json.dumps(state, sort_keys=True)
+    changed = False
     for f in transcript_files(session):
-        _read_file(f, state["files"].setdefault(str(f), {}), state["totals"])
-    if json.dumps(state, sort_keys=True) != before:
+        changed |= _read_file(f, state["files"].setdefault(str(f), {}), state["totals"])
+    if changed:
         store.write_json(path, state)
     return state
 
