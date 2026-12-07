@@ -1,60 +1,145 @@
 # devmonitor
 
-Streams Claude Code activity into the opngw dashboard
-(`~/Projects/opngw-dashboard`). Every session, subagent and todo item shows up as a
-task in `data/tasks.d/` and updates while you work. The dashboard re-reads that folder
-every 15 s.
+devmonitor streams Claude Code activity into the opngw dashboard
+(`~/Projects/opngw-dashboard`). For every session the dashboard can show:
+
+- the session itself and what it is doing right now;
+- its subagents (nested ones under their parent);
+- its todo items;
+- its runs (one per prompt);
+- its last tool calls;
+- its token usage per model.
+
+All of it lands as JSON files in the dashboard's `data/tasks.d/` and updates while you
+work. The dashboard re-reads that folder every 15 s.
 
 Python 3.11+, standard library only, nothing to install.
 
+## How it works
+
 ```
-Claude Code ──hook event (stdin JSON)──▶ devmonitor hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json
-                                                         └─▶ data/tasks.d/claude-<project>-<id8>.json
-devmonitor run (every 2 s) ── quiet notes, expiry, cleanup ──▶ data/tasks.d/
+Claude Code session (in a repo or worktree under ~/Projects)
+  │ hook event, JSON on stdin   (per-project hooks in <repo>/.claude/settings.local.json)
+  ▼
+devmonitor hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json   (session state, locked)
+                └─▶ data/tasks.d/claude-<project>-<id8>.json        (rendered at once)
+
+devmonitor run   (systemd user service, every 2 s)
+  ├─ reads ~/.claude/sessions/<pid>.json    session names, live sessions without hooks, crashed sessions
+  ├─ reads transcript JSONL incrementally    token usage per model, subagent models
+  ├─ re-renders all sessions                 "no event for N min", expiry, orphan cleanup
+  └─ every 30 s: hook sync                    per-project hooks into new repos and all git worktrees
 ```
 
-## Quick start
+- **The hook** runs on every Claude Code event. It needs about 40 ms, never prints and
+  always exits 0. Errors go to `~/.local/state/devmonitor/hook.log`, so a broken hook
+  can never disturb a session.
+- **The engine** adds everything that needs a clock or reads more than one event.
+- **Per-project hooks.** Hooks are installed per project, never globally. Each repo and
+  each of its worktrees (Orca workspaces, agent worktrees) gets its own
+  `.claude/settings.local.json`. That file is git-ignored and never committed. The engine
+  keeps this in step when repos or worktrees are added.
+
+## Requirements
+
+- Linux with a systemd user session, needed for the engine service. You can also run
+  `devmonitor run` in any terminal instead.
+- Python 3.11+ and git.
+- Claude Code with hooks support, plus the session registry `~/.claude/sessions/`.
+- The dashboard at `~/Projects/opngw-dashboard`, or any folder that reads the same
+  format (set `tasks_dir`).
+
+## Setup
 
 ```bash
-bin/devmonitor install hooks --all-projects --dry-run   # preview
-bin/devmonitor install hooks --all-projects             # <repo>/.claude/settings.local.json for every repo in ~/Projects
-bin/devmonitor install hooks --project ~/Projects/opngw # or single folders (repeatable)
-bin/devmonitor install service --enable     # engine as systemd user service; keeps hooks in new repos/worktrees
-ln -s "$PWD/bin/devmonitor" ~/.local/bin/   # devmonitor on PATH
-bin/devmonitor install skill                # ~/.claude/skills/devmonitor -> skills/devmonitor
-bin/devmonitor status
+cd ~/Projects/devmonitor
+scripts/check.sh                                         # gate: must print "check: ok"
+ln -s "$PWD/bin/devmonitor" ~/.local/bin/                # devmonitor on PATH
+devmonitor install hooks --all-projects --dry-run        # preview
+devmonitor install hooks --all-projects                  # every repo + worktree under ~/Projects
+devmonitor install service --enable                      # engine as systemd user service
+devmonitor install skill                                 # ~/.claude/skills/devmonitor -> skills/devmonitor
+devmonitor status
 ```
+
+To install hooks into single folders only, use `--project DIR` (repeatable).
+`--global` (`~/.claude/settings.json`) and `--settings FILE` exist but are not the
+intended setup.
+
+Running sessions pick up the new settings at their next event. If one does not, run
+`/hooks` in it or restart it.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `hook` | Handles one hook event. Never prints, always exits 0, logs errors to `~/.local/state/devmonitor/hook.log` |
+| `hook` | Handles one hook event (JSON on stdin). Called by Claude Code, not by you |
 | `run [--once] [--interval S]` | Runs the engine loop |
-| `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine does this every 30 s) |
-| `status [--json]` | Shows the engine heartbeat and all sessions |
-| `task <owner> <title> <state> [note]` | Writes a manual task report (same format as the dashboard's `pnpm task`) |
-| `install` / `uninstall hooks\|skill\|service\|all` | Wires devmonitor into Claude Code, or removes it. Hooks need a target: `--project DIR`, `--all-projects [ROOT]`, `--global` or `--settings FILE` |
+| `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine also does this every 30 s) |
+| `status [--json]` | Shows the engine heartbeat, the sessions with hooks and the live sessions without hooks |
+| `task <owner> <title> <state> [note] [--estimate MIN]` | Writes a manual task report, same format as the dashboard's `pnpm task`. `--remove` drops one task, `--clear` drops all |
+| `install hooks\|skill\|service\|all` | Wires devmonitor into Claude Code. Hooks need a target: `--project DIR`, `--all-projects [ROOT]`, `--global` or `--settings FILE`. `--dry-run` previews; for `service`, `--enable` also starts it |
+| `uninstall hooks\|skill\|service\|all` | Removes it again. Other tools' hooks stay untouched |
 
-## Mapping
+## What the dashboard gets
 
-- **Session task.** The title is the latest prompt.
-  - `running` while Claude works. The note is the current tool, e.g. `Bash: cargo test`, plus "no event for N min" when it goes quiet.
-  - `blocked` on a permission prompt or a failed turn.
+devmonitor writes one file per session: `data/tasks.d/claude-<project>-<id8>.json`.
+
+- **`owner`** is the session's `/rename` name, for example `devmonitor`, so other
+  sessions find it.
+- **The session task** comes first. Its title is the latest prompt, cleaned up: slash
+  commands become `/cmd args`, messages from other sessions become
+  `Message from <name>: …`.
+  - `running` while Claude works. The note is the current tool, e.g.
+    `Bash: Run the test suite`, plus "no event for N min" when it goes quiet.
+  - `blocked` while a permission prompt is open or after a failed turn.
   - `done` when the turn has finished or the session has ended.
-- **Subagents.** Each one appears as `Agent: <description>`, running until SubagentStop. It stays visible for 1 h after it finishes.
-- **TodoWrite and TaskCreate/TaskUpdate items.** pending → queued, in_progress → running, completed → done.
-- **Expiry.** Ended sessions disappear after 15 min. Sessions without an event for 6 h disappear too.
-- **Cleanup.** devmonitor only deletes `claude-*` files that it generated itself.
-- **Session names.** They come from Claude Code's registry, `~/.claude/sessions/<pid>.json`.
-  Live sessions without hooks still appear, with a single task built from their registry status.
-  A session whose process has gone without a SessionEnd event is shown as ended.
-- **Runs, tool calls and usage.** Each file also carries `runs` (one per prompt),
-  `tool_calls` (the last 10) and `usage` (tokens per model, read incrementally from the
-  transcripts).
-- **No secrets.** Tool summaries never include commands, URLs, queries, file contents or
-  results.
-- **File contract.** The fields are listed in `skills/devmonitor/SKILL.md`.
+- **Agent tasks** (`Agent: <description>`) are `running` until the subagent stops, then
+  `done` for 1 h. They carry `model` and `parent_agent_id`.
+- **Todo tasks** come from TodoWrite and TaskCreate/TaskUpdate: pending → queued,
+  in_progress → running, completed → done.
+- **`runs`** holds one run per prompt over the last 24 h, with outcome
+  `running` / `waiting` / `success` / `failed`.
+- **`tool_calls`** holds the last 10 calls, with status and duration.
+- **`usage`** holds token sums per model, without prices.
+- **Live sessions without hooks** still appear, with one task built from their registry
+  status (`"source": "registry"`).
+- **Expiry.** Ended sessions disappear after 15 min. Sessions without any event for 6 h
+  disappear too. A session whose process exited without a SessionEnd event is marked
+  ended.
+
+The full field list (the file contract the dashboard relies on) is in
+[`skills/devmonitor/SKILL.md`](skills/devmonitor/SKILL.md#file-contract-agreed-with-the-dashboard-session-opngw-dash).
+
+## Privacy and secrets
+
+**What devmonitor reads:**
+- Hook payloads.
+- The session registry, `~/.claude/sessions`.
+- The transcript JSONL files. From these it uses only `message.usage` and
+  `message.model` of assistant lines.
+
+**What devmonitor writes:**
+- `data/tasks.d/claude-*.json`.
+- Its own state in `~/.local/state/devmonitor/`.
+- `.claude/settings.local.json` in project folders.
+
+**What devmonitor never writes:**
+- tool arguments, results or error texts;
+- commands, URLs or search queries;
+- file contents.
+
+Tool summaries are limited to:
+- the Bash `description`;
+- the file path for Read/Edit/Write;
+- the pattern for Grep/Glob;
+- the agent description;
+- otherwise the tool name.
+
+A test checks this.
+
+**Deletion.** devmonitor only deletes `claude-*.json` files that carry
+`"generator": "devmonitor"`. Other task files in the folder stay untouched.
 
 ## Configuration
 
@@ -62,25 +147,59 @@ The config file is `~/.config/devmonitor/config.toml`. Every key is optional:
 
 ```toml
 tasks_dir = "~/Projects/opngw-dashboard/data/tasks.d"
-interval = 2
-quiet_after_min = 10
-stale_after_h = 6
-keep_ended_min = 15
-keep_agents_min = 60
-prefix = "claude-"
+state_dir = "~/.local/state/devmonitor"
+interval = 2                     # engine tick, seconds
+quiet_after_min = 10             # "no event for N min" note on working sessions
+stale_after_h = 6                # remove sessions without any event
+keep_ended_min = 15              # keep ended sessions visible
+keep_agents_min = 60             # keep finished subagents visible
+prefix = "claude-"               # file prefix; only these files are ever deleted
 claude_sessions_dir = "~/.claude/sessions"
-registry_sessions = true   # also show live sessions without hooks
-project_roots = ["~/Projects"]   # repos + all their worktrees get per-project hooks
-sync_interval = 30
+registry_sessions = true         # also show live sessions without hooks
+project_roots = ["~/Projects"]   # repos + all their worktrees get per-project hooks; [] = no sync
+sync_interval = 30               # seconds between hook syncs
 ```
 
-The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR`, `DEVMONITOR_CONFIG` and
-`DEVMONITOR_CLAUDE_SESSIONS` override the config file.
+The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR`,
+`DEVMONITOR_CONFIG` and `DEVMONITOR_CLAUDE_SESSIONS` override the config file. The
+engine needs a restart after config changes: `systemctl --user restart devmonitor`.
+
+## Troubleshooting
+
+- **A session is missing or shows "no hooks".** It was started outside `project_roots`.
+  Check the folder in `devmonitor status`, and add its root to `project_roots` if needed.
+- **The hook seems to do nothing.** Check
+  `grep -c "devmonitor hook" <dir>/.claude/settings.local.json`; it should print 12.
+  Also check `~/.local/state/devmonitor/hook.log`.
+- **The engine is down.** Check `systemctl --user status devmonitor` and
+  `journalctl --user -u devmonitor -n 50`.
+
+## Uninstall
+
+```bash
+devmonitor uninstall hooks --all-projects   # or --project DIR
+devmonitor uninstall service
+devmonitor uninstall skill
+rm ~/.local/bin/devmonitor
+rm -rf ~/.local/state/devmonitor            # optional: state and usage offsets
+```
 
 ## Development
 
-`scripts/check.sh` is the only gate. Update `skills/devmonitor/SKILL.md` in the same
-commit as any behaviour change.
+- **Layout:**
+  - `devmonitor/events.py`: hook event → session state.
+  - `render.py`: state → task file.
+  - `engine.py`: the loop.
+  - `usage.py`: transcript tokens.
+  - `registry.py`: Claude's session registry.
+  - `install.py`: hooks, sync, skill, service.
+  - `store.py`: locked, atomic JSON files.
+  - `cli.py`: the command line.
+- **Gate:** `scripts/check.sh` is the only one; it runs byte-compile, the unit tests and
+  a skill check.
+- **Docs:** update `skills/devmonitor/SKILL.md` and this README in the same commit as any
+  change to behaviour.
+- **File contract:** check changes with the dashboard maintainers first.
 
 ## License
 

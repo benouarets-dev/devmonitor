@@ -1,6 +1,6 @@
 ---
 name: devmonitor
-description: Set up, check or remove devmonitor, the Python engine that streams Claude Code session, subagent and todo activity into the opngw dashboard (~/Projects/opngw-dashboard, data/tasks.d). Use when the user asks to install devmonitor as a hook, to start or stop its engine, to see why the dashboard shows no or stale sessions, or to report a task to the dashboard by hand.
+description: Set up, check or remove devmonitor, the Python engine that streams Claude Code session, subagent, todo, run, tool-call and token-usage activity into the opngw dashboard (~/Projects/opngw-dashboard, data/tasks.d). Use when the user asks to install devmonitor as a hook, to start or stop its engine, to see why the dashboard shows no or stale sessions, or to report a task to the dashboard by hand.
 ---
 
 # devmonitor
@@ -99,7 +99,7 @@ unless the user asks for it in so many words.
 2. Preview the hooks: `~/Projects/devmonitor/bin/devmonitor install hooks --project <dir> --dry-run`.
 3. Install the hooks per project:
    `~/Projects/devmonitor/bin/devmonitor install hooks --project <dir>` (repeatable), or
-   `--all-projects` for every git repo directly under `~/Projects`.
+   `--all-projects` for every git repo directly under `~/Projects` and all its worktrees.
    - This writes `<dir>/.claude/settings.local.json`, which Claude Code loads for sessions
      started in that folder and which is never committed. If git does not already ignore
      the file, devmonitor adds it to `.git/info/exclude`.
@@ -129,8 +129,9 @@ session may need `/hooks` or a restart.
 
 ## Check and troubleshoot
 
-- Run `devmonitor status`. It shows the engine pid, its last tick and every session with
-  phase, idle minutes and current activity. Add `--json` for the full state.
+- Run `devmonitor status`. It shows the engine pid and its last tick. It lists every
+  session with hooks (phase, idle minutes, current activity) and every live session
+  without hooks (with the folder it was started in). Add `--json` for the full state.
 - **No session files:** check that the hooks are in the project's settings file
   (`grep -c "devmonitor hook" <dir>/.claude/settings.local.json` should print 12).
   Also check that `tasks dir` in `status` exists.

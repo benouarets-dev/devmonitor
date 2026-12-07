@@ -1,4 +1,9 @@
-"""Command line: devmonitor <command>."""
+"""devmonitor: streams Claude Code activity into the opngw dashboard (data/tasks.d).
+
+Per-project hooks feed `devmonitor hook`; the engine (`devmonitor run`, usually the
+systemd user service) adds timing, token usage, cleanup and the hook sync for new
+repos and worktrees. Docs: README.md and skills/devmonitor/SKILL.md.
+"""
 
 from __future__ import annotations
 
@@ -74,20 +79,29 @@ def cmd_status(cfg, args) -> int:
         except (OSError, KeyError, ValueError):
             alive = False
     sessions = store.list_sessions(cfg)
+    from devmonitor import registry
+
+    live = registry.load(cfg.claude_sessions_dir)
+    hooked = {s["session_id"] for s in sessions}
+    unhooked = [e for sid, e in live.items() if sid not in hooked]
     if args.json:
-        print(json.dumps({"engine": beat if alive else None, "sessions": sessions}, indent=2))
+        print(json.dumps({"engine": beat if alive else None, "sessions": sessions,
+                          "sessions_without_hooks": unhooked}, indent=2))
         return 0
     print(f"tasks dir : {cfg.tasks_dir}{'' if cfg.tasks_dir.is_dir() else '  (missing!)'}")
     print(f"state dir : {cfg.state_dir}")
     print(f"engine    : {'running, pid ' + str(beat['pid']) + ', last tick ' + beat['last_tick'] if alive else 'not running'}")
-    print(f"sessions  : {len(sessions)}")
+    print(f"sessions  : {len(sessions)} with hooks, {len(unhooked)} live without hooks")
     for s in sessions:
         quiet = age_seconds(s.get("last_event"), now) or 0
         agents = sum(1 for a in (s.get("agents") or {}).values() if a.get("state") == "running")
         print(
-            f"  {str(s['session_id'])[:8]}  {s.get('project', '?'):<20} {s.get('phase', '?'):<8}"
+            f"  {str(s['session_id'])[:8]}  {s.get('name') or s.get('project') or '?':<20} {s.get('phase', '?'):<8}"
             f" {int(quiet // 60):>4} min ago  agents:{agents}  {s.get('activity') or s.get('waiting_reason') or ''}"
         )
+    for e in unhooked:
+        print(f"  {str(e['sessionId'])[:8]}  {e.get('name') or '?':<20} {e.get('status') or '?':<8}"
+              f"  no hooks · started in {e.get('cwd')}")
     log = cfg.state_dir / "hook.log"
     if log.exists() and log.stat().st_size:
         print(f"hook errors logged in {log}")
@@ -192,7 +206,8 @@ def cmd_uninstall(cfg, args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="devmonitor", description=__doc__)
+    p = argparse.ArgumentParser(prog="devmonitor", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True)
 
     sub.add_parser("hook", help="handle one Claude Code hook event (JSON on stdin)")
