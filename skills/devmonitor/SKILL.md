@@ -162,12 +162,11 @@ rendered files there over HTTP with a shared token.
 1. On the dashboard machine: `devmonitor remote receive` (port 8791, sets `receive_port`
    in the config and creates the token in `~/.config/devmonitor/token`, mode 0600), then
    restart the engine. `devmonitor remote token` prints the token.
-2. On each other machine (Linux or macOS, Python 3.11+): clone the repo, link
-   `bin/devmonitor` onto PATH, then
-   `devmonitor remote token | ssh <other> devmonitor remote push http://<dashboard-ip>:8791`
-   (or run `devmonitor remote push <url>` there and paste the token).
-   Then `devmonitor install hooks --all-projects` and `devmonitor install service --enable`
-   (systemd on Linux, launchd on macOS).
+2. `devmonitor remote invite` prints one line for the other machines:
+   `curl -fsSL …/install.sh | bash -s -- --hub <ip>:8791 --token <token>`. Run it there
+   (Linux or macOS). It finds Python 3.11+ (Homebrew on macOS), clones devmonitor, stores
+   the token, test-pushes, installs the per-project hooks, the skill and the service.
+   Add `--name <name>` or `--projects <dir>` when needed.
 3. `devmonitor remote status` on the dashboard machine lists the hosts and their last push.
 
 Rules: the token never goes into a repo or a message; the receiver serves only private

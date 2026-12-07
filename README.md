@@ -68,7 +68,31 @@ devmonitor run   (systemd user service, every 2 s)
 - The dashboard at `~/Projects/opngw-dashboard`, or any folder that reads the same
   format (set `tasks_dir`).
 
-## Setup
+## Install in one command
+
+```bash
+# a machine with its own dashboard (or the dashboard machine itself)
+curl -fsSL https://raw.githubusercontent.com/benouarets-dev/devmonitor/main/install.sh | bash
+# the dashboard machine, receiving other machines
+curl -fsSL https://raw.githubusercontent.com/benouarets-dev/devmonitor/main/install.sh | bash -s -- --receive
+# every other machine: `devmonitor remote invite` on the dashboard machine prints this line
+curl -fsSL https://raw.githubusercontent.com/benouarets-dev/devmonitor/main/install.sh | bash -s -- \
+  --hub 192.168.1.24 --token <token> [--name macbook] [--projects ~/Code]
+```
+
+The script (Linux or macOS):
+1. finds Python 3.11+ (on macOS Homebrew's; it installs `python` with brew if needed) and
+   writes it into the config, so hooks never hit macOS's old `/usr/bin/python3`;
+2. clones or updates devmonitor (`~/Projects/devmonitor` if present, else
+   `~/.local/share/devmonitor`) and links `devmonitor` into `~/.local/bin`;
+3. with `--hub`, stores the token (0600), sets the push URL and makes a test push;
+4. installs the per-project hooks for every repo and worktree under `--projects`
+   (default `~/Projects`), the skill, and the engine service (systemd or launchd).
+
+Options: `--name`, `--projects` (repeatable), `--dir`, `--python`, `--receive [PORT]`,
+`--no-hooks`, `--no-service`, `--no-agents`. Run it again to update; it is idempotent.
+
+## Manual setup
 
 ```bash
 cd ~/Projects/devmonitor
@@ -94,7 +118,7 @@ Running sessions pick up the new settings at their next event. If one does not, 
 | --- | --- |
 | `hook` | Handles one hook event (JSON on stdin), the same as `bin/devmonitor-hook`. For manual tests; Claude Code calls `bin/devmonitor-hook` |
 | `run [--once] [--interval S]` | Runs the engine loop |
-| `remote token\|receive\|push URL\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, switch off, list hosts |
+| `remote token\|receive\|push URL\|invite\|configure\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, print the install line for another machine, set python/host/project roots, switch off, list hosts |
 | `msg send <name@host> <text>\|peers\|inbox` | Messages between sessions on any machine |
 | `event` | Neutral events from other agents' adapters (JSON or JSON lines on stdin); never fails the caller |
 | `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine also does this every 30 s) |
@@ -109,10 +133,8 @@ Running sessions pick up the new settings at their next event. If one does not, 
 # dashboard machine
 devmonitor remote receive                 # receiver on :8791, token in ~/.config/devmonitor/token
 systemctl --user restart devmonitor
-# each other machine (Linux or macOS, Python 3.11+, repo cloned, bin/devmonitor on PATH)
-devmonitor remote push http://<dashboard-ip>:8791     # asks for the token (`devmonitor remote token`)
-devmonitor install hooks --all-projects
-devmonitor install service --enable       # systemd user unit, or a launchd agent on macOS
+devmonitor remote invite                  # prints the one-line install for the other machines
+# each other machine: run that line (install.sh --hub <ip>:8791 --token …)
 # dashboard machine
 devmonitor remote status                  # hosts and their last push
 ```
