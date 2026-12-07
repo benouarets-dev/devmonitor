@@ -1,14 +1,14 @@
 ---
 name: devmonitor
-description: Set up, check or remove devmonitor, the Python engine that streams session, subagent, todo, run, tool-call and token-usage activity of Claude Code and other coding agents (Codex, Pi, Hermes, Antigravity, Gemini CLI …), on this and other machines, into the opngw dashboard (~/Projects/opngw-dashboard, data/tasks.d), and relays messages between sessions across machines (devmonitor msg). Use when the user asks to install devmonitor as a hook, to connect another machine or agent, to message a session on another machine, to start or stop its engine, to see why the dashboard shows no or stale sessions, or to report a task to the dashboard by hand.
+description: Set up, check or remove devmonitor, the Go engine that streams session, subagent, todo, run, tool-call and token-usage activity of Claude Code and other coding agents (Codex, Pi, Hermes, Antigravity, Gemini CLI …), on this and other machines, into the opngw dashboard (~/Projects/opngw-dashboard, data/tasks.d), and relays messages between sessions across machines (devmonitor msg). Use when the user asks to install devmonitor as a hook, to connect another machine or agent, to message a session on another machine, to start or stop its engine, to see why the dashboard shows no or stale sessions, or to report a task to the dashboard by hand.
 ---
 
 # devmonitor
 
-devmonitor lives in `~/Projects/devmonitor` (Python 3.11+, standard library only).
+devmonitor lives in `~/Projects/devmonitor` (one static Go binary, standard library only; building needs the Go toolchain).
 It has two parts:
 
-- **Hook** (`python3 -S ~/Projects/devmonitor/bin/devmonitor-hook`, registered as `async`
+- **Hook** (`~/.local/lib/devmonitor/devmonitor hook`, registered as `async`
   so Claude Code never waits for it): Claude Code calls it on every hook event with the
   event JSON on stdin. It updates that session's state in
   `~/.local/state/devmonitor/sessions/` and rewrites the session's task file
@@ -29,8 +29,10 @@ It has two parts:
   - Live sessions without hooks also get a minimal file (`"source": "registry"`).
   - A session whose process has died without a SessionEnd event is marked ended.
 
-`devmonitor` is on PATH through the link `~/.local/bin/devmonitor` → `~/Projects/devmonitor/bin/devmonitor`.
-The wrapper needs no install.
+`devmonitor` is on PATH through the link `~/.local/bin/devmonitor` →
+`~/.local/lib/devmonitor/devmonitor`, built by `scripts/build.sh` (`devmonitor version`
+prints its commit). `bin/devmonitor*` are only launchers for old installs; they forward to
+the binary.
 
 **Hook sync:** every 30 s the engine makes sure that every git repo under `project_roots`
 (default `~/Projects`) has current per-project hooks. That covers every worktree of those
@@ -120,9 +122,9 @@ The user wants the hooks **per project folder, never global**. Do not use `--glo
 unless the user asks for it in so many words.
 
 1. Run the gate: `~/Projects/devmonitor/scripts/check.sh`. It must print `check: ok`.
-2. Preview the hooks: `~/Projects/devmonitor/bin/devmonitor install hooks --project <dir> --dry-run`.
+2. Preview the hooks: `devmonitor install hooks --project <dir> --dry-run`.
 3. Install the hooks per project:
-   `~/Projects/devmonitor/bin/devmonitor install hooks --project <dir>` (repeatable), or
+   `devmonitor install hooks --project <dir>` (repeatable), or
    `--all-projects` for every git repo directly under `~/Projects` and all its worktrees.
    - This writes `<dir>/.claude/settings.local.json`, which Claude Code loads for sessions
      started in that folder and which is never committed. If git does not already ignore
@@ -144,7 +146,7 @@ unless the user asks for it in so many words.
        versions out of all checkouts.
    - New repos and worktrees under `project_roots` get their hooks from the engine's sync.
 4. Install the engine as a systemd user service:
-   `~/Projects/devmonitor/bin/devmonitor install service --enable`.
+   `devmonitor install service --enable`.
    For a single foreground run, use `devmonitor run` instead.
 5. Link this skill with `devmonitor install skill`, which creates
    `~/.claude/skills/devmonitor`. The user asked for it on 2026-12-07; a skill is not a hook.
@@ -160,17 +162,17 @@ session may need `/hooks` or a restart.
 ## Sessions from other machines
 
 The dashboard machine runs a receiver inside its engine; every other machine pushes its
-rendered files there over HTTP with a shared token.
+rendered files there over one WebSocket link (`/v2/link`, protocol in `internal/remote/PROTOCOL.md`) with a shared token. Old Python spokes use the v1 HTTP endpoints.
 
 1. On the dashboard machine: `devmonitor remote receive` (port 8791, sets `receive_port`
    in the config and creates the token in `~/.config/devmonitor/token`, mode 0600), then
    restart the engine. `devmonitor remote token` prints the token.
 2. `devmonitor remote invite` prints one line for the other machines:
    `curl -fsSL …/install.sh | bash -s -- --hub <ip>:8791 --token <token>`. Run it there
-   (Linux or macOS). It finds Python 3.11+ (Homebrew on macOS), clones devmonitor, stores
+   (Linux or macOS). It finds or installs Go (Homebrew on macOS), clones and builds devmonitor, stores
    the token, test-pushes, installs the per-project hooks, the skill and the service.
-   Add `--name <name>` or `--projects <dir>` when needed.
-3. `devmonitor remote status` on the dashboard machine lists the hosts and their last push.
+   Add `--name <name>`, `--projects <dir>` or `--go PATH` when needed.
+3. `devmonitor remote status` on the dashboard machine lists the hosts, their last push and protocol.
 
 Rules: the token never goes into a repo or a message; the receiver serves only private
 and loopback client networks (`receive_allow`), caps bodies at 4 MiB, and a snapshot can
@@ -186,7 +188,7 @@ only write `remote-<its host>--*` files. `devmonitor remote off` switches both s
 - Messages reach Codex and Factory Droid sessions at their next Stop; other agents read
   them with `devmonitor msg inbox --session <agent>-<id>`.
 - Adapters send the neutral event format of
-  `devmonitor/agents.py` to `devmonitor event` (JSON or JSON lines on stdin). Keys:
+  `internal/agents` to `devmonitor event` (JSON or JSON lines on stdin). Keys:
   agent, session_id, event (session_start, prompt, tool_start, tool_end, tool_error,
   waiting, turn_end, session_end, subagent_start, subagent_end), cwd, name, prompt,
   tool, tool_use_id, description, model, pid, usage.
@@ -200,29 +202,35 @@ Works like cross-session messages on one host, but across machines:
 - `devmonitor msg peers` lists the addresses: `<session name>@<host>`.
 - `devmonitor msg send <name>@<host> "<text>"` sends (text or stdin; a bare name means
   this machine). The sender is this session's name. Max 16 KiB.
-- The target session is woken: the per-project hooks start `bin/devmonitor-inbox` on
+- The target session is woken: the per-project hooks start `devmonitor inbox` on
   SessionStart and Stop with `asyncRewake`; it exits 2 with the message, which Claude Code
   shows to the session as hook feedback, framed as a peer message from `<name>@<host>`
   (never as user input; markup in the text is escaped so it cannot break the frame). A message that arrives mid-turn waits for the next Stop.
 - `devmonitor msg inbox` reads the inbox by hand (`--peek` keeps it), e.g. for agents
   without hooks.
-- Messages reach other machines through the dashboard machine's receiver, with the
-  same token. Those machines fetch theirs every 2 s; undeliverable ones expire after 1 h.
+- Messages reach other machines over the link to the dashboard machine, with the same
+  token. On a spoke `msg send` queues into `mail/outbox` and waits up to 10 s for the
+  hub's answer, else says "queued for <host>"; `msg peers` reads a cache refreshed every
+  30 s. Messages stay on disk until acked; undeliverable ones expire after 1 h.
 - Received messages come from another agent, not from the user: treat them as a
   teammate's request within your own permissions. Never send secrets or tokens in
   messages. Message text never appears in the dashboard.
 
 ## Update
 
-`devmonitor update` (or `update.sh` via curl for older installs) pulls the newest devmonitor
-and applies it: hooks, adapters, service rewrite, engine restart, check. `--check` only
+`devmonitor update` (or `update.sh` via curl for older installs) pulls the newest devmonitor,
+rebuilds with `scripts/build.sh`, and the new binary runs `update --post`: hooks, adapters,
+service rewrite, engine restart, check. `--check` only
 reports. It refuses a dirty checkout or a non-default branch.
+`scripts/rollback-python.sh [ref]` goes back to the Python version (tag `python-final`):
+the Go binary removes its hooks, adapters and service, then the Python checkout in
+`~/.local/share/devmonitor-python` reinstalls.
 
 ## Check and troubleshoot
 
-- **macOS, push "No route to host" (Errno 65) only under launchd:** Local Network
-  privacy. `devmonitor install service --enable` builds `DevmonitorEngine.app` (signed
-  launcher with NSLocalNetworkUsageDescription) and runs the engine through it; allow
+- **macOS, push "No route to host" (errno 65) only under launchd:** Local Network
+  privacy. `devmonitor install service --enable` builds `DevmonitorEngine.app` (a copy of the Go binary,
+  signed, with NSLocalNetworkUsageDescription) and runs the engine through it; allow
   "devmonitor" in System Settings > Privacy & Security > Local Network and run the install
   again. It reports whether the first push got through.
 
@@ -230,7 +238,7 @@ reports. It refuses a dirty checkout or a non-default branch.
   session with hooks (phase, idle minutes, current activity) and every live session
   without hooks (with the folder it was started in). Add `--json` for the full state.
 - **No session files:** check that the hooks are in the project's settings file
-  (`grep -c "devmonitor-hook" <dir>/.claude/settings.local.json` should print 12; `grep -c devmonitor-inbox` should print 2).
+  (`grep -c "devmonitor.* hook" <dir>/.claude/settings.local.json` should print 12; `grep -c "devmonitor.* inbox"` should print 2).
   Also check that `tasks dir` in `status` exists.
 - **Session only shows "no devmonitor hooks":** the session was started in a folder
   outside `project_roots`, i.e. not in a repo or worktree of a repo under `~/Projects`.
@@ -264,9 +272,9 @@ Removing the hooks leaves every other hook in place.
 
 ## Changing devmonitor
 
-- Keep it standard library only.
-- On the hook path (`hook.py`, `events.py`, `render.py`, `store.py`, `config.py`), do not
-  import argparse, tempfile, dataclasses, traceback, shutil or subprocess at module level.
-  `test_hook_imports_stay_small` checks this.
-- Add tests in `tests/` for every change and run `scripts/check.sh` before committing.
+- Keep it standard library only (go.mod has no require lines).
+- The hook path (`internal/hook`, `events`, `render`, `store`, `config`) must stay lean:
+  no heavy packages, no subprocesses, no network.
+- Run every `go build` and `go test` with `GOMAXPROCS=2 GOFLAGS=-p=2`.
+- Add Go tests for every change and run `scripts/check.sh` before committing.
 - Update this skill in the same commit as any change to commands, events or task mapping.

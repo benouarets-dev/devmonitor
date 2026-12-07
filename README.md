@@ -13,7 +13,8 @@ devmonitor streams Claude Code activity into the opngw dashboard
 All of it lands as JSON files in the dashboard's `data/tasks.d/` and updates while you
 work. The dashboard re-reads that folder every 15 s.
 
-Python 3.11+, standard library only, nothing to install.
+One static Go binary, standard library only. Building it needs the Go toolchain
+(macOS: `brew install go`); `install.sh` finds or installs Go and builds it.
 
 ## How it works
 
@@ -21,7 +22,7 @@ Python 3.11+, standard library only, nothing to install.
 Claude Code session (in a repo or worktree under ~/Projects)
   │ hook event, JSON on stdin, async   (per-project hooks in <repo>/.claude/settings.local.json)
   ▼
-devmonitor-hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json   (session state, locked)
+devmonitor hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json   (session state, locked)
                 └─▶ data/tasks.d/claude-<project>-<id8>.json        (rendered at once)
 
 devmonitor run   (systemd user service, every 2 s)
@@ -35,9 +36,8 @@ devmonitor run   (systemd user service, every 2 s)
 - **The hook** runs on every Claude Code event, twice per tool call.
   - It is registered as `async`, so Claude Code never waits for it. Sessions pay no
     latency for devmonitor.
-  - The command is `python3 -S <repo>/bin/devmonitor-hook`. There is no shell wrapper,
-    no site import, and only the imports one event needs.
-  - The work itself takes about 3 ms. The rest is Python's start-up.
+  - The command is `<binary> hook` (`~/.local/lib/devmonitor/devmonitor`). There is no
+    shell wrapper and no interpreter start; the whole call takes a few milliseconds.
   - It never prints and always exits 0. Errors go to `~/.local/state/devmonitor/hook.log`,
     so a broken hook can never disturb a session.
   - Async hooks can reach the session lock out of order. Each hook carries the time its
@@ -51,9 +51,9 @@ devmonitor run   (systemd user service, every 2 s)
     files with stat calls. It only starts `git` when that fingerprint changes.
   - Old hook entries (older command, not async) are migrated automatically.
 - **Other machines.** Sessions on other machines (Linux or macOS) reach the same
-  dashboard: their engine pushes its files over HTTP to a receiver in this machine's
+  dashboard: their engine keeps one WebSocket link to a receiver in this machine's
   engine (token in a 0600 file, private networks only, 4 MiB cap, each host writes only
-  `remote-<host>--*` files). See "Sessions from other machines" below.
+  `remote-<host>--*` files); snapshots and messages share that link. See "Sessions from other machines" below.
 - **Per-project hooks.** Hooks are installed per project, never globally. Each repo and
   each of its worktrees (Orca workspaces, agent worktrees) gets its own
   `.claude/settings.local.json`. That file is git-ignored and never committed. The engine
@@ -63,7 +63,7 @@ devmonitor run   (systemd user service, every 2 s)
 
 - Linux with a systemd user session or macOS (launchd), needed for the engine service. You can also run
   `devmonitor run` in any terminal instead.
-- Python 3.11+ and git.
+- Go (to build; `install.sh` finds or brew-installs it) and git.
 - Claude Code with hooks support, plus the session registry `~/.claude/sessions/`.
 - The dashboard at `~/Projects/opngw-dashboard`, or any folder that reads the same
   format (set `tasks_dir`).
@@ -81,15 +81,16 @@ curl -fsSL https://raw.githubusercontent.com/benouarets-dev/devmonitor/main/inst
 ```
 
 The script (Linux or macOS):
-1. finds Python 3.11+ (on macOS Homebrew's; it installs `python` with brew if needed) and
-   writes it into the config, so hooks never hit macOS's old `/usr/bin/python3`;
+1. finds Go (on macOS it installs `go` with brew if needed);
 2. clones or updates devmonitor (`~/Projects/devmonitor` if present, else
-   `~/.local/share/devmonitor`) and links `devmonitor` into `~/.local/bin`;
+   `~/.local/share/devmonitor`), builds it with `scripts/build.sh` into
+   `~/.local/lib/devmonitor/devmonitor` and links `devmonitor` into `~/.local/bin`
+   (the config key `binary` records the path hooks call);
 3. with `--hub`, stores the token (0600), sets the push URL and makes a test push;
 4. installs the per-project hooks for every repo and worktree under `--projects`
    (default `~/Projects`), the skill, and the engine service (systemd or launchd).
 
-Options: `--name`, `--projects` (repeatable), `--dir`, `--python`, `--receive [PORT]`,
+Options: `--name`, `--projects` (repeatable), `--dir`, `--go PATH`, `--receive [PORT]`,
 `--no-hooks`, `--no-service`, `--no-agents`. Run it again to update; it is idempotent.
 
 ## Update in one command
@@ -99,18 +100,19 @@ devmonitor update            # or: curl -fsSL https://raw.githubusercontent.com/
 devmonitor update --check    # only report whether something is new
 ```
 
-It refuses a checkout with local changes or on another branch, fast-forwards it, and
-then runs the new code: shows the new commits, re-syncs the per-project hooks and agent
+It refuses a checkout with local changes or on another branch, fast-forwards it, rebuilds
+the binary with `scripts/build.sh`, and then the new binary runs `update --post`: shows the new commits, re-syncs the per-project hooks and agent
 adapters, rewrites and restarts the engine service and waits until the engine is back.
-On macOS the engine app is rebuilt only when its launcher changed, so the Local Network
-permission stays. `update.sh` also updates installs older than `devmonitor update`.
+On macOS the engine app is rebuilt only when the binary or Info.plist changed, so the
+Local Network permission stays. `update.sh` also updates installs older than `devmonitor update`.
 
 ## Manual setup
 
 ```bash
 cd ~/Projects/devmonitor
 scripts/check.sh                                         # gate: must print "check: ok"
-ln -s "$PWD/bin/devmonitor" ~/.local/bin/                # devmonitor on PATH
+scripts/build.sh                                         # builds ~/.local/lib/devmonitor/devmonitor
+ln -sf ~/.local/lib/devmonitor/devmonitor ~/.local/bin/devmonitor   # devmonitor on PATH
 devmonitor install hooks --all-projects --dry-run        # preview
 devmonitor install hooks --all-projects                  # every repo + worktree under ~/Projects
 devmonitor install service --enable                      # engine as systemd user service
@@ -129,9 +131,12 @@ Running sessions pick up the new settings at their next event. If one does not, 
 
 | Command | Purpose |
 | --- | --- |
-| `hook` | Handles one hook event (JSON on stdin), the same as `bin/devmonitor-hook`. For manual tests; Claude Code calls `bin/devmonitor-hook` |
+| `hook` | Handles one hook event (JSON on stdin), what Claude Code's hooks run (`<binary> hook`). For manual tests |
+| `inbox` | The message listener the hooks run (`asyncRewake`): exits 2 with messages on stderr |
+| `adapter <agent>` | What other agents' hooks run; maps their payloads onto neutral events |
+| `version` | Prints the commit the binary was built from |
 | `run [--once] [--interval S]` | Runs the engine loop |
-| `remote token\|receive\|push URL\|invite\|configure\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, print the install line for another machine, set python/host/project roots, switch off, list hosts |
+| `remote token\|receive\|push URL\|invite\|configure\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, print the install line for another machine, set binary/host/project roots, switch off, list hosts with their protocol |
 | `msg send <name@host> <text>\|peers\|inbox` | Messages between sessions on any machine |
 | `event` | Neutral events from other agents' adapters (JSON or JSON lines on stdin); never fails the caller |
 | `update [--check] [--force]` | Pull the newest devmonitor and apply it: hooks, adapters, service, engine restart |
@@ -150,13 +155,25 @@ systemctl --user restart devmonitor
 devmonitor remote invite                  # prints the one-line install for the other machines
 # each other machine: run that line (install.sh --hub <ip>:8791 --token …)
 # dashboard machine
-devmonitor remote status                  # hosts and their last push
+devmonitor remote status                  # hosts, their last push and protocol (v1 or v2)
 ```
 
-A pushing machine renders into `~/.local/state/devmonitor/tasks.d` and sends a full
-snapshot when it changes, and at least every 60 s. The receiver writes
+A pushing machine (spoke) renders into `~/.local/state/devmonitor/tasks.d` and sends a
+full snapshot when it changes, and at least every 60 s. The receiver (hub) writes
 `remote-<host>--claude-*.json` and forces `host`; a host that stops pushing disappears
 after 3 min. `devmonitor remote off` switches push and receive off.
+
+Host link protocol v2 (details: [`internal/remote/PROTOCOL.md`](internal/remote/PROTOCOL.md)):
+- One WebSocket per spoke at `/v2/link` on the hub. The hub checks the allow list and the
+  Bearer token before it upgrades.
+- Snapshots and messages go both ways on that link. A message stays on disk until the
+  receiver acks it, and the receiver dedupes by id.
+- The spoke reconnects with backoff and pings every 20 s; both sides drop the link after
+  60 s of silence.
+- The v1 HTTP endpoints stay on the hub for old Python spokes. A spoke falls back to v1
+  when the hub has no `/v2/link`.
+- The engine heartbeat (`engine.json`) has `"implementation": "go"`, `link`,
+  `link_connected` and `push_error`.
 
 ## Other coding agents
 
@@ -170,7 +187,7 @@ Agent, Amp, Qwen Code, Crush, Factory Droid and Kiro next to Claude Code:
   Factory Droid, Kiro, Antigravity and Pi get per-project hook files (git-excluded),
   Hermes a config snippet. `devmonitor install agent <agent> --project DIR` installs one;
   the engine's hook sync installs them for every agent found on the machine. The agent's
-  own hooks call `bin/devmonitor-adapter <agent>`, which maps them onto neutral events. Those
+  own hooks call `<binary> adapter <agent>`, which maps them onto neutral events. Those
   sessions get the same runs, tool calls, usage, remote push and messages as Claude
   Code sessions. Once an adapter reports a process (by pid or project), the process-only
   entry disappears.
@@ -187,11 +204,13 @@ devmonitor msg send worker@mac "rebase onto main, then report"
 devmonitor msg inbox                                   # read by hand (agents without hooks)
 ```
 
-The per-project hooks include a listener (`bin/devmonitor-inbox`, `asyncRewake`, on
+The per-project hooks include a listener (`<binary> inbox`, `asyncRewake`, on
 SessionStart and Stop). It waits for the session's inbox and wakes the session with the
-message; the next Stop starts it again. Other machines send through the dashboard
-machine's receiver and fetch their messages every 2 s (same token). Message text never
-reaches the dashboard files.
+message; the next Stop starts it again. Other machines send over their link to the
+dashboard machine (same token): `msg send` on a spoke queues the message in `mail/outbox`
+and waits up to 10 s for the hub's answer, else prints "queued for <host>". `msg peers`
+on a spoke reads a cache refreshed every 30 s. Message text never reaches the dashboard
+files.
 
 ## What the dashboard gets
 
@@ -297,20 +316,26 @@ engine needs a restart after config changes: `systemctl --user restart devmonito
 - **A session is missing or shows "no hooks".** It was started outside `project_roots`.
   Check the folder in `devmonitor status`, and add its root to `project_roots` if needed.
 - **The hook seems to do nothing.** Check
-  `grep -c "devmonitor-hook" <dir>/.claude/settings.local.json`; it should print 12 (and `grep -c devmonitor-inbox` 2).
+  `grep -c "devmonitor.* hook" <dir>/.claude/settings.local.json`; it should print 12 (and `grep -c "devmonitor.* inbox"` 2).
   Also check `~/.local/state/devmonitor/hook.log`.
 - **The engine is down.** Check `systemctl --user status devmonitor` and
   `journalctl --user -u devmonitor -n 50`.
 
-- **macOS: push fails with "No route to host" (Errno 65) under launchd, but works from
+- **macOS: push fails with "No route to host" (errno 65) under launchd, but works from
   the Terminal.** Local Network privacy blocks background processes that are no app. The
   launchd service therefore runs the engine through `DevmonitorEngine.app`
-  (`~/Library/Application Support/devmonitor/`, built from `macos/launcher.c`, ad-hoc
+  (`~/Library/Application Support/devmonitor/`, holding a copy of the Go binary, ad-hoc
   signed, with `NSLocalNetworkUsageDescription`). Allow "devmonitor" when macOS asks, or
   in System Settings > Privacy & Security > Local Network, then run
   `devmonitor install service --enable` again. The install reports a blocked push, and a
-  blocked engine retries every 5 min instead of every 10 s. Needs the command line tools
-  (`xcode-select --install`) for the launcher.
+  blocked engine retries every 5 min instead of every 10 s. Needs `codesign` (command
+  line tools: `xcode-select --install`).
+
+## Roll back to the Python version
+
+`scripts/rollback-python.sh [ref]` (default tag `python-final`) goes back in one command:
+the Go binary removes its hooks, adapters and service, then the Python checkout in
+`~/.local/share/devmonitor-python` installs its own and starts its engine.
 
 ## Uninstall
 
@@ -318,27 +343,38 @@ engine needs a restart after config changes: `systemctl --user restart devmonito
 devmonitor uninstall hooks --all-projects   # or --project DIR
 devmonitor uninstall service
 devmonitor uninstall skill
-rm ~/.local/bin/devmonitor
+rm ~/.local/bin/devmonitor ~/.local/lib/devmonitor/devmonitor
 rm -rf ~/.local/state/devmonitor            # optional: state and usage offsets
 ```
 
 ## Development
 
-- **Layout:**
-  - `devmonitor/events.py`: hook event → session state.
-  - `render.py`: state → task file.
-  - `engine.py`: the loop.
-  - `usage.py`: transcript tokens.
-  - `registry.py`: Claude's session registry.
-  - `install.py`: hooks, sync, skill, service (systemd or launchd).
-  - `remote.py`: push and receive between machines.
-  - `agents.py`: the neutral event format for other agents; `procs.py`: the process scan.
-  - `mail.py`: messages between sessions (`bin/devmonitor-inbox` is the listener hook).
-  - `store.py`: locked, atomic JSON files.
-  - `cli.py`: the command line; `update.py`: `devmonitor update`.
-  - `install.sh` / `update.sh`: one-command install and update.
-- **Gate:** `scripts/check.sh` is the only one; it runs byte-compile, the unit tests and
-  a skill check.
+- **Layout:** `cmd/devmonitor` is the command line (`update` included); the rest is in `internal/`:
+  - `store`: locked, atomic JSON files.
+  - `config`: defaults, `config.toml` and the environment.
+  - `clock`: timestamps in the format the files use.
+  - `pyval`: helpers for the Python-compatible value semantics of decoded JSON.
+  - `events`: hook event → session state.
+  - `render`: state → task file.
+  - `registry`: Claude's session registry.
+  - `usage`: transcript tokens.
+  - `hook`: the fast entry point of `devmonitor hook`.
+  - `agents`: the neutral event format for other agents.
+  - `procs`: the process scan.
+  - `adapters`: other agents' native hook payloads → neutral events (`devmonitor adapter`).
+  - `install`: hooks, sync, skill, service (systemd or launchd).
+  - `macos`: the signed engine app for Local Network privacy.
+  - `engine`: the loop.
+  - `mail`: messages between sessions (`devmonitor inbox` is the listener).
+  - `link`: a minimal WebSocket on the standard library.
+  - `remote`: spokes and hub between machines (`PROTOCOL.md`).
+  - `install.sh` / `update.sh` / `scripts/build.sh`: install, update, build.
+  - `bin/devmonitor*`: only shell launchers for old installs; they forward to the binary
+    (building it when missing or stale).
+- **Build:** `scripts/build.sh` writes `~/.local/lib/devmonitor/devmonitor` with
+  `-X main.version=<commit>` and `-X main.repoDir=<checkout>`; run every `go build` and
+  `go test` with `GOMAXPROCS=2 GOFLAGS=-p=2`.
+- **Gate:** `scripts/check.sh` is the only one; it must print `check: ok`.
 - **Docs:** update `skills/devmonitor/SKILL.md` and this README in the same commit as any
   change to behaviour.
 - **File contract:** check changes with the dashboard maintainers first.

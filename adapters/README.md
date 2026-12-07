@@ -1,8 +1,9 @@
 # Adapters for other coding agents
 
 Each adapter turns an agent's own hooks into devmonitor's neutral events
-(`devmonitor/agents.py`). The command is `bin/devmonitor-adapter <agent>`; Pi uses the
-extension in `pi/devmonitor.ts`. Install per project with
+(`internal/agents`). The command is `<binary> adapter <agent>`; Pi uses the
+extension `internal/adapters/pi/devmonitor.ts` (installed with the binary path filled in;
+it calls `<binary> event`). Install per project with
 `devmonitor install agent <agent> --project DIR` or `--all-projects`. The engine's hook
 sync also installs them into every repo and worktree under `project_roots` for every
 agent installed on the machine (its home folder exists), unless `agent_adapters` in the
@@ -20,7 +21,7 @@ tracks is never touched.
 | Hermes | global only: `devmonitor install agent hermes` prints the `~/.hermes/config.yaml` snippet | on_session_start, pre_llm_call, pre/post_tool_call, pre_approval_request, on_session_end (per turn), on_session_finalize | – | `devmonitor msg inbox` |
 
 Codex's legacy `notify` also works (turn ends only):
-`notify = ["python3", "-S", "<repo>/bin/devmonitor-adapter", "codex-notify"]` in
+`notify = ["<binary>", "adapter", "codex-notify"]` in
 `~/.codex/config.toml`.
 
 Rules for adapters:
@@ -28,7 +29,7 @@ Rules for adapters:
   texts. `description` is only a summary the model wrote itself.
 - Never fail or block the agent: exit 0, log to `hook.log`.
 - Messages handed to an agent are framed as peer messages, never as user input
-  (`mail.format_messages`).
+  (`mail.FormatMessages`).
 
 Untested against live installs on the development machine: payload shapes follow the
 agents' published docs and schemas (Codex `codex-rs/hooks/schema`, Gemini CLI
