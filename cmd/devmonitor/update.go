@@ -104,6 +104,7 @@ func updatePost(cfg *config.Config, old string) int {
 		}
 	}
 	cfg.Binary = installedBinary(cfg)
+	relinkPath(cfg.Binary)
 	if len(cfg.ProjectRoots) > 0 {
 		cmdSync(cfg, nil)
 	} else {
@@ -140,4 +141,19 @@ func updatePost(cfg *config.Config, old string) int {
 
 func startedOf(cfg *config.Config) string {
 	return pyval.Str(store.ReadMap(engine.HeartbeatPath(cfg))["started"])
+}
+
+// relinkPath points ~/.local/bin/devmonitor at the binary when it still points into the
+// checkout (installs from the Python era link bin/devmonitor).
+func relinkPath(bin string) {
+	link := filepath.Join(home(), ".local", "bin", "devmonitor")
+	dest, err := os.Readlink(link)
+	if err != nil || dest == bin || !strings.HasPrefix(dest, repoDir+string(os.PathSeparator)) {
+		return
+	}
+	tmp := link + ".new"
+	os.Remove(tmp)
+	if os.Symlink(bin, tmp) == nil && os.Rename(tmp, link) == nil {
+		fmt.Printf("path: %s -> %s\n", link, bin)
+	}
 }

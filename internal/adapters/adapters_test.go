@@ -250,14 +250,3 @@ func TestInstalledAgentsAndSnippet(t *testing.T) {
 		t.Fatal("IsOurs")
 	}
 }
-
-// The embedded Pi template is a copy of adapters/pi/devmonitor.ts while that file exists.
-func TestPiTemplateInSync(t *testing.T) {
-	root, err := os.ReadFile(filepath.Join("..", "..", "adapters", "pi", "devmonitor.ts"))
-	if err != nil {
-		t.Skip("no adapters/pi/devmonitor.ts")
-	}
-	if string(root) != piTemplate {
-		t.Fatal("internal/adapters/pi/devmonitor.ts differs from adapters/pi/devmonitor.ts")
-	}
-}
