@@ -179,7 +179,8 @@ Works like cross-session messages on one host, but across machines:
   this machine). The sender is this session's name. Max 16 KiB.
 - The target session is woken: the per-project hooks start `bin/devmonitor-inbox` on
   SessionStart and Stop with `asyncRewake`; it exits 2 with the message, which Claude Code
-  shows to the session. A message that arrives mid-turn waits for the next Stop.
+  shows to the session as hook feedback, framed as a peer message from `<name>@<host>`
+  (never as user input; markup in the text is escaped so it cannot break the frame). A message that arrives mid-turn waits for the next Stop.
 - `devmonitor msg inbox` reads the inbox by hand (`--peek` keeps it), e.g. for agents
   without hooks.
 - Messages reach other machines through the dashboard machine's receiver, with the
