@@ -85,24 +85,94 @@ def _rel(path: Any, cwd: str | None) -> str:
     return s
 
 
-def describe_tool(tool: str, inp: Any, cwd: str | None = None) -> str:
+def tool_detail(tool: str, inp: Any, cwd: str | None = None) -> str | None:
+    """A short, secret-safe detail for a tool call: never raw commands, URLs,
+    queries, file contents or results. Bash only shows its `description`."""
     inp = inp if isinstance(inp, dict) else {}
     if tool == "Bash":
-        return "Bash: " + short(inp.get("description") or first_line(inp.get("command")), 80)
+        return short(inp.get("description"), 80) or None
     if tool in ("Edit", "Write", "Read", "NotebookEdit", "MultiEdit"):
-        return f"{tool} {_rel(inp.get('file_path') or inp.get('notebook_path'), cwd)}"
+        path = inp.get("file_path") or inp.get("notebook_path")
+        return _rel(path, cwd) if path else None
     if tool in ("Grep", "Glob"):
-        return f"{tool} {short(inp.get('pattern'), 60)}"
+        return short(inp.get("pattern"), 60) or None
     if tool in ("Agent", "Task"):
-        return "Agent: " + short(inp.get("description") or inp.get("subagent_type"), 80)
-    if tool == "WebFetch":
-        return "WebFetch " + short(inp.get("url"), 80)
-    if tool == "WebSearch":
-        return "WebSearch " + short(inp.get("query"), 80)
+        return short(inp.get("description") or inp.get("subagent_type"), 80) or None
+    return None
+
+
+def tool_label(tool: str) -> str:
     if tool.startswith("mcp__"):
         parts = tool.split("__")
         return f"{parts[1]}: {parts[-1]}" if len(parts) >= 3 else tool
     return tool
+
+
+def describe_tool(tool: str, inp: Any, cwd: str | None = None) -> str:
+    detail = tool_detail(tool, inp, cwd)
+    label = tool_label(tool)
+    if not detail:
+        return label
+    sep = ": " if tool in ("Bash", "Agent", "Task") else " "
+    return f"{'Agent' if tool == 'Task' else label}{sep}{detail}"
+
+
+MAX_RUNS = 50
+MAX_TOOL_CALLS = 10
+
+
+def _open_run(session: dict) -> dict | None:
+    runs = session.get("runs") or []
+    return runs[-1] if runs and runs[-1].get("ended_at") is None else None
+
+
+def _close_run(session: dict, now: str, outcome: str) -> None:
+    run = _open_run(session)
+    if run:
+        run["ended_at"] = now
+        run["outcome"] = outcome
+
+
+def _set_run_outcome(session: dict, outcome: str) -> None:
+    run = _open_run(session)
+    if run:
+        run["outcome"] = outcome
+
+
+def _start_tool_call(session: dict, event: dict, tool: str, inp: dict, cwd, now: str, now_ms: int) -> None:
+    calls = session.setdefault("tool_calls", [])
+    seq = int(session.get("tool_seq") or 0) + 1
+    session["tool_seq"] = seq
+    call = {
+        "id": str(event.get("tool_use_id") or f"t{seq}"),
+        "tool": tool_label(tool),
+        "status": "running",
+        "started_at": now,
+        "started_ms": now_ms,
+        "duration_ms": None,
+        "summary": tool_detail(tool, inp, cwd) or tool_label(tool),
+    }
+    if event.get("agent_id"):
+        call["agent_id"] = event["agent_id"]
+    calls.append(call)
+    del calls[:-MAX_TOOL_CALLS]
+
+
+def _finish_tool_call(session: dict, event: dict, tool: str, failed: bool, now_ms: int) -> None:
+    calls = session.get("tool_calls") or []
+    tid = event.get("tool_use_id")
+    call = None
+    if tid:
+        call = next((c for c in reversed(calls) if c["id"] == str(tid)), None)
+    if call is None:
+        call = next((c for c in reversed(calls) if c["status"] == "running" and c["tool"] == tool_label(tool)), None)
+    if call is None:
+        return
+    call["status"] = "error" if failed else "success"
+    if call.get("started_ms") is not None:
+        call["duration_ms"] = max(0, now_ms - int(call["started_ms"]))
+    if failed:
+        call["error"] = "interrupted" if event.get("is_interrupt") else "tool failed"
 
 
 _TODO_STATE = {
@@ -192,8 +262,12 @@ def _apply_task_tool(session: dict, tool: str, inp: dict, response: Any, now: st
                 task["started"] = now
 
 
-def apply_event(session: dict, event: dict, now: str) -> dict:
+def apply_event(session: dict, event: dict, now: str, now_ms: int | None = None) -> dict:
     """Mutates and returns `session` for one hook payload."""
+    if now_ms is None:
+        import time
+
+        now_ms = int(time.time() * 1000)
     name = event.get("hook_event_name") or ""
     cwd = event.get("cwd") or session.get("cwd")
     if cwd and not session.get("project_dir"):
@@ -208,6 +282,8 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
     session["last_hook"] = name
     if event.get("session_name"):
         session["name"] = event["session_name"]
+    if event.get("transcript_path"):
+        session["transcript_path"] = event["transcript_path"]
 
     agent_id = event.get("agent_id")
     agents: dict = session.setdefault("agents", {})
@@ -226,8 +302,23 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
         session["turn_started"] = now
         session["waiting_reason"] = None
         session["activity"] = None
+        # A run still open here never got its Stop (interrupted or superseded).
+        _close_run(session, now, "failed")
+        seq = int(session.get("run_seq") or 0) + 1
+        session["run_seq"] = seq
+        runs = session.setdefault("runs", [])
+        runs.append({
+            "id": f"run-{seq}",
+            "started_at": now,
+            "ended_at": None,
+            "outcome": "running",
+            "summary": prompt or None,
+            "tool_calls": 0,
+        })
+        del runs[:-MAX_RUNS]
     elif name == "PreToolUse":
         description = describe_tool(tool, inp, cwd)
+        _start_tool_call(session, event, tool, inp, cwd, now, now_ms)
         if agent_id and agent_id in agents:
             agents[agent_id]["activity"] = description
             agents[agent_id]["updated"] = now
@@ -235,20 +326,26 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
             session["phase"] = "working"
             session["waiting_reason"] = None
             session["activity"] = description
+            _set_run_outcome(session, "running")
         if tool in ("Agent", "Task") and (inp.get("description") or inp.get("subagent_type")):
             session.setdefault("pending_agents", []).append(
                 {"description": short(inp.get("description"), 100), "type": inp.get("subagent_type"),
-                 "parent": agent_id if agent_id in agents else None}
+                 "parent": agent_id if agent_id in agents else None,
+                 "model": inp.get("model")}
             )
             session["pending_agents"] = session["pending_agents"][-20:]
     elif name in ("PostToolUse", "PostToolUseFailure"):
         session["tools"] = int(session.get("tools") or 0) + 1
+        _finish_tool_call(session, event, tool, name == "PostToolUseFailure", now_ms)
+        if (run := _open_run(session)) is not None:
+            run["tool_calls"] = int(run.get("tool_calls") or 0) + 1
         if agent_id and agent_id in agents:
             agents[agent_id]["updated"] = now
         else:
             if session.get("phase") == "waiting":
                 session["phase"] = "working"
                 session["waiting_reason"] = None
+                _set_run_outcome(session, "running")
             if name == "PostToolUseFailure":
                 session["activity"] = describe_tool(tool, inp, cwd) + " (failed)"
         if tool == "TodoWrite":
@@ -258,6 +355,7 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
     elif name == "PermissionRequest":
         session["phase"] = "waiting"
         session["waiting_reason"] = "needs permission: " + describe_tool(tool, inp, cwd)
+        _set_run_outcome(session, "waiting")
     elif name == "Notification":
         kind = str(event.get("notification_type") or "")
         message = short(event.get("message"), 100)
@@ -266,11 +364,14 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
         elif kind in ("permission_prompt", "elicitation_dialog") or "permission" in message.lower():
             session["phase"] = "waiting"
             session["waiting_reason"] = message or "needs input"
+            _set_run_outcome(session, "waiting")
     elif name == "Stop":
+        _close_run(session, now, "success")
         session["phase"] = "idle"
         session["activity"] = None
         session["waiting_reason"] = None
     elif name == "StopFailure":
+        _close_run(session, now, "failed")
         session["phase"] = "waiting"
         session["waiting_reason"] = "turn failed: " + short(event.get("error") or event.get("message") or "error", 80)
     elif name == "SubagentStart" and agent_id:
@@ -283,6 +384,7 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
             "title": (match or {}).get("description") or agent_type or "subagent",
             "type": agent_type,
             "parent": (match or {}).get("parent"),
+            "model": event.get("model") or (match or {}).get("model"),
             "state": "running",
             "started": now,
             "updated": now,
@@ -298,7 +400,12 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
         agent["ended"] = now
         agent["updated"] = now
         agent["activity"] = None
+        if event.get("agent_transcript_path"):
+            agent["transcript_path"] = event["agent_transcript_path"]
+        if event.get("model"):
+            agent["model"] = event["model"]
     elif name == "SessionEnd":
+        _close_run(session, now, "failed")
         session["phase"] = "ended"
         session["ended"] = now
         session["end_reason"] = event.get("reason")

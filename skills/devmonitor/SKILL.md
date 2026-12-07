@@ -47,7 +47,33 @@ Each file is `data/tasks.d/claude-<project>-<id8>.json` and is written atomicall
   (`session` | `agent` | `todo`).
 - **Extra fields by kind:** session tasks carry `phase`; agent tasks carry `agent_id`
   and `parent_agent_id` (for nested agents).
-- **Order:** the session task always comes first.
+- **Order:** the session task always comes first. Agent tasks also carry `model` when
+  it is known: from SubagentStart, the Agent tool's `model` input, or the first
+  assistant line of the agent transcript.
+- **`runs`:** one run per prompt, from UserPromptSubmit to Stop. They cover the last 24 h
+  (at most 50), oldest first: `[{id, started_at, ended_at|null, outcome, summary, tool_calls}]`.
+  - `outcome` is `running`, `waiting` (permission prompt open), `success` (Stop) or `failed`.
+  - `failed` means StopFailure, a SessionEnd during the run, or a new prompt before
+    the run's Stop, which usually means an interrupt.
+- **`tool_calls`:** the last 10 calls,
+  `[{id, tool, status, started_at, duration_ms, summary, agent_id?, error?}]`.
+  - `status` is `running`, `success` or `error`; `error` is `tool failed` or `interrupted`.
+- **`usage`:** token sums from the transcript JSONL, including subagent transcripts,
+  deduplicated by message id, no prices: `{total: {input_tokens, output_tokens,
+  cache_read_tokens, cache_creation_tokens}, models: [{model, …same keys}]}`.
+  It is `null` until the first assistant message.
+  - The engine reads transcripts incrementally; the state lives in
+    `~/.local/state/devmonitor/usage/`.
+
+**Secret safety:** never put raw tool arguments, results, commands, URLs, queries or error
+texts into any output field. Summaries are limited to:
+- the Bash `description`;
+- the file path for Read/Edit/Write;
+- the pattern for Grep/Glob;
+- the description for Agent;
+- otherwise the tool name only.
+
+A test checks this.
 
 Keep these fields stable. The dashboard groups by them.
 

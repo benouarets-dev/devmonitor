@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 
+from devmonitor import store
 from devmonitor.config import Config
 from devmonitor.store import safe_name
 
@@ -102,6 +103,7 @@ def agent_tasks(cfg: Config, session: dict, now: datetime) -> list[dict]:
             "kind": "agent",
             "agent_id": agent_id,
             "parent_agent_id": a.get("parent"),
+            "model": a.get("model"),
             "updated_at": a.get("updated") or a.get("ended") or a.get("started"),
         }
         note = [x for x in (a.get("type"), a.get("activity")) if x]
@@ -129,7 +131,26 @@ def todo_tasks(session: dict) -> list[dict]:
     return out
 
 
+RUN_WINDOW = 24 * 3600
+
+
+def runs(session: dict, now: datetime) -> list[dict]:
+    out = []
+    for r in session.get("runs") or []:
+        age = age_seconds(r.get("ended_at") or r.get("started_at"), now)
+        if r.get("ended_at") and age is not None and age > RUN_WINDOW:
+            continue
+        out.append(dict(r))
+    return out
+
+
+def tool_calls(session: dict) -> list[dict]:
+    return [{k: v for k, v in c.items() if k != "started_ms"} for c in session.get("tool_calls") or []]
+
+
 def render_session(cfg: Config, session: dict, now: datetime | None = None) -> dict:
+    from devmonitor import usage
+
     now = now or datetime.now(timezone.utc).astimezone()
     tasks = [session_task(cfg, session, now)]
     tasks += agent_tasks(cfg, session, now)
@@ -143,6 +164,9 @@ def render_session(cfg: Config, session: dict, now: datetime | None = None) -> d
         "project_dir": session.get("project_dir"),
         "source": session.get("source_kind", "hooks"),
         "tasks": tasks,
+        "runs": runs(session, now),
+        "tool_calls": tool_calls(session),
+        "usage": usage.summary(store.read_json(usage.usage_path(cfg, session["session_id"]))),
     }
 
 

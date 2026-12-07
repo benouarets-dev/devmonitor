@@ -11,8 +11,9 @@ import os
 import signal
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
-from devmonitor import registry, store
+from devmonitor import registry, store, usage
 from devmonitor.config import Config
 from devmonitor.render import (
     GENERATOR,
@@ -33,6 +34,24 @@ def _expired(cfg: Config, session: dict, now: datetime) -> bool:
     return age is not None and age > cfg.stale_after
 
 
+def _agent_models(session: dict, state: dict) -> dict[str, str]:
+    """Models for subagents that have none yet, from their transcripts."""
+    out = {}
+    for agent_id, agent in (session.get("agents") or {}).items():
+        if agent.get("model"):
+            continue
+        model = usage.model_of(state, agent.get("transcript_path"))
+        if model is None:
+            model = next(
+                (e.get("model") for f, e in state.get("files", {}).items()
+                 if agent_id in Path(f).name and e.get("model")),
+                None,
+            )
+        if model:
+            out[agent_id] = model
+    return out
+
+
 def tick(cfg: Config, now: datetime | None = None) -> dict:
     """One pass. Returns counters for status output and tests."""
     now = now or datetime.now(timezone.utc).astimezone()
@@ -50,17 +69,31 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
                 changes["in_registry"] = True
             if entry.get("name") and entry["name"] != session.get("name"):
                 changes["name"] = entry["name"]
-        elif session.get("in_registry") and session.get("phase") != "ended":
+        agent_models: dict[str, str] = {}
+        if session.get("transcript_path") and (session.get("phase") != "ended" or not session.get("usage_final")):
+            try:
+                state = usage.update(cfg, session)
+            except OSError:
+                state = None
+            if session.get("phase") == "ended":
+                changes["usage_final"] = True
+            agent_models = _agent_models(session, state or {})
+        if not entry and session.get("in_registry") and session.get("phase") != "ended":
             # The process is gone without a SessionEnd event (crash, kill).
             changes.update(phase="ended", ended=now.isoformat(timespec="seconds"),
                            end_reason="process exited", activity=None)
-        if changes:
+        if changes or agent_models:
             with store.edit_session(cfg, session["session_id"]) as s:
                 s.update(changes)
-            session.update(changes)
+                for agent_id, model in agent_models.items():
+                    if agent_id in (s.get("agents") or {}):
+                        s["agents"][agent_id]["model"] = model
+                fresh = dict(s)
+            session = fresh
         name = output_name(cfg, session)
         if _expired(cfg, session, now):
             store.remove_session(cfg, session["session_id"])
+            usage.remove(cfg, session["session_id"])
             (cfg.tasks_dir / name).unlink(missing_ok=True)
             stats["removed"] += 1
             continue

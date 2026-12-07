@@ -47,6 +47,11 @@ bin/devmonitor status
 - **Session names.** They come from Claude Code's registry, `~/.claude/sessions/<pid>.json`.
   Live sessions without hooks still appear, with a single task built from their registry status.
   A session whose process has gone without a SessionEnd event is shown as ended.
+- **Runs, tool calls and usage.** Each file also carries `runs` (one per prompt),
+  `tool_calls` (the last 10) and `usage` (tokens per model, read incrementally from the
+  transcripts).
+- **No secrets.** Tool summaries never include commands, URLs, queries, file contents or
+  results.
 - **File contract.** The fields are listed in `skills/devmonitor/SKILL.md`.
 
 ## Configuration

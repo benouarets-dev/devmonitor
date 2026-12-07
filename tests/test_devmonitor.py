@@ -44,12 +44,13 @@ class EventTests(unittest.TestCase):
         apply_event(s, ev("SessionStart", source="startup"), iso(0))
         self.assertEqual(s["project"], "devmonitor")
         apply_event(s, ev("UserPromptSubmit", prompt="Fix the build\nmore"), iso(1))
-        apply_event(s, ev("PreToolUse", tool_name="Bash", tool_input={"command": "cargo test"}), iso(2))
+        apply_event(s, ev("PreToolUse", tool_name="Bash",
+                          tool_input={"command": "cargo test", "description": "Run cargo test"}), iso(2))
         out = render_session(cfg, s, T0 + timedelta(minutes=3))
         main = out["tasks"][0]
         self.assertEqual(main["title"], "Fix the build")
         self.assertEqual(main["state"], "running")
-        self.assertIn("Bash: cargo test", main["note"])
+        self.assertIn("Bash: Run cargo test", main["note"])
         self.assertEqual(out["owner"], "devmonitor · abcdef12")
 
         apply_event(s, ev("PermissionRequest", tool_name="Bash", tool_input={"command": "rm x"}), iso(4))
@@ -122,6 +123,106 @@ class EventTests(unittest.TestCase):
     def test_describe_tool(self):
         self.assertEqual(describe_tool("mcp__github__create_pr", {}), "github: create_pr")
         self.assertEqual(describe_tool("Edit", {"file_path": "/a/b/c.py"}, "/a"), "Edit b/c.py")
+
+
+class RunAndToolCallTests(unittest.TestCase):
+    cfg = Config(tasks_dir=Path("/x"), state_dir=Path("/nonexistent-devmonitor"))
+
+    def test_runs(self):
+        s = {"session_id": "abcdef1234"}
+        apply_event(s, ev("UserPromptSubmit", prompt="first"), iso(0), 0)
+        apply_event(s, ev("PreToolUse", tool_name="Read", tool_use_id="u1", tool_input={"file_path": "/a"}), iso(1), 1000)
+        apply_event(s, ev("PermissionRequest", tool_name="Read", tool_input={}), iso(1), 1000)
+        self.assertEqual(s["runs"][-1]["outcome"], "waiting")
+        apply_event(s, ev("PostToolUse", tool_name="Read", tool_use_id="u1", tool_input={}), iso(2), 3500)
+        self.assertEqual(s["runs"][-1]["outcome"], "running")
+        apply_event(s, ev("Stop"), iso(3), 4000)
+        apply_event(s, ev("UserPromptSubmit", prompt="second"), iso(4), 5000)
+        apply_event(s, ev("UserPromptSubmit", prompt="third"), iso(5), 6000)  # second never stopped
+        apply_event(s, ev("StopFailure", error="overloaded"), iso(6), 7000)
+        out = render_session(self.cfg, s, T0 + timedelta(minutes=10))
+        self.assertEqual(
+            [(r["summary"], r["outcome"], r["tool_calls"]) for r in out["runs"]],
+            [("first", "success", 1), ("second", "failed", 0), ("third", "failed", 0)],
+        )
+        self.assertEqual(out["runs"][0]["ended_at"], iso(3))
+        # Runs older than 24 h drop out.
+        self.assertEqual(render_session(self.cfg, s, T0 + timedelta(hours=30))["runs"], [])
+
+    def test_tool_calls_are_secret_safe(self):
+        s = {"session_id": "abcdef1234"}
+        secret = "curl -H 'Authorization: Bearer sk-SECRET' https://x.example/?token=SECRET"
+        apply_event(s, ev("PreToolUse", tool_name="Bash", tool_use_id="b1", tool_input={"command": secret}), iso(0), 0)
+        apply_event(s, ev("PostToolUseFailure", tool_name="Bash", tool_use_id="b1", tool_input={"command": secret},
+                          error="token SECRET rejected"), iso(0), 250)
+        apply_event(s, ev("PreToolUse", tool_name="WebFetch", tool_use_id="w1",
+                          tool_input={"url": "https://x.example/?key=SECRET"}), iso(1), 300)
+        apply_event(s, ev("PostToolUse", tool_name="WebFetch", tool_use_id="w1", tool_input={},
+                          tool_response="SECRET body"), iso(1), 900)
+        apply_event(s, ev("PreToolUse", tool_name="Edit", tool_use_id="e1",
+                          tool_input={"file_path": str(REPO / "x.py"), "new_string": "SECRET"}), iso(2), 1000)
+        out = render_session(self.cfg, s, T0)
+        self.assertNotIn("SECRET", json.dumps(out))
+        calls = out["tool_calls"]
+        self.assertEqual([(c["tool"], c["status"], c["summary"]) for c in calls], [
+            ("Bash", "error", "Bash"), ("WebFetch", "success", "WebFetch"), ("Edit", "running", "x.py"),
+        ])
+        self.assertEqual(calls[0]["duration_ms"], 250)
+        self.assertEqual(calls[0]["error"], "tool failed")
+        self.assertEqual(calls[1]["duration_ms"], 600)
+        self.assertNotIn("started_ms", calls[0])
+
+    def test_tool_calls_capped(self):
+        s = {"session_id": "abcdef1234"}
+        for i in range(15):
+            apply_event(s, ev("PreToolUse", tool_name="Grep", tool_use_id=f"g{i}", tool_input={"pattern": f"p{i}"}), iso(0), i)
+        self.assertEqual([c["summary"] for c in s["tool_calls"]], [f"p{i}" for i in range(5, 15)])
+
+
+class UsageTests(TempCase):
+    def _line(self, mid, model, inp, out, cache_read=0):
+        return json.dumps({"type": "assistant", "message": {
+            "id": mid, "model": model,
+            "usage": {"input_tokens": inp, "output_tokens": out, "cache_read_input_tokens": cache_read,
+                      "cache_creation_input_tokens": 0}}}) + "\n"
+
+    def test_incremental_dedup_and_subagents(self):
+        from devmonitor import usage
+        root = Path(self.tmp.name)
+        transcript = root / "sess.jsonl"
+        transcript.write_text(self._line("m1", "opus", 10, 5) + self._line("m1", "opus", 10, 5)
+                              + json.dumps({"type": "user", "message": {"content": "hi"}}) + "\n")
+        session = {"session_id": "sess", "transcript_path": str(transcript), "agents": {}}
+        state = usage.update(self.cfg, session)
+        self.assertEqual(usage.summary(state)["total"]["input_tokens"], 10)
+        # Appended lines (one repeating m1 with final counts) and a half-written line.
+        with open(transcript, "a") as fh:
+            fh.write(self._line("m1", "opus", 10, 9) + self._line("m2", "opus", 1, 1, cache_read=100) + '{"type": "assi')
+        sub = root / "sess" / "subagents"
+        sub.mkdir(parents=True)
+        (sub / "agent-a1.jsonl").write_text(self._line("s1", "haiku", 3, 4))
+        state = usage.update(self.cfg, session)
+        summ = usage.summary(state)
+        self.assertEqual(summ["total"], {"input_tokens": 14, "output_tokens": 14,
+                                         "cache_read_tokens": 100, "cache_creation_tokens": 0})
+        self.assertEqual([m["model"] for m in summ["models"]], ["haiku", "opus"])
+        # Nothing new: same numbers, half line still pending.
+        self.assertEqual(usage.summary(usage.update(self.cfg, session)), summ)
+
+    def test_engine_sets_agent_model_and_usage(self):
+        root = Path(self.tmp.name)
+        transcript = root / "sess.jsonl"
+        transcript.write_text(self._line("m1", "opus", 10, 5))
+        (root / "sess" / "subagents").mkdir(parents=True)
+        (root / "sess" / "subagents" / "agent-a1.jsonl").write_text(self._line("s1", "haiku", 3, 4))
+        with store.edit_session(self.cfg, "sess") as s:
+            s.update({"project": "p", "phase": "working", "last_event": iso(0), "transcript_path": str(transcript),
+                      "agents": {"a1": {"title": "x", "state": "running", "started": iso(0)}}})
+        engine.tick(self.cfg, T0)
+        out = json.loads((self.cfg.tasks_dir / "claude-p-sess.json").read_text())
+        self.assertEqual(out["usage"]["total"]["output_tokens"], 9)
+        agent = next(t for t in out["tasks"] if t["kind"] == "agent")
+        self.assertEqual(agent["model"], "haiku")
 
 
 class EngineTests(TempCase):
