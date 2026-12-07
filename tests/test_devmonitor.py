@@ -31,7 +31,7 @@ class TempCase(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         self.cfg = Config(tasks_dir=root / "tasks.d", state_dir=root / "state",
-                          claude_sessions_dir=root / "claude-sessions")
+                          claude_sessions_dir=root / "claude-sessions", process_agents=False)
         # In-process code that calls config.load() (e.g. install.backup_dir) must stay in tmp.
         self._env = {k: os.environ.get(k) for k in ("DEVMONITOR_STATE_DIR", "DEVMONITOR_CONFIG")}
         os.environ["DEVMONITOR_STATE_DIR"] = str(self.cfg.state_dir)
@@ -666,6 +666,71 @@ class MailTests(TempCase):
         self.assertEqual(len(settings["hooks"]["PreToolUse"][0]["hooks"]), 1)
         install.strip_hooks(settings)
         self.assertEqual(settings, {})
+
+
+class AgentTests(TempCase):
+    def test_process_signatures(self):
+        from devmonitor import procs
+
+        c = procs.classify
+        self.assertEqual(c(["/usr/bin/node", "/usr/lib/node_modules/@openai/codex/bin/codex.js"]), "codex")
+        self.assertEqual(c(["codex", "resume"]), "codex")
+        self.assertEqual(c(["node", "/x/node_modules/@mariozechner/pi-coding-agent/dist/cli.js"]), "pi")
+        self.assertEqual(c(["python3", "-m", "hermes"]), "hermes")
+        self.assertEqual(c(["/opt/Antigravity/antigravity", "--no-sandbox"]), "antigravity")
+        self.assertIsNone(c(["/opt/Antigravity/antigravity", "--type=renderer"]))
+        self.assertEqual(c(["node", "/usr/lib/node_modules/@google/gemini-cli/dist/index.js"]), "gemini")
+        for argv in (["pi"], ["python3", "pipeline.py"], ["node", "server.js"], ["vim", "codex.md"],
+                     ["bash", "-c", "codex"], ["goose", "up"], ["claude"]):
+            self.assertIsNone(c(argv), argv)
+        table = [
+            {"pid": 10, "ppid": 1, "argv": ["node", "/n/@openai/codex/bin/codex.js"]},
+            {"pid": 11, "ppid": 10, "argv": ["/n/@openai/codex-linux/vendor/codex"]},
+            {"pid": 20, "ppid": 1, "argv": ["zsh"]},
+        ]
+        self.assertEqual(procs.scan(table, lambda pid: "/repo"), [{"pid": 10, "agent": "codex", "cwd": "/repo"}])
+
+    def test_adapter_events_use_the_same_pipeline(self):
+        from devmonitor import agents
+
+        base = {"agent": "codex", "session_id": "th-1", "cwd": str(REPO)}
+        agents.handle(self.cfg, {**base, "event": "session_start", "name": "codex-1", "pid": os.getpid()})
+        agents.handle(self.cfg, {**base, "event": "prompt", "prompt": "Fix the parser\nmore"})
+        agents.handle(self.cfg, {**base, "event": "tool_start", "tool": "shell", "tool_use_id": "c1",
+                                 "description": "Run tests", "command": "curl https://secret"})
+        agents.handle(self.cfg, {**base, "event": "tool_end", "tool": "shell", "tool_use_id": "c1",
+                                 "usage": {"model": "gpt-5", "input_tokens": 10, "output_tokens": 3}})
+        agents.handle(self.cfg, {**base, "event": "turn_end"})
+        files = list(self.cfg.tasks_dir.glob("claude-*.json"))
+        self.assertEqual(len(files), 1)
+        data = json.loads(files[0].read_text())
+        self.assertEqual(data["agent"], "codex")
+        self.assertEqual(data["owner"], "codex-1")
+        self.assertEqual(data["tasks"][0]["title"], "Fix the parser")
+        self.assertEqual(data["runs"][0]["outcome"], "success")
+        self.assertEqual(data["tool_calls"][0]["status"], "success")
+        self.assertEqual(data["usage"]["total"]["input_tokens"], 10)
+        self.assertNotIn("secret", files[0].read_text())
+        for bad in ({}, {**base, "event": "nope"}, {**base, "agent": "claude", "event": "prompt"},
+                    {**base, "agent": "../x", "event": "prompt"}):
+            with self.assertRaises(agents.EventError):
+                agents.to_hook_event(bad)
+
+    def test_process_only_agents_are_listed(self):
+        self.cfg.process_agents = True
+        engine._proc_cache.update(at=10**12, procs=[{"pid": 4242, "agent": "pi", "cwd": str(REPO)}])
+        try:
+            engine.tick(self.cfg)
+            data = [json.loads(p.read_text()) for p in self.cfg.tasks_dir.glob("claude-*.json")]
+            self.assertEqual(len(data), 1)
+            self.assertEqual(data[0]["source"], "process")
+            self.assertEqual(data[0]["agent"], "pi")
+            self.assertEqual(data[0]["tasks"][0]["state"], "running")
+            engine._proc_cache.update(procs=[])
+            engine.tick(self.cfg)
+            self.assertEqual(list(self.cfg.tasks_dir.glob("claude-*.json")), [])
+        finally:
+            engine._proc_cache.update(at=0.0, procs=[])
 
 
 if __name__ == "__main__":

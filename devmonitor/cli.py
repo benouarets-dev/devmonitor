@@ -32,6 +32,23 @@ def cmd_hook(cfg, args) -> int:
     return 0
 
 
+def cmd_event(cfg, args) -> int:
+    """Neutral events from other agents' adapters: one JSON object or JSON lines on stdin.
+    Like a hook it never fails the caller: errors go to hook.log, exit code 0."""
+    from devmonitor import agents, hook
+
+    raw = sys.stdin.read()
+    lines = [raw] if raw.lstrip().startswith("{") and "\n{" not in raw.strip() else raw.splitlines()
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            agents.handle(cfg, json.loads(line))
+        except Exception as exc:  # noqa: BLE001
+            hook._log_error(cfg, exc)
+    return 0
+
+
 def cmd_run(cfg, args) -> int:
     from devmonitor.engine import run
 
@@ -281,6 +298,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     sub.add_parser("hook", help="handle one Claude Code hook event (JSON on stdin)")
+    sub.add_parser("event", help="handle neutral events from other agents' adapters (JSON on stdin)")
 
     r = sub.add_parser("run", help="run the engine (keeps the dashboard task files current)")
     r.add_argument("--once", action="store_true", help="one pass, then exit")
@@ -334,6 +352,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 COMMANDS = {
     "hook": cmd_hook,
+    "event": cmd_event,
     "run": cmd_run,
     "status": cmd_status,
     "task": cmd_task,

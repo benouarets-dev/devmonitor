@@ -43,6 +43,7 @@ class Config:
         receive_bind: str = "0.0.0.0",
         receive_allow: list | None = None,
         remote_stale_after: float = 180.0,
+        process_agents: bool = True,
     ):
         # Folder the dashboard reads (opngw-dashboard/data/tasks.d).
         self.tasks_dir = tasks_dir
@@ -82,6 +83,8 @@ class Config:
         self.receive_allow = list(DEFAULT_ALLOW) if receive_allow is None else receive_allow
         # Files of a host that has not pushed for this long are removed.
         self.remote_stale_after = remote_stale_after
+        # Show other coding agents (Codex, Pi, Hermes, …) found by process scan.
+        self.process_agents = process_agents
 
     @property
     def sessions_dir(self) -> Path:
@@ -143,6 +146,8 @@ def load() -> Config:
             cfg.receive_bind = str(data["receive_bind"])
         if "receive_allow" in data:
             cfg.receive_allow = [str(n) for n in data["receive_allow"]]
+        if "process_agents" in data:
+            cfg.process_agents = bool(data["process_agents"])
         if "remote_stale_after_min" in data:
             cfg.remote_stale_after = float(data["remote_stale_after_min"]) * 60
 

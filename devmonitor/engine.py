@@ -20,7 +20,9 @@ from devmonitor.render import (
     age_seconds,
     now_iso,
     output_name,
+    process_session,
     registry_session,
+    render_process_session,
     render_registry_session,
     render_session,
 )
@@ -50,6 +52,23 @@ def _agent_models(session: dict, state: dict) -> dict[str, str]:
         if model:
             out[agent_id] = model
     return out
+
+
+_proc_cache: dict = {"at": 0.0, "procs": []}
+PROC_EVERY = 10.0
+
+
+def _process_agents(cfg: Config) -> list[dict]:
+    """The process scan, at most every PROC_EVERY seconds."""
+    if time.monotonic() - _proc_cache["at"] >= PROC_EVERY:
+        from devmonitor import procs
+
+        try:
+            _proc_cache["procs"] = procs.scan()
+        except OSError:
+            _proc_cache["procs"] = []
+        _proc_cache["at"] = time.monotonic()
+    return _proc_cache["procs"]
 
 
 def tick(cfg: Config, now: datetime | None = None) -> dict:
@@ -90,6 +109,10 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
             # event): close the turn instead of leaving it "running" on the dashboard.
             changes.update(phase="idle", activity=None)
             close_run = True
+        if session.get("pid") and session.get("phase") != "ended" and not registry._alive(int(session["pid"])):
+            # Adapter sessions report their pid: the agent exited without session_end.
+            changes.update(phase="ended", ended=now.isoformat(timespec="seconds"),
+                           end_reason="process exited", activity=None)
         if not entry and session.get("in_registry") and session.get("phase") != "ended":
             # The process is gone without a SessionEnd event (crash, kill).
             changes.update(phase="ended", ended=now.isoformat(timespec="seconds"),
@@ -131,6 +154,25 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
             stats["sessions"] += 1
             keep.add(name)
             if store.write_json(cfg.tasks_dir / name, render_registry_session(session, cfg.host), only_if_changed=True):
+                stats["written"] += 1
+
+    # Other coding agents seen only as processes (no adapter reports them).
+    if cfg.process_agents:
+        reported = {int(s["pid"]) for s in store.list_sessions(cfg) if s.get("pid") and s.get("phase") != "ended"}
+        adapter_dirs = {(s.get("agent"), s.get("cwd")) for s in store.list_sessions(cfg)
+                        if s.get("agent") and s.get("phase") != "ended"}
+        for proc in _process_agents(cfg):
+            if proc["pid"] in reported or (proc["agent"], proc.get("cwd")) in adapter_dirs:
+                continue
+            session = process_session(proc, now)
+            name = output_name(cfg, session)
+            stats["sessions"] += 1
+            keep.add(name)
+            old = store.read_json(cfg.tasks_dir / name)
+            if isinstance(old, dict) and old.get("updated"):
+                session["last_event"] = old["updated"]  # first seen, not every tick
+            if store.write_json(cfg.tasks_dir / name, render_process_session(session, cfg.host),
+                                only_if_changed=True):
                 stats["written"] += 1
 
     # Orphans: our own files (prefix + generator marker) without a session.

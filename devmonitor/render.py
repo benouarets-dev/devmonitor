@@ -149,8 +149,6 @@ def tool_calls(session: dict) -> list[dict]:
 
 
 def render_session(cfg: Config, session: dict, now: datetime | None = None) -> dict:
-    from devmonitor import usage
-
     now = now or datetime.now(timezone.utc).astimezone()
     tasks = [session_task(cfg, session, now)]
     tasks += agent_tasks(cfg, session, now)
@@ -160,6 +158,7 @@ def render_session(cfg: Config, session: dict, now: datetime | None = None) -> d
         "updated": session.get("last_event"),
         "generator": GENERATOR,
         "host": cfg.host,
+        "agent": session.get("agent") or "claude",
         "session_id": session["session_id"],
         "session_name": session.get("name"),
         "project_dir": session.get("project_dir"),
@@ -167,8 +166,18 @@ def render_session(cfg: Config, session: dict, now: datetime | None = None) -> d
         "tasks": tasks,
         "runs": runs(session, now),
         "tool_calls": tool_calls(session),
-        "usage": usage.summary(store.read_json(usage.usage_path(cfg, session["session_id"]))),
+        "usage": _usage(cfg, session),
     }
+
+
+def _usage(cfg: Config, session: dict) -> dict | None:
+    if session.get("agent_usage"):
+        from devmonitor.agents import usage_summary
+
+        return usage_summary(session)
+    from devmonitor import usage
+
+    return usage.summary(store.read_json(usage.usage_path(cfg, session["session_id"])))
 
 
 _REGISTRY_STATE = {"busy": "running", "idle": "done", "waiting": "blocked"}
@@ -209,9 +218,59 @@ def render_registry_session(session: dict, host: str | None = None) -> dict:
         "updated": session.get("last_event"),
         "generator": GENERATOR,
         "host": host,
+        "agent": "claude",
         "session_id": session["session_id"],
         "session_name": session.get("name"),
         "project_dir": session.get("project_dir"),
         "source": "registry",
         "tasks": [task],
+    }
+
+
+AGENT_TITLES = {"codex": "Codex", "pi": "Pi", "hermes": "Hermes", "antigravity": "Antigravity",
+                "gemini": "Gemini CLI", "opencode": "OpenCode", "aider": "Aider", "cursor": "Cursor Agent",
+                "amp": "Amp", "qwen": "Qwen Code", "crush": "Crush", "droid": "Factory Droid", "kiro": "Kiro"}
+
+
+def agent_title(agent: str) -> str:
+    return AGENT_TITLES.get(agent, agent)
+
+
+def process_session(proc: dict, now: datetime) -> dict:
+    """Minimal session state for an agent seen only as a running process."""
+    from devmonitor.events import project_root
+
+    cwd = proc.get("cwd") or ""
+    root = project_root(cwd) if cwd else None
+    return {
+        "session_id": f"{proc['agent']}-pid{proc['pid']}",
+        "agent": proc["agent"],
+        "pid": proc["pid"],
+        "project": root.name if root else None,
+        "project_dir": str(root) if root else None,
+        "cwd": cwd,
+        "last_event": now.isoformat(timespec="seconds"),
+    }
+
+
+def render_process_session(session: dict, host: str | None = None) -> dict:
+    title = agent_title(session["agent"])
+    return {
+        "owner": f"{title} · {session.get('project') or 'pid ' + str(session['pid'])}",
+        "updated": session.get("last_event"),
+        "generator": GENERATOR,
+        "host": host,
+        "agent": session["agent"],
+        "session_id": session["session_id"],
+        "session_name": None,
+        "project_dir": session.get("project_dir"),
+        "source": "process",
+        "tasks": [{
+            "title": f"{title} session in {session.get('project') or session.get('cwd') or '?'}",
+            "state": "running",
+            "kind": "session",
+            "phase": "unknown",
+            "note": "process seen · no devmonitor adapter",
+            "updated_at": session.get("last_event"),
+        }],
     }
