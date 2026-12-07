@@ -81,7 +81,14 @@ texts into any output field. Summaries are limited to:
 
 A test checks this.
 
-Keep these fields stable. The dashboard groups by them.
+Keep these fields stable. The dashboard uses them:
+- the Tasks page;
+- the /agents page (AgentRoster, HeartbeatTimeline from `runs`, OrgChart via
+  `parent_agent_id`, ToolCallCard from `tool_calls`, token table from `usage.models`),
+  added in opngw-dashboard 64a2c61.
+
+Before you change, rename or remove a field, message the dashboard session (opngw-dash)
+first. Adding a new optional field is safe.
 
 ## Set it up as a hook
 
