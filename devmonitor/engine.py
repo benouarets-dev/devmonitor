@@ -130,7 +130,7 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
             name = output_name(cfg, session)
             stats["sessions"] += 1
             keep.add(name)
-            if store.write_json(cfg.tasks_dir / name, render_registry_session(session), only_if_changed=True):
+            if store.write_json(cfg.tasks_dir / name, render_registry_session(session, cfg.host), only_if_changed=True):
                 stats["written"] += 1
 
     # Orphans: our own files (prefix + generator marker) without a session.
@@ -171,6 +171,16 @@ def run(cfg: Config, once: bool = False) -> int:
     synced: list[str] = []
     next_beat = 0.0
     last_stats: dict | None = None
+    from devmonitor import remote
+
+    receiver = None
+    if cfg.receive_port:
+        try:
+            receiver = remote.start_receiver(cfg)
+            print(f"receiving remote sessions on {cfg.receive_bind}:{cfg.receive_port}", flush=True)
+        except Exception as exc:  # noqa: BLE001 - the local dashboard keeps working without it
+            print(f"receiver not started: {exc}", flush=True)
+    pusher = remote.Pusher(cfg) if cfg.push_url else None
     while True:
         if cfg.project_roots and time.monotonic() >= next_sync:
             next_sync = time.monotonic() + cfg.sync_interval
@@ -187,6 +197,17 @@ def run(cfg: Config, once: bool = False) -> int:
             except Exception as exc:  # noqa: BLE001 - never stop the engine for a sync problem
                 print(f"hook sync failed: {exc!r}", flush=True)
         stats = tick(cfg)
+        if receiver is not None or cfg.receive_port:
+            stats["removed"] += remote.cleanup(cfg)
+            stats["remote_hosts"] = len(remote.hosts(cfg))
+        if pusher is not None:
+            before = pusher.last_error
+            result = pusher.maybe_push()
+            if result is False and pusher.last_error != before:
+                print(f"push to {cfg.push_url} failed: {pusher.last_error}", flush=True)
+            elif result and before:
+                print(f"push to {cfg.push_url} works again", flush=True)
+            stats["push_error"] = pusher.last_error
         # Heartbeat: every 10 s, or at once when the counters change (fewer disk writes).
         if once or stats != last_stats or time.monotonic() >= next_beat:
             next_beat = time.monotonic() + HEARTBEAT_EVERY
@@ -200,6 +221,9 @@ def run(cfg: Config, once: bool = False) -> int:
                 "tasks_dir": str(cfg.tasks_dir),
                 "project_roots": [str(r) for r in cfg.project_roots],
                 "recently_synced": synced,
+                "host": cfg.host,
+                "push_url": cfg.push_url,
+                "receive": f"{cfg.receive_bind}:{cfg.receive_port}" if receiver is not None else None,
                 **stats,
             }
             store.write_json(heartbeat_path(cfg), beat)
@@ -210,6 +234,9 @@ def run(cfg: Config, once: bool = False) -> int:
             time.sleep(min(0.25, cfg.interval))
         if stop:
             break
+    if receiver is not None:
+        receiver.shutdown()
+        receiver.server_close()
     if not once:
         heartbeat_path(cfg).unlink(missing_ok=True)
     return 0

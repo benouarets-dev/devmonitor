@@ -50,6 +50,10 @@ devmonitor run   (systemd user service, every 2 s)
   - The hook sync fingerprints the roots, the `.git/worktrees` folders and the settings
     files with stat calls. It only starts `git` when that fingerprint changes.
   - Old hook entries (older command, not async) are migrated automatically.
+- **Other machines.** Sessions on other machines (Linux or macOS) reach the same
+  dashboard: their engine pushes its files over HTTP to a receiver in this machine's
+  engine (token in a 0600 file, private networks only, 4 MiB cap, each host writes only
+  `remote-<host>--*` files). See "Sessions from other machines" below.
 - **Per-project hooks.** Hooks are installed per project, never globally. Each repo and
   each of its worktrees (Orca workspaces, agent worktrees) gets its own
   `.claude/settings.local.json`. That file is git-ignored and never committed. The engine
@@ -57,7 +61,7 @@ devmonitor run   (systemd user service, every 2 s)
 
 ## Requirements
 
-- Linux with a systemd user session, needed for the engine service. You can also run
+- Linux with a systemd user session or macOS (launchd), needed for the engine service. You can also run
   `devmonitor run` in any terminal instead.
 - Python 3.11+ and git.
 - Claude Code with hooks support, plus the session registry `~/.claude/sessions/`.
@@ -90,16 +94,37 @@ Running sessions pick up the new settings at their next event. If one does not, 
 | --- | --- |
 | `hook` | Handles one hook event (JSON on stdin), the same as `bin/devmonitor-hook`. For manual tests; Claude Code calls `bin/devmonitor-hook` |
 | `run [--once] [--interval S]` | Runs the engine loop |
+| `remote token\|receive\|push URL\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, switch off, list hosts |
 | `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine also does this every 30 s) |
 | `status [--json]` | Shows the engine heartbeat, the sessions with hooks and the live sessions without hooks |
 | `task <owner> <title> <state> [note] [--estimate MIN]` | Writes a manual task report, same format as the dashboard's `pnpm task`. `--remove` drops one task, `--clear` drops all |
 | `install hooks\|skill\|service\|all` | Wires devmonitor into Claude Code. Hooks need a target: `--project DIR`, `--all-projects [ROOT]`, `--global` or `--settings FILE`. `--dry-run` previews; for `service`, `--enable` also starts it |
 | `uninstall hooks\|skill\|service\|all` | Removes it again. Other tools' hooks stay untouched |
 
+## Sessions from other machines
+
+```bash
+# dashboard machine
+devmonitor remote receive                 # receiver on :8791, token in ~/.config/devmonitor/token
+systemctl --user restart devmonitor
+# each other machine (Linux or macOS, Python 3.11+, repo cloned, bin/devmonitor on PATH)
+devmonitor remote push http://<dashboard-ip>:8791     # asks for the token (`devmonitor remote token`)
+devmonitor install hooks --all-projects
+devmonitor install service --enable       # systemd user unit, or a launchd agent on macOS
+# dashboard machine
+devmonitor remote status                  # hosts and their last push
+```
+
+A pushing machine renders into `~/.local/state/devmonitor/tasks.d` and sends a full
+snapshot when it changes, and at least every 60 s. The receiver writes
+`remote-<host>--claude-*.json` and forces `host`; a host that stops pushing disappears
+after 3 min. `devmonitor remote off` switches push and receive off.
+
 ## What the dashboard gets
 
 devmonitor writes one file per session: `data/tasks.d/claude-<project>-<id8>.json`.
 
+- **`host`** is the machine the session runs on.
 - **`owner`** is the session's `/rename` name, for example `devmonitor`, so other
   sessions find it.
 - **The session task** comes first. Its title is the latest prompt, cleaned up: slash
@@ -178,6 +203,13 @@ claude_sessions_dir = "~/.claude/sessions"
 registry_sessions = true         # also show live sessions without hooks
 project_roots = ["~/Projects"]   # repos + all their worktrees get per-project hooks; [] = no sync
 sync_interval = 30               # seconds between hook syncs
+host = "NB-UNIX001"              # this machine's name (default: short hostname)
+push_url = "http://192.168.1.24:8791"   # other machines: where to push (unset = off)
+token_file = "~/.config/devmonitor/token"
+receive_port = 8791              # dashboard machine: receiver port (0 = off)
+receive_bind = "0.0.0.0"
+receive_allow = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8"]
+remote_stale_after_min = 3       # remove a silent host's files
 ```
 
 The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR`,
@@ -212,7 +244,8 @@ rm -rf ~/.local/state/devmonitor            # optional: state and usage offsets
   - `engine.py`: the loop.
   - `usage.py`: transcript tokens.
   - `registry.py`: Claude's session registry.
-  - `install.py`: hooks, sync, skill, service.
+  - `install.py`: hooks, sync, skill, service (systemd or launchd).
+  - `remote.py`: push and receive between machines.
   - `store.py`: locked, atomic JSON files.
   - `cli.py`: the command line.
 - **Gate:** `scripts/check.sh` is the only one; it runs byte-compile, the unit tests and

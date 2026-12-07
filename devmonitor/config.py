@@ -14,6 +14,11 @@ def _xdg(var: str, fallback: str) -> Path:
 CONFIG_FILE = _xdg("XDG_CONFIG_HOME", ".config") / "devmonitor" / "config.toml"
 
 
+# Private and loopback networks: the receiver's default client allow list.
+DEFAULT_ALLOW = ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8",
+                 "100.64.0.0/10", "::1/128", "fc00::/7", "fe80::/10")
+
+
 class Config:
     """Settings; a plain class (no dataclasses import) to keep the hook's startup small."""
 
@@ -31,6 +36,13 @@ class Config:
         registry_sessions: bool = True,
         project_roots: list | None = None,
         sync_interval: float = 30.0,
+        host: str | None = None,
+        push_url: str | None = None,
+        token_file: Path | None = None,
+        receive_port: int = 0,
+        receive_bind: str = "0.0.0.0",
+        receive_allow: list | None = None,
+        remote_stale_after: float = 180.0,
     ):
         # Folder the dashboard reads (opngw-dashboard/data/tasks.d).
         self.tasks_dir = tasks_dir
@@ -57,10 +69,29 @@ class Config:
         self.project_roots = [Path.home() / "Projects"] if project_roots is None else project_roots
         # Seconds between hook syncs.
         self.sync_interval = sync_interval
+        # This machine's name in every task file ("host") and in pushed snapshots.
+        self.host = host or default_host()
+        # Remote machines: the dashboard machine's receiver, e.g. http://192.168.1.24:8791.
+        self.push_url = push_url
+        # Shared secret for push and receive (0600 file, never in a repo).
+        self.token_file = token_file or CONFIG_FILE.parent / "token"
+        # Dashboard machine: port of the receiver for remote snapshots (0 = off).
+        self.receive_port = receive_port
+        self.receive_bind = receive_bind
+        # Client networks the receiver serves (default: private and loopback ranges).
+        self.receive_allow = list(DEFAULT_ALLOW) if receive_allow is None else receive_allow
+        # Files of a host that has not pushed for this long are removed.
+        self.remote_stale_after = remote_stale_after
 
     @property
     def sessions_dir(self) -> Path:
         return self.state_dir / "sessions"
+
+
+def default_host() -> str:
+    from devmonitor.store import safe_name
+
+    return safe_name(os.uname().nodename.split(".")[0]).replace("--", "-")[:64]
 
 
 def load() -> Config:
@@ -69,6 +100,7 @@ def load() -> Config:
     cfg = Config(tasks_dir=tasks_dir, state_dir=state_dir)
 
     path = Path(os.environ.get("DEVMONITOR_CONFIG", CONFIG_FILE))
+    data: dict = {}
     if path.is_file():
         import tomllib  # only loaded when a config file exists (keeps hooks fast)
 
@@ -97,11 +129,30 @@ def load() -> Config:
             cfg.sync_interval = float(data["sync_interval"])
         if "prefix" in data:
             cfg.prefix = str(data["prefix"])
+        if "host" in data:
+            from devmonitor.store import safe_name
 
-    if v := os.environ.get("DEVMONITOR_TASKS_DIR"):
-        cfg.tasks_dir = Path(v).expanduser()
+            cfg.host = safe_name(str(data["host"])).replace("--", "-")[:64]
+        if "push_url" in data:
+            cfg.push_url = str(data["push_url"]) or None
+        if "token_file" in data:
+            cfg.token_file = Path(data["token_file"]).expanduser()
+        if "receive_port" in data:
+            cfg.receive_port = int(data["receive_port"])
+        if "receive_bind" in data:
+            cfg.receive_bind = str(data["receive_bind"])
+        if "receive_allow" in data:
+            cfg.receive_allow = [str(n) for n in data["receive_allow"]]
+        if "remote_stale_after_min" in data:
+            cfg.remote_stale_after = float(data["remote_stale_after_min"]) * 60
+
     if v := os.environ.get("DEVMONITOR_STATE_DIR"):
         cfg.state_dir = Path(v).expanduser()
+    if cfg.push_url and "tasks_dir" not in data:
+        # No dashboard here: render into the state dir and push from there.
+        cfg.tasks_dir = cfg.state_dir / "tasks.d"
+    if v := os.environ.get("DEVMONITOR_TASKS_DIR"):
+        cfg.tasks_dir = Path(v).expanduser()
     if v := os.environ.get("DEVMONITOR_CLAUDE_SESSIONS"):
         cfg.claude_sessions_dir = Path(v).expanduser()
     return cfg

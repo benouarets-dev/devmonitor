@@ -159,6 +159,7 @@ def render_session(cfg: Config, session: dict, now: datetime | None = None) -> d
         "owner": owner(session),
         "updated": session.get("last_event"),
         "generator": GENERATOR,
+        "host": cfg.host,
         "session_id": session["session_id"],
         "session_name": session.get("name"),
         "project_dir": session.get("project_dir"),
@@ -193,7 +194,7 @@ def registry_session(entry: dict) -> dict:
     }
 
 
-def render_registry_session(session: dict) -> dict:
+def render_registry_session(session: dict, host: str | None = None) -> dict:
     status = session.get("registry_status") or "unknown"
     task = {
         "title": f"Claude session {session.get('name') or str(session['session_id'])[:8]}",
@@ -207,6 +208,7 @@ def render_registry_session(session: dict) -> dict:
         "owner": owner(session),
         "updated": session.get("last_event"),
         "generator": GENERATOR,
+        "host": host,
         "session_id": session["session_id"],
         "session_name": session.get("name"),
         "project_dir": session.get("project_dir"),

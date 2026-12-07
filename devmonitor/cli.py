@@ -180,6 +180,76 @@ def cmd_uninstall(cfg, args) -> int:
     return 0
 
 
+def set_config_keys(path: Path, values: dict) -> None:
+    """Sets top-level keys in config.toml, keeping every other line."""
+    lines = path.read_text().splitlines() if path.exists() else []
+    for key, value in values.items():
+        line = f"{key} = {json.dumps(value)}"
+        for i, old in enumerate(lines):
+            if old.split("=", 1)[0].strip() == key:
+                lines[i] = line
+                break
+        else:
+            lines.append(line)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
+def cmd_remote(cfg, args) -> int:
+    from devmonitor import remote
+
+    conf = Path(os.environ.get("DEVMONITOR_CONFIG", config_mod.CONFIG_FILE))
+    if args.action == "token":
+        if args.new:
+            remote.write_token(cfg.token_file, __import__("secrets").token_urlsafe(32))
+        print(remote.ensure_token(cfg.token_file))
+        return 0
+    if args.action == "receive":
+        remote.ensure_token(cfg.token_file)
+        values: dict = {"receive_port": args.port}
+        if args.bind:
+            values["receive_bind"] = args.bind
+        set_config_keys(conf, values)
+        print(f"{conf}: receiver on {args.bind or cfg.receive_bind}:{args.port}")
+        print("restart the engine: " + __import__("devmonitor.install", fromlist=["x"]).restart_hint())
+        print("then on each remote machine: devmonitor remote push http://<this-machine>:%d" % args.port)
+        print("and paste the token from `devmonitor remote token` when asked")
+        return 0
+    if args.action == "push":
+        if not args.url or not args.url.startswith(("http://", "https://")):
+            raise SystemExit("usage: devmonitor remote push http://<dashboard-machine>:<port>")
+        token = sys.stdin.readline().strip() if not sys.stdin.isatty() else __import__("getpass").getpass("token: ").strip()
+        if not token:
+            raise SystemExit("no token given")
+        remote.write_token(cfg.token_file, token)
+        values = {"push_url": args.url}
+        if args.host:
+            values["host"] = args.host
+        set_config_keys(conf, values)
+        cfg = config_mod.load()
+        p = remote.Pusher(cfg)
+        ok = p.push(p.body())
+        print(f"{conf}: pushing as {cfg.host} to {args.url}, rendering into {cfg.tasks_dir}")
+        print("test push: " + ("ok" if ok else f"failed ({p.last_error})"))
+        print("restart the engine so it pushes continuously (devmonitor install service --enable)")
+        return 0 if ok else 1
+    if args.action == "off":
+        set_config_keys(conf, {"push_url": "", "receive_port": 0})
+        print(f"{conf}: push and receive switched off; restart the engine")
+        return 0
+    # status
+    print(f"host     : {cfg.host}")
+    print(f"push     : {cfg.push_url or 'off'}")
+    print(f"receive  : {f'{cfg.receive_bind}:{cfg.receive_port}' if cfg.receive_port else 'off'}")
+    print(f"token    : {cfg.token_file}{'' if remote.read_token(cfg.token_file) else '  (missing)'}")
+    now = __import__("time").time()
+    for h in remote.hosts(cfg):
+        age = now - float(h.get("last_push") or 0)
+        state = "live" if age < cfg.remote_stale_after else "stale"
+        print(f"  {h['host']:<24} {state:<5} last push {int(age)} s ago  files:{h.get('files', 0)}  from {h.get('client') or '?'}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="devmonitor", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -202,6 +272,14 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--estimate", type=int, help="estimate in minutes")
     t.add_argument("--remove", action="store_true", help="remove the task with this title")
     t.add_argument("--clear", action="store_true", help="remove all tasks of this owner")
+
+    rm = sub.add_parser("remote", help="sessions from other machines: token, receive, push, off, status")
+    rm.add_argument("action", choices=("token", "receive", "push", "off", "status"))
+    rm.add_argument("url", nargs="?", help="push: the dashboard machine's receiver URL")
+    rm.add_argument("--port", type=int, default=8791, help="receive: port (default 8791)")
+    rm.add_argument("--bind", help="receive: address to bind (default 0.0.0.0, private clients only)")
+    rm.add_argument("--host", help="push: name for this machine (default: hostname)")
+    rm.add_argument("--new", action="store_true", help="token: replace the token")
 
     sub.add_parser("sync", help="install per-project hooks into new repos and worktrees under project_roots")
 
@@ -227,6 +305,7 @@ COMMANDS = {
     "status": cmd_status,
     "task": cmd_task,
     "sync": cmd_sync,
+    "remote": cmd_remote,
     "install": cmd_install,
     "uninstall": cmd_uninstall,
 }

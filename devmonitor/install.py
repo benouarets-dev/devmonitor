@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import sys
 import subprocess
 from pathlib import Path
 
@@ -310,13 +311,58 @@ WantedBy=default.target
 """
 
 
+LAUNCHD_LABEL = "dev.devmonitor.engine"
+LAUNCHD = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>{label}</string>
+  <key>ProgramArguments</key><array><string>{exe}</string><string>run</string></array>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>{path}</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>{log}</string>
+  <key>StandardErrorPath</key><string>{log}</string>
+</dict>
+</plist>
+"""
+
+
+def is_macos() -> bool:
+    return sys.platform == "darwin"
+
+
 def service_path() -> Path:
+    if is_macos():
+        return Path.home() / "Library" / "LaunchAgents" / f"{LAUNCHD_LABEL}.plist"
     return Path.home() / ".config" / "systemd" / "user" / "devmonitor.service"
 
 
+def _launchd_domain() -> str:
+    return f"gui/{os.getuid()}"
+
+
 def install_service(enable: bool = False) -> str:
+    from xml.sax.saxutils import escape
+
     path = service_path()
     path.parent.mkdir(parents=True, exist_ok=True)
+    if is_macos():
+        from devmonitor import config
+
+        log = config.load().state_dir / "engine.log"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(LAUNCHD.format(label=LAUNCHD_LABEL, exe=escape(str(WRAPPER)),
+                                       path=escape(os.environ.get("PATH", "/usr/bin:/bin")), log=escape(str(log))))
+        lines = [f"launch agent written: {path}"]
+        if enable:
+            subprocess.run(["launchctl", "bootout", f"{_launchd_domain()}/{LAUNCHD_LABEL}"], check=False,
+                           capture_output=True)
+            subprocess.run(["launchctl", "bootstrap", _launchd_domain(), str(path)], check=True)
+            lines.append(f"loaded: launchctl print {_launchd_domain()}/{LAUNCHD_LABEL} · log {log}")
+        else:
+            lines.append(f"start with: launchctl bootstrap {_launchd_domain()} {path}")
+        return "\n".join(lines)
     path.write_text(SERVICE.format(exe=WRAPPER))
     lines = [f"unit written: {path}"]
     if enable:
@@ -328,8 +374,19 @@ def install_service(enable: bool = False) -> str:
     return "\n".join(lines)
 
 
+def restart_hint() -> str:
+    if is_macos():
+        return f"launchctl kickstart -k {_launchd_domain()}/{LAUNCHD_LABEL}"
+    return "systemctl --user restart devmonitor"
+
+
 def uninstall_service() -> str:
     path = service_path()
+    if is_macos():
+        subprocess.run(["launchctl", "bootout", f"{_launchd_domain()}/{LAUNCHD_LABEL}"], check=False,
+                       capture_output=True)
+        path.unlink(missing_ok=True)
+        return f"launch agent removed: {path}"
     subprocess.run(["systemctl", "--user", "disable", "--now", "devmonitor.service"], check=False)
     path.unlink(missing_ok=True)
     subprocess.run(["systemctl", "--user", "daemon-reload"], check=False)

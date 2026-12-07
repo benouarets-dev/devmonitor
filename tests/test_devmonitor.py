@@ -507,5 +507,92 @@ class CliTests(TempCase):
         self.assertEqual(data["tasks"][0]["note"], "gate")
 
 
+class RemoteTests(TempCase):
+    def _file(self, owner="opngw-ceo", **extra):
+        return {"owner": owner, "generator": "devmonitor", "tasks": [{"title": "x", "state": "running"}], **extra}
+
+    def test_snapshot_writes_only_into_host_namespace(self):
+        from devmonitor import remote
+
+        self.cfg.tasks_dir.mkdir(parents=True)
+        out = remote.apply_snapshot(self.cfg, {"host": "mac", "files": {
+            "claude-opngw-abcd1234.json": self._file(host="NB-UNIX001")}})
+        self.assertEqual(out["written"], 1)
+        data = json.loads((self.cfg.tasks_dir / "remote-mac--claude-opngw-abcd1234.json").read_text())
+        self.assertEqual(data["host"], "mac")  # forced, the payload cannot claim another host
+        for bad in ("../x.json", "claude-a/b.json", "other.json", "claude-x.txt", "remote-x--claude-y.json"):
+            with self.assertRaises(ValueError):
+                remote.apply_snapshot(self.cfg, {"host": "mac", "files": {bad: self._file()}})
+        for host in ("../etc", "a--b", "", "x" * 65, None):
+            with self.assertRaises(ValueError):
+                remote.apply_snapshot(self.cfg, {"host": host, "files": {}})
+        with self.assertRaises(ValueError):
+            remote.apply_snapshot(self.cfg, {"host": "mac", "files": {"claude-a.json": {"owner": "x"}}})
+        # The next snapshot replaces the host's files; other hosts stay.
+        remote.apply_snapshot(self.cfg, {"host": "lab", "files": {"claude-b.json": self._file()}})
+        remote.apply_snapshot(self.cfg, {"host": "mac", "files": {}})
+        self.assertEqual(sorted(p.name for p in self.cfg.tasks_dir.iterdir()), ["remote-lab--claude-b.json"])
+
+    def test_silent_hosts_expire_and_local_cleanup_ignores_remote_files(self):
+        import time as _t
+
+        from devmonitor import remote
+
+        self.cfg.tasks_dir.mkdir(parents=True)
+        remote.apply_snapshot(self.cfg, {"host": "lab", "files": {"claude-b.json": self._file()}})
+        engine.tick(self.cfg)  # local orphan cleanup must leave remote files alone
+        self.assertEqual(remote.cleanup(self.cfg), 0)
+        self.assertEqual(remote.cleanup(self.cfg, _t.time() + self.cfg.remote_stale_after + 1), 1)
+        self.assertEqual(list(self.cfg.tasks_dir.iterdir()), [])
+
+    def test_push_over_http(self):
+        import threading
+
+        from devmonitor import remote
+
+        self.cfg.token_file = Path(self.tmp.name) / "token"
+        token = remote.ensure_token(self.cfg.token_file)
+        self.assertEqual(self.cfg.token_file.stat().st_mode & 0o777, 0o600)
+        hub = Config(tasks_dir=Path(self.tmp.name) / "hub", state_dir=Path(self.tmp.name) / "hubstate",
+                     receive_bind="127.0.0.1")
+        hub.tasks_dir.mkdir()
+        server = remote.make_server(hub, token)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            self.cfg.push_url = f"http://127.0.0.1:{server.server_address[1]}"
+            self.cfg.host = "mac"
+            self.cfg.tasks_dir.mkdir(parents=True)
+            store.write_json(self.cfg.tasks_dir / "claude-p-12345678.json", self._file())
+            store.write_json(self.cfg.tasks_dir / "manual.json", {"owner": "x", "tasks": []})
+            pusher = remote.Pusher(self.cfg)
+            self.assertTrue(pusher.maybe_push(0.0), pusher.last_error)
+            self.assertIsNone(pusher.maybe_push(1.0))  # unchanged
+            self.assertEqual([p.name for p in hub.tasks_dir.iterdir()], ["remote-mac--claude-p-12345678.json"])
+            remote.write_token(self.cfg.token_file, "wrong")
+            self.assertFalse(pusher.push(pusher.body()))
+            self.assertEqual(pusher.last_error, "HTTP 401")
+            hub.receive_allow = ["10.0.0.0/8"]  # loopback no longer allowed
+            self.assertFalse(pusher.push(pusher.body()))
+            self.assertEqual(pusher.last_error, "HTTP 403")
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_config_for_a_pushing_machine(self):
+        conf = Path(self.tmp.name) / "config.toml"
+        from devmonitor.cli import set_config_keys
+
+        set_config_keys(conf, {"push_url": "http://hub:8791", "host": "mac"})
+        set_config_keys(conf, {"push_url": "http://hub:9000"})
+        os.environ["DEVMONITOR_CONFIG"] = str(conf)
+        from devmonitor import config
+
+        cfg = config.load()
+        self.assertEqual(cfg.push_url, "http://hub:9000")
+        self.assertEqual(cfg.host, "mac")
+        self.assertEqual(cfg.tasks_dir, cfg.state_dir / "tasks.d")
+        self.assertEqual(render_session(cfg, {"session_id": "abcdef12"})["host"], "mac")
+
+
 if __name__ == "__main__":
     unittest.main()

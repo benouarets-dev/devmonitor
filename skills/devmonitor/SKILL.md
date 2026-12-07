@@ -55,7 +55,12 @@ Each file is `data/tasks.d/claude-<project>-<id8>.json` and is written atomicall
 
 - **File-level fields:** `owner`, `updated`, `generator: "devmonitor"`, `session_id`,
   `session_name` (null if unknown) and `project_dir`.
+- **`host`:** the machine the session runs on (short hostname, or `host` in the config).
 - **`source`:** `hooks` or `registry`.
+- **Files from other machines:** `remote-<host>--claude-<project>-<id8>.json`, same
+  content. The receiver forces `host` to the pushing machine and removes a host's files
+  when it has not pushed for 3 min. The dashboard shows them as `owner @ host`
+  (opngw-dashboard a443fd0).
 - **`owner`:** the session name; when it is unknown, `<project> · <id8>`.
 - **Per-task fields:** `title`, `state`, `note`, `started`, `updated_at` and `kind`
   (`session` | `agent` | `todo`).
@@ -145,6 +150,26 @@ Hooks take effect in sessions that start in that folder after the install. A ses
 loads the settings of the folder it was started in, not of the folders it edits. A running
 session may need `/hooks` or a restart.
 
+## Sessions from other machines
+
+The dashboard machine runs a receiver inside its engine; every other machine pushes its
+rendered files there over HTTP with a shared token.
+
+1. On the dashboard machine: `devmonitor remote receive` (port 8791, sets `receive_port`
+   in the config and creates the token in `~/.config/devmonitor/token`, mode 0600), then
+   restart the engine. `devmonitor remote token` prints the token.
+2. On each other machine (Linux or macOS, Python 3.11+): clone the repo, link
+   `bin/devmonitor` onto PATH, then
+   `devmonitor remote token | ssh <other> devmonitor remote push http://<dashboard-ip>:8791`
+   (or run `devmonitor remote push <url>` there and paste the token).
+   Then `devmonitor install hooks --all-projects` and `devmonitor install service --enable`
+   (systemd on Linux, launchd on macOS).
+3. `devmonitor remote status` on the dashboard machine lists the hosts and their last push.
+
+Rules: the token never goes into a repo or a message; the receiver serves only private
+and loopback client networks (`receive_allow`), caps bodies at 4 MiB, and a snapshot can
+only write `remote-<its host>--*` files. `devmonitor remote off` switches both sides off.
+
 ## Check and troubleshoot
 
 - Run `devmonitor status`. It shows the engine pid and its last tick. It lists every
@@ -161,8 +186,9 @@ session may need `/hooks` or a restart.
   `journalctl --user -u devmonitor -n 50`.
 - **Wrong dashboard path:** set `tasks_dir` in `~/.config/devmonitor/config.toml` or the
   env var `DEVMONITOR_TASKS_DIR`. Other keys are `interval`, `quiet_after_min`,
-  `stale_after_h`, `keep_ended_min`, `keep_agents_min`, `prefix`, `project_roots` and
-  `sync_interval`.
+  `stale_after_h`, `keep_ended_min`, `keep_agents_min`, `prefix`, `project_roots`,
+  `sync_interval`, `host`, `push_url`, `token_file`, `receive_port`, `receive_bind`,
+  `receive_allow` and `remote_stale_after_min`.
 
 ## Report a task by hand
 
