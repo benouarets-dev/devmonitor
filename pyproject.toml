@@ -2,6 +2,7 @@
 name = "devmonitor"
 version = "0.1.0"
 description = "Feeds Claude Code session and agent activity into the opngw dashboard"
+license = "AGPL-3.0-only"
 requires-python = ">=3.11"
 dependencies = []
 

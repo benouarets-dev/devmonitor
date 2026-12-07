@@ -1,0 +1,2 @@
+# Fake credential in the secret-safety test (tests/test_devmonitor.py), not a real secret.
+629729f4833eef689f7670f9037bcea66d0cf0e1:tests/test_devmonitor.py:curl-auth-header:154

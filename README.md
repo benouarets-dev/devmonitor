@@ -81,3 +81,7 @@ The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR`, `DEVMO
 
 `scripts/check.sh` is the only gate. Update `skills/devmonitor/SKILL.md` in the same
 commit as any behaviour change.
+
+## License
+
+AGPL-3.0-only, see `LICENSE`.
