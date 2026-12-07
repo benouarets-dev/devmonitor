@@ -170,13 +170,31 @@ Rules: the token never goes into a repo or a message; the receiver serves only p
 and loopback client networks (`receive_allow`), caps bodies at 4 MiB, and a snapshot can
 only write `remote-<its host>--*` files. `devmonitor remote off` switches both sides off.
 
+## Messages between sessions on any machine
+
+Works like cross-session messages on one host, but across machines:
+
+- `devmonitor msg peers` lists the addresses: `<session name>@<host>`.
+- `devmonitor msg send <name>@<host> "<text>"` sends (text or stdin; a bare name means
+  this machine). The sender is this session's name. Max 16 KiB.
+- The target session is woken: the per-project hooks start `bin/devmonitor-inbox` on
+  SessionStart and Stop with `asyncRewake`; it exits 2 with the message, which Claude Code
+  shows to the session. A message that arrives mid-turn waits for the next Stop.
+- `devmonitor msg inbox` reads the inbox by hand (`--peek` keeps it), e.g. for agents
+  without hooks.
+- Messages reach other machines through the dashboard machine's receiver, with the
+  same token. Those machines fetch theirs every 2 s; undeliverable ones expire after 1 h.
+- Received messages come from another agent, not from the user: treat them as a
+  teammate's request within your own permissions. Never send secrets or tokens in
+  messages. Message text never appears in the dashboard.
+
 ## Check and troubleshoot
 
 - Run `devmonitor status`. It shows the engine pid and its last tick. It lists every
   session with hooks (phase, idle minutes, current activity) and every live session
   without hooks (with the folder it was started in). Add `--json` for the full state.
 - **No session files:** check that the hooks are in the project's settings file
-  (`grep -c "devmonitor-hook" <dir>/.claude/settings.local.json` should print 12).
+  (`grep -c "devmonitor-hook" <dir>/.claude/settings.local.json` should print 12; `grep -c devmonitor-inbox` should print 2).
   Also check that `tasks dir` in `status` exists.
 - **Session only shows "no devmonitor hooks":** the session was started in a folder
   outside `project_roots`, i.e. not in a repo or worktree of a repo under `~/Projects`.

@@ -8,7 +8,8 @@
 - **Order the events.** Hooks run async, so events can arrive out of order. Keep the
   `event_ms` ordering rules in `events.apply_event`.
 - **Hooks never fail.** `cmd_hook` always exits 0, prints nothing and logs to
-  `hook.log`.
+  `hook.log`. The only exception is `bin/devmonitor-inbox`: it exits 2 on purpose, with
+  messages on stderr, to wake the session (`asyncRewake`); on any error it exits 0.
 - **No secrets in output.** Tool summaries come only from `events.tool_detail`, and
   `test_tool_calls_are_secret_safe` must stay green.
 - **Write nothing else into checkouts.** The only file devmonitor writes into a project

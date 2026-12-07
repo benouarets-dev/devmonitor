@@ -594,5 +594,75 @@ class RemoteTests(TempCase):
         self.assertEqual(render_session(cfg, {"session_id": "abcdef12"})["host"], "mac")
 
 
+class MailTests(TempCase):
+    def _register(self, cfg, name, sid):
+        store.write_json(cfg.claude_sessions_dir / f"{os.getpid()}.json",
+                         {"pid": os.getpid(), "sessionId": sid, "name": name, "status": "idle", "cwd": "/x"})
+
+    def test_local_message_wakes_the_listener(self):
+        from devmonitor import mail
+
+        self.cfg.host = "ws"
+        self._register(self.cfg, "opngw-ceo", "sid-1")
+        self.assertEqual(mail.send(self.cfg, "opngw-ceo", "hello", sender="dash@ws"), "delivered")
+        text = mail.listen(self.cfg, "sid-1", poll=0.01, max_seconds=1)
+        self.assertIn('from="dash@ws"', text)
+        self.assertIn("hello", text)
+        self.assertIn("not from your user", text)
+        self.assertIsNone(mail.listen(self.cfg, "sid-1", poll=0.01, max_seconds=0.05))  # consumed
+        with self.assertRaises(mail.MailError):
+            mail.send(self.cfg, "nobody", "x", sender="a@ws")
+        with self.assertRaises(mail.MailError):
+            mail.send(self.cfg, "opngw-ceo@../x", "x", sender="a@ws")
+
+    def test_messages_between_machines_via_the_hub(self):
+        import threading
+
+        from devmonitor import mail, remote
+
+        root = Path(self.tmp.name)
+        hub = Config(tasks_dir=root / "hub", state_dir=root / "hubstate", receive_bind="127.0.0.1",
+                     claude_sessions_dir=root / "hub-sessions", host="ws", receive_port=1)
+        hub.token_file = self.cfg.token_file = root / "token"
+        token = remote.ensure_token(hub.token_file)
+        hub.tasks_dir.mkdir()
+        self._register(hub, "opngw-ceo", "hub-sid")
+        hub.receive_port = 0
+        server = remote.make_server(hub, token)
+        hub.receive_port = server.server_address[1]
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            mac = self.cfg
+            mac.host, mac.push_url = "mac", f"http://127.0.0.1:{server.server_address[1]}"
+            self._register(mac, "worker", "mac-sid")
+            mac.tasks_dir.mkdir(parents=True)
+            store.write_json(mac.tasks_dir / "claude-p-12345678.json",
+                             {"owner": "worker", "session_name": "worker", "generator": "devmonitor", "tasks": []})
+            self.assertTrue(remote.Pusher(mac).maybe_push(0.0))
+            # mac -> hub session
+            self.assertEqual(mail.send(mac, "opngw-ceo@ws", "status?", sender="worker@mac"), "delivered")
+            self.assertEqual(mail.read_inbox(hub, "hub-sid")[0]["text"], "status?")
+            # hub -> mac session: queued, fetched and acknowledged
+            self.assertEqual(mail.send(hub, "worker@mac", "go", sender="opngw-ceo@ws"), "queued for mac")
+            self.assertEqual(mail.fetch(mac), 1)
+            self.assertEqual(mail.read_inbox(mac, "mac-sid")[0]["from"], "opngw-ceo@ws")
+            self.assertEqual(mail.fetch(mac), 0)
+            self.assertIn("worker@mac", [p["address"] for p in mail.remote_peers(mac)])
+            with self.assertRaises(mail.MailError):
+                mail.send(mac, "ghost@ws", "x", sender="worker@mac")
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_hooks_include_the_inbox_listener(self):
+        settings = install.merge_hooks({}, install.hook_command())
+        stop = settings["hooks"]["Stop"][0]["hooks"]
+        self.assertTrue(stop[1]["asyncRewake"])
+        self.assertIn("devmonitor-inbox", stop[1]["command"])
+        self.assertEqual(len(settings["hooks"]["PreToolUse"][0]["hooks"]), 1)
+        install.strip_hooks(settings)
+        self.assertEqual(settings, {})
+
+
 if __name__ == "__main__":
     unittest.main()

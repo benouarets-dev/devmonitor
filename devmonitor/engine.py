@@ -146,6 +146,8 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
 
 
 HEARTBEAT_EVERY = 10.0
+# Other machines fetch messages for their sessions from the dashboard machine this often.
+FETCH_EVERY = 2.0
 
 
 # Seconds a session must have been quiet before the registry's "idle" closes its turn.
@@ -181,6 +183,7 @@ def run(cfg: Config, once: bool = False) -> int:
         except Exception as exc:  # noqa: BLE001 - the local dashboard keeps working without it
             print(f"receiver not started: {exc}", flush=True)
     pusher = remote.Pusher(cfg) if cfg.push_url else None
+    next_fetch = next_pending = 0.0
     while True:
         if cfg.project_roots and time.monotonic() >= next_sync:
             next_sync = time.monotonic() + cfg.sync_interval
@@ -208,6 +211,19 @@ def run(cfg: Config, once: bool = False) -> int:
             elif result and before:
                 print(f"push to {cfg.push_url} works again", flush=True)
             stats["push_error"] = pusher.last_error
+            if not pusher.last_error and time.monotonic() >= next_fetch:
+                next_fetch = time.monotonic() + FETCH_EVERY
+                try:
+                    from devmonitor import mail
+
+                    mail.fetch(cfg)
+                except Exception as exc:  # noqa: BLE001 - messages must not stop the engine
+                    print(f"message fetch failed: {exc}", flush=True)
+        if time.monotonic() >= next_pending:
+            next_pending = time.monotonic() + 10
+            from devmonitor import mail
+
+            mail.retry_pending(cfg)
         # Heartbeat: every 10 s, or at once when the counters change (fewer disk writes).
         if once or stats != last_stats or time.monotonic() >= next_beat:
             next_beat = time.monotonic() + HEARTBEAT_EVERY

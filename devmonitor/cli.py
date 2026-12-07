@@ -250,6 +250,31 @@ def cmd_remote(cfg, args) -> int:
     return 0
 
 
+def cmd_msg(cfg, args) -> int:
+    from devmonitor import mail
+
+    try:
+        if args.action == "send":
+            if not args.to:
+                raise SystemExit("usage: devmonitor msg send <name>[@host] <text>  (text or stdin)")
+            text = " ".join(args.text) if args.text else sys.stdin.read()
+            print(mail.send(cfg, args.to, text, sender=args.sender))
+        elif args.action == "peers":
+            peers = mail.remote_peers(cfg) if cfg.push_url and not cfg.receive_port else mail.peers(cfg)
+            for p in peers:
+                print(f"{p['address']:<40} {p.get('status') or '?':<8} {p.get('cwd') or ''}")
+        else:  # inbox
+            sid = args.session or (mail.own_session(cfg) or {}).get("sessionId")
+            if not sid:
+                raise SystemExit("not inside a Claude Code session: pass --session <id>")
+            msgs = mail.read_inbox(cfg, sid, consume=not args.peek)
+            print(mail.format_messages(msgs) if msgs else "no messages")
+    except mail.MailError as exc:
+        print(f"devmonitor msg: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="devmonitor", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -281,6 +306,14 @@ def build_parser() -> argparse.ArgumentParser:
     rm.add_argument("--host", help="push: name for this machine (default: hostname)")
     rm.add_argument("--new", action="store_true", help="token: replace the token")
 
+    ms = sub.add_parser("msg", help="messages between sessions on any machine: send, peers, inbox")
+    ms.add_argument("action", choices=("send", "peers", "inbox"))
+    ms.add_argument("to", nargs="?", help="send: <session name>@<host> (bare name: this machine)")
+    ms.add_argument("text", nargs="*", help="send: the message (default: stdin)")
+    ms.add_argument("--from", dest="sender", help="send: sender address (default: this session)")
+    ms.add_argument("--session", help="inbox: session id (default: this session)")
+    ms.add_argument("--peek", action="store_true", help="inbox: do not consume")
+
     sub.add_parser("sync", help="install per-project hooks into new repos and worktrees under project_roots")
 
     for name, fn_help in (("install", "install into Claude Code"), ("uninstall", "remove from Claude Code")):
@@ -306,6 +339,7 @@ COMMANDS = {
     "task": cmd_task,
     "sync": cmd_sync,
     "remote": cmd_remote,
+    "msg": cmd_msg,
     "install": cmd_install,
     "uninstall": cmd_uninstall,
 }

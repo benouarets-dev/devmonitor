@@ -10,9 +10,13 @@ A snapshot replaces everything of that host:
 with "host" forced to the pushing host (the dashboard shows "owner @ host"). Files of a host that
 stopped pushing are removed after `remote_stale_after` seconds.
 
-Protocol: POST /v1/snapshot, "Authorization: Bearer <token>", JSON body
-  {"host": "<host>", "files": {"claude-<project>-<id8>.json": {...}, ...}}
-GET /v1/health answers "ok" without a token.
+Protocol ("Authorization: Bearer <token>" on everything but /v1/health):
+  POST /v1/snapshot        {"host": "<host>", "files": {"claude-<project>-<id8>.json": {...}}}
+  POST /v1/messages        one message (see mail.py), delivered or queued for its host
+  GET  /v1/messages?host=H messages queued for host H
+  POST /v1/messages/ack    {"host": H, "ids": [...]}
+  GET  /v1/peers           addressable sessions on all hosts
+  GET  /v1/health          "ok", no token
 
 Security:
 - the token lives in a 0600 file, never in a repo, and is compared in constant time;
@@ -213,24 +217,46 @@ def make_server(cfg: Config, token: str):
             self._send(403, {"error": "client not allowed"})
             return False
 
+        def _authorized(self) -> bool:
+            auth = self.headers.get("Authorization", "")
+            given = auth[7:].strip().encode() if auth.startswith("Bearer ") else b""
+            if hmac.compare_digest(given, expected):
+                return True
+            self._send(401, {"error": "bad token"})
+            return False
+
         def do_GET(self):  # noqa: N802
             if not self._client_ok():
                 return
-            if self.path == "/v1/health":
+            from urllib.parse import parse_qs, urlsplit
+
+            url = urlsplit(self.path)
+            if url.path == "/v1/health":
                 self._send(200, {"ok": True})
-            else:
+                return
+            if url.path not in ("/v1/messages", "/v1/peers"):
                 self._send(404, {"error": "not found"})
+                return
+            if not self._authorized():
+                return
+            from devmonitor import mail
+
+            if url.path == "/v1/peers":
+                self._send(200, {"peers": mail.peers(cfg)})
+                return
+            host = (parse_qs(url.query).get("host") or [""])[0]
+            if not valid_host(host):
+                self._send(400, {"error": "invalid host"})
+                return
+            self._send(200, {"messages": mail.queued_for_host(cfg, host)})
 
         def do_POST(self):  # noqa: N802
             if not self._client_ok():
                 return
-            if self.path != "/v1/snapshot":
+            if self.path not in ("/v1/snapshot", "/v1/messages", "/v1/messages/ack"):
                 self._send(404, {"error": "not found"})
                 return
-            auth = self.headers.get("Authorization", "")
-            given = auth[7:].strip().encode() if auth.startswith("Bearer ") else b""
-            if not hmac.compare_digest(given, expected):
-                self._send(401, {"error": "bad token"})
+            if not self._authorized():
                 return
             try:
                 length = int(self.headers.get("Content-Length") or -1)
@@ -239,9 +265,22 @@ def make_server(cfg: Config, token: str):
             if length < 0 or length > MAX_BODY:
                 self._send(413, {"error": "body missing or too large"})
                 return
+            from devmonitor import mail
+
             try:
                 payload = json.loads(self.rfile.read(length))
-                result = apply_snapshot(cfg, payload, self.client_address[0])
+                if self.path == "/v1/snapshot":
+                    result = apply_snapshot(cfg, payload, self.client_address[0])
+                elif self.path == "/v1/messages":
+                    result = {"ok": True, "status": mail.route(cfg, mail.check_message(payload))}
+                else:
+                    host = payload.get("host") if isinstance(payload, dict) else None
+                    if not valid_host(host) or not isinstance(payload.get("ids"), list):
+                        raise ValueError("invalid ack")
+                    result = {"ok": True, "acked": mail.ack_for_host(cfg, host, payload["ids"])}
+            except mail.MailError as exc:
+                self._send(404 if str(exc).startswith("no live session") else 400, {"error": str(exc)})
+                return
             except ValueError as exc:
                 self._send(400, {"error": str(exc)})
                 return

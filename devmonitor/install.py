@@ -14,6 +14,7 @@ from devmonitor import store
 REPO = Path(__file__).resolve().parent.parent
 WRAPPER = REPO / "bin" / "devmonitor"
 HOOK_ENTRY = REPO / "bin" / "devmonitor-hook"
+INBOX_ENTRY = REPO / "bin" / "devmonitor-inbox"
 SKILL_SRC = REPO / "skills" / "devmonitor"
 
 # Every event devmonitor understands. No matcher: each entry matches all.
@@ -32,7 +33,10 @@ HOOK_EVENTS = (
     "SessionEnd",
 )
 # Both the current and the old wrapper-based command mark a hook as ours.
-MARKERS = ("devmonitor-hook", "devmonitor hook")
+MARKERS = ("devmonitor-hook", "devmonitor hook", "devmonitor-inbox")
+# The message listener (asyncRewake: its exit code 2 wakes the session with the messages).
+INBOX_EVENTS = ("SessionStart", "Stop")
+INBOX_TIMEOUT = 24 * 3600
 
 
 def default_settings() -> Path:
@@ -52,6 +56,16 @@ def hook_command(executable: Path | None = None) -> str:
     return f"python3 -S {shlex.quote(str(HOOK_ENTRY))}"
 
 
+def inbox_command() -> str:
+    import shlex
+
+    return f"python3 -S {shlex.quote(str(INBOX_ENTRY))}"
+
+
+def _inbox_hook() -> dict:
+    return {"type": "command", "command": inbox_command(), "timeout": INBOX_TIMEOUT, "asyncRewake": True}
+
+
 def _is_ours(entry: dict) -> bool:
     return any(
         any(m in str(h.get("command", "")) for m in MARKERS)
@@ -60,15 +74,16 @@ def _is_ours(entry: dict) -> bool:
     )
 
 
-def merge_hooks(settings: dict, command: str, events=HOOK_EVENTS) -> dict:
+def merge_hooks(settings: dict, command: str, events=HOOK_EVENTS, inbox: bool = True) -> dict:
     """Removes old devmonitor entries, then adds one per event. Foreign hooks stay."""
     strip_hooks(settings)
     hooks = settings.setdefault("hooks", {})
     for event in events:
         # async: Claude Code does not wait for the hook (devmonitor only observes).
-        hooks.setdefault(event, []).append(
-            {"hooks": [{"type": "command", "command": command, "timeout": 10, "async": True}]}
-        )
+        entry = [{"type": "command", "command": command, "timeout": 10, "async": True}]
+        if inbox and event in INBOX_EVENTS:
+            entry.append(_inbox_hook())
+        hooks.setdefault(event, []).append({"hooks": entry})
     return settings
 
 
@@ -138,6 +153,12 @@ def has_hooks(project: Path, command: str) -> bool:
         if not any(
             isinstance(h, dict) and h.get("command") == command and h.get("async") is True
             for e in entries if isinstance(e, dict) for h in e.get("hooks", [])
+        ):
+            return False
+    for event in INBOX_EVENTS:
+        if not any(
+            isinstance(h, dict) and h == _inbox_hook()
+            for e in hooks.get(event) or [] if isinstance(e, dict) for h in e.get("hooks", [])
         ):
             return False
     return True

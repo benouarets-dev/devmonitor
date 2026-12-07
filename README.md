@@ -95,6 +95,7 @@ Running sessions pick up the new settings at their next event. If one does not, 
 | `hook` | Handles one hook event (JSON on stdin), the same as `bin/devmonitor-hook`. For manual tests; Claude Code calls `bin/devmonitor-hook` |
 | `run [--once] [--interval S]` | Runs the engine loop |
 | `remote token\|receive\|push URL\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, switch off, list hosts |
+| `msg send <name@host> <text>\|peers\|inbox` | Messages between sessions on any machine |
 | `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine also does this every 30 s) |
 | `status [--json]` | Shows the engine heartbeat, the sessions with hooks and the live sessions without hooks |
 | `task <owner> <title> <state> [note] [--estimate MIN]` | Writes a manual task report, same format as the dashboard's `pnpm task`. `--remove` drops one task, `--clear` drops all |
@@ -119,6 +120,22 @@ A pushing machine renders into `~/.local/state/devmonitor/tasks.d` and sends a f
 snapshot when it changes, and at least every 60 s. The receiver writes
 `remote-<host>--claude-*.json` and forces `host`; a host that stops pushing disappears
 after 3 min. `devmonitor remote off` switches push and receive off.
+
+## Messages between sessions
+
+Sessions talk to each other across machines, like cross-session messages on one host:
+
+```bash
+devmonitor msg peers                                   # opngw-ceo@NB-UNIX001, worker@mac, …
+devmonitor msg send worker@mac "rebase onto main, then report"
+devmonitor msg inbox                                   # read by hand (agents without hooks)
+```
+
+The per-project hooks include a listener (`bin/devmonitor-inbox`, `asyncRewake`, on
+SessionStart and Stop). It waits for the session's inbox and wakes the session with the
+message; the next Stop starts it again. Other machines send through the dashboard
+machine's receiver and fetch their messages every 2 s (same token). Message text never
+reaches the dashboard files.
 
 ## What the dashboard gets
 
@@ -221,7 +238,7 @@ engine needs a restart after config changes: `systemctl --user restart devmonito
 - **A session is missing or shows "no hooks".** It was started outside `project_roots`.
   Check the folder in `devmonitor status`, and add its root to `project_roots` if needed.
 - **The hook seems to do nothing.** Check
-  `grep -c "devmonitor-hook" <dir>/.claude/settings.local.json`; it should print 12.
+  `grep -c "devmonitor-hook" <dir>/.claude/settings.local.json`; it should print 12 (and `grep -c devmonitor-inbox` 2).
   Also check `~/.local/state/devmonitor/hook.log`.
 - **The engine is down.** Check `systemctl --user status devmonitor` and
   `journalctl --user -u devmonitor -n 50`.
@@ -246,6 +263,7 @@ rm -rf ~/.local/state/devmonitor            # optional: state and usage offsets
   - `registry.py`: Claude's session registry.
   - `install.py`: hooks, sync, skill, service (systemd or launchd).
   - `remote.py`: push and receive between machines.
+  - `mail.py`: messages between sessions (`bin/devmonitor-inbox` is the listener hook).
   - `store.py`: locked, atomic JSON files.
   - `cli.py`: the command line.
 - **Gate:** `scripts/check.sh` is the only one; it runs byte-compile, the unit tests and
