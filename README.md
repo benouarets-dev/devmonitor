@@ -198,7 +198,8 @@ devmonitor writes one file per session: `data/tasks.d/claude-<project>-<id8>.jso
     devmonitor still shows it working, the engine closes the turn. That happens when a
     Stop event never arrives, e.g. for turns started by a message or a task notification.
 - **Agent tasks** (`Agent: <description>`) are `running` until the subagent stops, then
-  `done` for 1 h. They carry `model` and `parent_agent_id`.
+  `done` for 1 h; the session state drops them after 24 h. Claude Code's internal helper
+  agents (a SubagentStop without Start or type) are not listed. They carry `model` and `parent_agent_id`.
 - **Todo tasks** come from TodoWrite and TaskCreate/TaskUpdate: pending → queued,
   in_progress → running, completed → done.
 - **`runs`** holds one run per prompt over the last 24 h, with outcome

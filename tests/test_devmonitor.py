@@ -507,6 +507,26 @@ class CliTests(TempCase):
         self.assertEqual(data["tasks"][0]["note"], "gate")
 
 
+class SubagentTests(unittest.TestCase):
+    def test_titles_phantoms_and_order(self):
+        from devmonitor.events import prune_agents
+
+        s = {"session_id": "abcdef1234"}
+        apply_event(s, ev("PreToolUse", tool_name="Agent", tool_input={
+            "description": "Research hooks", "subagent_type": "general-purpose", "prompt": "x"}), iso(0), 1)
+        # Stop overtakes Start (async hooks): stays done, still gets its title.
+        apply_event(s, ev("SubagentStop", agent_id="a1", agent_type="general-purpose"), iso(1), 3)
+        apply_event(s, ev("SubagentStart", agent_id="a1", agent_type="general-purpose"), iso(1), 2)
+        self.assertEqual((s["agents"]["a1"]["title"], s["agents"]["a1"]["state"]), ("Research hooks", "done"))
+        # Claude Code's internal helpers: Stop only, no type.
+        apply_event(s, ev("SubagentStop", agent_id="p1", agent_type=""), iso(2), 4)
+        self.assertNotIn("p1", s["agents"])
+        s["agents"]["old"] = {"title": "subagent", "type": "", "state": "done", "ended": iso(2)}
+        s["agents"]["a2"] = {"title": "Old work", "type": "x", "state": "done", "ended": iso(-2000)}
+        self.assertEqual(sorted(prune_agents(s, T0 + timedelta(minutes=3))), ["a2", "old"])
+        self.assertEqual(list(s["agents"]), ["a1"])
+
+
 class RemoteTests(TempCase):
     def _file(self, owner="opngw-ceo", **extra):
         return {"owner": owner, "generator": "devmonitor", "tasks": [{"title": "x", "state": "running"}], **extra}

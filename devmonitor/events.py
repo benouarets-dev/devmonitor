@@ -348,6 +348,38 @@ def apply_event(session: dict, event: dict, now: str, now_ms: int | None = None)
     return session
 
 
+def _take_pending(session: dict, agent_type: str | None) -> dict | None:
+    """The Agent tool call a subagent belongs to (same type first, else the oldest)."""
+    pending = session.get("pending_agents") or []
+    match = next((p for p in pending if p.get("type") == agent_type), None) or (pending[0] if pending else None)
+    if match:
+        pending.remove(match)
+    return match
+
+
+def prune_agents(session: dict, now, keep_seconds: float = 24 * 3600) -> list[str]:
+    """Drops finished agents older than keep_seconds and phantom helper entries
+    ("subagent" without a type). Returns the dropped ids."""
+    from datetime import datetime
+
+    drop = []
+    for agent_id, a in (session.get("agents") or {}).items():
+        if a.get("state") != "done":
+            continue
+        if not a.get("type") and a.get("title") in (None, "", "subagent"):
+            drop.append(agent_id)
+            continue
+        try:
+            ended = datetime.fromisoformat(a.get("ended") or "")
+        except ValueError:
+            continue
+        if (now - ended).total_seconds() > keep_seconds:
+            drop.append(agent_id)
+    for agent_id in drop:
+        del session["agents"][agent_id]
+    return drop
+
+
 def _apply(session: dict, event: dict, now: str, now_ms: int) -> dict:
     name = event.get("hook_event_name") or ""
     cwd = event.get("cwd") or session.get("cwd")
@@ -457,10 +489,11 @@ def _apply(session: dict, event: dict, now: str, now_ms: int) -> dict:
         session["waiting_reason"] = "turn failed: " + short(event.get("error") or event.get("message") or "error", 80)
     elif name == "SubagentStart" and agent_id:
         agent_type = event.get("agent_type")
-        pending = session.get("pending_agents", [])
-        match = next((p for p in pending if p.get("type") == agent_type), None) or (pending[0] if pending else None)
-        if match:
-            pending.remove(match)
+        prior = agents.get(agent_id) or {}  # set when its Stop overtook the Start
+        match = None if prior else _take_pending(session, agent_type)
+        if prior:
+            match = {"description": prior.get("title"), "parent": prior.get("parent"), "model": prior.get("model")}
+        done = prior.get("state") == "done"
         agents[agent_id] = {
             "title": (match or {}).get("description") or agent_type or "subagent",
             "type": agent_type,
@@ -472,11 +505,19 @@ def _apply(session: dict, event: dict, now: str, now_ms: int) -> dict:
             "ended": None,
             "activity": None,
         }
+        if done:
+            agents[agent_id].update(state="done", ended=now)
     elif name == "SubagentStop" and agent_id:
-        agent = agents.setdefault(
-            agent_id,
-            {"title": event.get("agent_type") or "subagent", "type": event.get("agent_type"), "started": now},
-        )
+        if agent_id not in agents:
+            if not event.get("agent_type"):
+                # A Stop without Start, type or transcript: Claude Code's internal helper
+                # agents, not an Agent tool call. Listing them only adds "subagent" noise.
+                return session
+            match = _take_pending(session, event.get("agent_type"))
+            agents[agent_id] = {"title": (match or {}).get("description") or event.get("agent_type"),
+                                "type": event.get("agent_type"), "parent": (match or {}).get("parent"),
+                                "model": (match or {}).get("model"), "started": now}
+        agent = agents[agent_id]
         agent["state"] = "done"
         agent["ended"] = now
         agent["updated"] = now

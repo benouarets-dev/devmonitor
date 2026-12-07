@@ -117,7 +117,10 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
             # The process is gone without a SessionEnd event (crash, kill).
             changes.update(phase="ended", ended=now.isoformat(timespec="seconds"),
                            end_reason="process exited", activity=None)
-        if changes or agent_models:
+        from devmonitor.events import prune_agents
+
+        prune = bool(prune_agents(dict(session, agents=dict(session.get("agents") or {})), now))
+        if changes or agent_models or prune:
             with store.edit_session(cfg, session["session_id"]) as s:
                 if close_run and s.get("phase") != "working":
                     changes = {}  # a hook got there first
@@ -127,6 +130,8 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
                     from devmonitor.events import close_open_run
 
                     close_open_run(s, now.isoformat(timespec="seconds"), "success")
+                if prune:
+                    prune_agents(s, now)
                 for agent_id, model in agent_models.items():
                     if agent_id in (s.get("agents") or {}):
                         s["agents"][agent_id]["model"] = model

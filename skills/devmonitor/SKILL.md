@@ -68,6 +68,9 @@ Each file is `data/tasks.d/claude-<project>-<id8>.json` and is written atomicall
 - **`owner`:** the session name; when it is unknown, `<project> · <id8>`.
 - **Per-task fields:** `title`, `state`, `note`, `started`, `updated_at` and `kind`
   (`session` | `agent` | `todo`).
+- **Agent titles:** the Agent tool's `description`, matched to SubagentStart/Stop in either
+  order. Internal helper agents (Stop without Start or type) are skipped; finished agents
+  leave the session state after 24 h.
 - **Extra fields by kind:** session tasks carry `phase`; agent tasks carry `agent_id`
   and `parent_agent_id` (for nested agents).
 - **Order:** the session task always comes first. Agent tasks also carry `model` when
