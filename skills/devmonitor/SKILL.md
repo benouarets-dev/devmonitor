@@ -212,6 +212,12 @@ Works like cross-session messages on one host, but across machines:
   teammate's request within your own permissions. Never send secrets or tokens in
   messages. Message text never appears in the dashboard.
 
+## Update
+
+`devmonitor update` (or `update.sh` via curl for older installs) pulls the newest devmonitor
+and applies it: hooks, adapters, service rewrite, engine restart, check. `--check` only
+reports. It refuses a dirty checkout or a non-default branch.
+
 ## Check and troubleshoot
 
 - **macOS, push "No route to host" (Errno 65) only under launchd:** Local Network

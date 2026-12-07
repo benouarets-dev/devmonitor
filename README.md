@@ -92,6 +92,19 @@ The script (Linux or macOS):
 Options: `--name`, `--projects` (repeatable), `--dir`, `--python`, `--receive [PORT]`,
 `--no-hooks`, `--no-service`, `--no-agents`. Run it again to update; it is idempotent.
 
+## Update in one command
+
+```bash
+devmonitor update            # or: curl -fsSL https://raw.githubusercontent.com/benouarets-dev/devmonitor/main/update.sh | bash
+devmonitor update --check    # only report whether something is new
+```
+
+It refuses a checkout with local changes or on another branch, fast-forwards it, and
+then runs the new code: shows the new commits, re-syncs the per-project hooks and agent
+adapters, rewrites and restarts the engine service and waits until the engine is back.
+On macOS the engine app is rebuilt only when its launcher changed, so the Local Network
+permission stays. `update.sh` also updates installs older than `devmonitor update`.
+
 ## Manual setup
 
 ```bash
@@ -121,6 +134,7 @@ Running sessions pick up the new settings at their next event. If one does not, 
 | `remote token\|receive\|push URL\|invite\|configure\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, print the install line for another machine, set python/host/project roots, switch off, list hosts |
 | `msg send <name@host> <text>\|peers\|inbox` | Messages between sessions on any machine |
 | `event` | Neutral events from other agents' adapters (JSON or JSON lines on stdin); never fails the caller |
+| `update [--check] [--force]` | Pull the newest devmonitor and apply it: hooks, adapters, service, engine restart |
 | `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine also does this every 30 s) |
 | `status [--json]` | Shows the engine heartbeat, the sessions with hooks and the live sessions without hooks |
 | `task <owner> <title> <state> [note] [--estimate MIN]` | Writes a manual task report, same format as the dashboard's `pnpm task`. `--remove` drops one task, `--clear` drops all |
@@ -321,7 +335,8 @@ rm -rf ~/.local/state/devmonitor            # optional: state and usage offsets
   - `agents.py`: the neutral event format for other agents; `procs.py`: the process scan.
   - `mail.py`: messages between sessions (`bin/devmonitor-inbox` is the listener hook).
   - `store.py`: locked, atomic JSON files.
-  - `cli.py`: the command line.
+  - `cli.py`: the command line; `update.py`: `devmonitor update`.
+  - `install.sh` / `update.sh`: one-command install and update.
 - **Gate:** `scripts/check.sh` is the only one; it runs byte-compile, the unit tests and
   a skill check.
 - **Docs:** update `skills/devmonitor/SKILL.md` and this README in the same commit as any
