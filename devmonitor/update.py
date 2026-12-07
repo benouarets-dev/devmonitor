@@ -1,4 +1,4 @@
-"""`devmonitor update`: pull the checkout, then apply the new code everywhere.
+"""`devmonitor update` (and update.sh): pull the checkout, then apply the new code everywhere.
 
 Stage 1 (old code): refuse a dirty checkout or a branch other than the default one,
 fetch, fast-forward. Stage 2 runs in a new process with the new code
