@@ -140,7 +140,20 @@ def run(cfg: Config, once: bool = False) -> int:
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
     started = now_iso()
+    next_sync = 0.0
+    synced: list[str] = []
     while True:
+        if cfg.project_roots and time.monotonic() >= next_sync:
+            next_sync = time.monotonic() + cfg.sync_interval
+            try:
+                from devmonitor.install import sync_hooks
+
+                new = sync_hooks(cfg.project_roots)
+                if new:
+                    print(f"hooks installed in: {', '.join(new)}", flush=True)
+                    synced = (synced + new)[-20:]
+            except Exception as exc:  # noqa: BLE001 - never stop the engine for a sync problem
+                print(f"hook sync failed: {exc!r}", flush=True)
         stats = tick(cfg)
         store.write_json(
             heartbeat_path(cfg),
@@ -150,6 +163,8 @@ def run(cfg: Config, once: bool = False) -> int:
                 "last_tick": now_iso(),
                 "interval": cfg.interval,
                 "tasks_dir": str(cfg.tasks_dir),
+                "project_roots": [str(r) for r in cfg.project_roots],
+                "recently_synced": synced,
                 **stats,
             },
         )

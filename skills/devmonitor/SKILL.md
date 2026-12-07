@@ -24,8 +24,14 @@ It has two parts:
   - Live sessions without hooks also get a minimal file (`"source": "registry"`).
   - A session whose process has died without a SessionEnd event is marked ended.
 
-Run everything through the wrapper `~/Projects/devmonitor/bin/devmonitor`. It needs no
-install. `~/.local/bin` may not hold a link to it.
+`devmonitor` is on PATH through the link `~/.local/bin/devmonitor` → `~/Projects/devmonitor/bin/devmonitor`.
+The wrapper needs no install.
+
+**Hook sync:** every 30 s the engine makes sure that every git repo under `project_roots`
+(default `~/Projects`) has current per-project hooks. That covers every worktree of those
+repos too, such as Orca workspaces under `~/orca/workspaces` and agent worktrees.
+New repos and worktrees are covered automatically, so no manual reinstall is needed.
+`devmonitor sync` does the same once by hand.
 
 ## What the dashboard shows per session
 
@@ -99,12 +105,12 @@ unless the user asks for it in so many words.
    - Hooks that belong to other tools stay as they are. Running it again replaces the
      old devmonitor entries instead of adding duplicates.
    - If a settings file already existed, it saves a backup as `<file>.devmonitor-bak`.
-   - After you add a new repo under `~/Projects`, run `--all-projects` again.
+   - New repos and worktrees under `project_roots` get their hooks from the engine's sync.
 4. Install the engine as a systemd user service:
    `~/Projects/devmonitor/bin/devmonitor install service --enable`.
    For a single foreground run, use `devmonitor run` instead.
-5. Optionally link this skill: `devmonitor install skill`. This creates the global
-   symlink `~/.claude/skills/devmonitor`, so ask the user first.
+5. Link this skill with `devmonitor install skill`, which creates
+   `~/.claude/skills/devmonitor`. The user asked for it on 2026-12-07; a skill is not a hook.
 6. Verify the setup:
    - Run `devmonitor status`. The engine should show as running, and the current
      session should appear after its next event.
@@ -122,13 +128,15 @@ session may need `/hooks` or a restart.
   (`grep -c "devmonitor hook" <dir>/.claude/settings.local.json` should print 12).
   Also check that `tasks dir` in `status` exists.
 - **Session only shows "no devmonitor hooks":** the session was started in a folder
-  without hooks, or before the install.
+  outside `project_roots`, i.e. not in a repo or worktree of a repo under `~/Projects`.
+  Add that root to `project_roots` in the config.
 - **Errors:** run `tail ~/.local/state/devmonitor/hook.log`.
 - **Engine not running:** run `systemctl --user status devmonitor` and
   `journalctl --user -u devmonitor -n 50`.
 - **Wrong dashboard path:** set `tasks_dir` in `~/.config/devmonitor/config.toml` or the
   env var `DEVMONITOR_TASKS_DIR`. Other keys are `interval`, `quiet_after_min`,
-  `stale_after_h`, `keep_ended_min`, `keep_agents_min` and `prefix`.
+  `stale_after_h`, `keep_ended_min`, `keep_agents_min`, `prefix`, `project_roots` and
+  `sync_interval`.
 
 ## Report a task by hand
 

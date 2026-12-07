@@ -19,7 +19,8 @@ devmonitor run (every 2 s) ── quiet notes, expiry, cleanup ──▶ data/ta
 bin/devmonitor install hooks --all-projects --dry-run   # preview
 bin/devmonitor install hooks --all-projects             # <repo>/.claude/settings.local.json for every repo in ~/Projects
 bin/devmonitor install hooks --project ~/Projects/opngw # or single folders (repeatable)
-bin/devmonitor install service --enable     # engine as systemd user service
+bin/devmonitor install service --enable     # engine as systemd user service; keeps hooks in new repos/worktrees
+ln -s "$PWD/bin/devmonitor" ~/.local/bin/   # devmonitor on PATH
 bin/devmonitor install skill                # ~/.claude/skills/devmonitor -> skills/devmonitor
 bin/devmonitor status
 ```
@@ -30,6 +31,7 @@ bin/devmonitor status
 | --- | --- |
 | `hook` | Handles one hook event. Never prints, always exits 0, logs errors to `~/.local/state/devmonitor/hook.log` |
 | `run [--once] [--interval S]` | Runs the engine loop |
+| `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine does this every 30 s) |
 | `status [--json]` | Shows the engine heartbeat and all sessions |
 | `task <owner> <title> <state> [note]` | Writes a manual task report (same format as the dashboard's `pnpm task`) |
 | `install` / `uninstall hooks\|skill\|service\|all` | Wires devmonitor into Claude Code, or removes it. Hooks need a target: `--project DIR`, `--all-projects [ROOT]`, `--global` or `--settings FILE` |
@@ -68,6 +70,8 @@ keep_agents_min = 60
 prefix = "claude-"
 claude_sessions_dir = "~/.claude/sessions"
 registry_sessions = true   # also show live sessions without hooks
+project_roots = ["~/Projects"]   # repos + all their worktrees get per-project hooks
+sync_interval = 30
 ```
 
 The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR`, `DEVMONITOR_CONFIG` and

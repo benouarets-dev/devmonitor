@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -76,7 +77,67 @@ def project_settings(project: Path) -> Path:
 
 
 def git_projects(root: Path) -> list[Path]:
+    if not root.is_dir():
+        return []
     return sorted(p for p in root.iterdir() if p.is_dir() and (p / ".git").exists())
+
+
+def worktrees(repo: Path) -> list[Path]:
+    """Every existing worktree of a repo (Orca workspaces, agent worktrees), main one included."""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo), "worktree", "list", "--porcelain"],
+            capture_output=True, text=True, timeout=10, check=True,
+            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"},
+        ).stdout
+    except (subprocess.SubprocessError, OSError):
+        return [repo]
+    paths = [Path(line[9:]) for line in out.splitlines() if line.startswith("worktree ")]
+    return [p for p in paths if p.is_dir()] or [repo]
+
+
+def project_dirs(roots: list[Path], with_worktrees: bool = True) -> list[Path]:
+    seen: set[Path] = set()
+    out: list[Path] = []
+    for root in roots:
+        for repo in git_projects(root):
+            for d in worktrees(repo) if with_worktrees else [repo]:
+                d = d.resolve()
+                if d not in seen:
+                    seen.add(d)
+                    out.append(d)
+    return out
+
+
+def has_hooks(project: Path, command: str) -> bool:
+    try:
+        data = json.loads(project_settings(project).read_text())
+    except (OSError, ValueError):
+        return False
+    hooks = data.get("hooks") if isinstance(data, dict) else None
+    if not isinstance(hooks, dict):
+        return False
+    for event in HOOK_EVENTS:
+        entries = hooks.get(event) or []
+        if not any(
+            isinstance(h, dict) and h.get("command") == command
+            for e in entries if isinstance(e, dict) for h in e.get("hooks", [])
+        ):
+            return False
+    return True
+
+
+def sync_hooks(roots: list[Path], command: str | None = None) -> list[str]:
+    """Installs per-project hooks wherever they are missing or outdated."""
+    command = command or hook_command()
+    done = []
+    for project in project_dirs(roots):
+        if has_hooks(project, command):
+            continue
+        install_hooks(project_settings(project), command)
+        ensure_ignored(project)
+        done.append(str(project))
+    return done
 
 
 def ensure_ignored(project: Path) -> str | None:

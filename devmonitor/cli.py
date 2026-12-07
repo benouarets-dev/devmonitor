@@ -136,7 +136,7 @@ def _settings_targets(args) -> list[tuple[Path, Path | None]]:
         return [(Path(args.settings).expanduser(), None)]
     projects = [Path(p).expanduser().resolve() for p in args.project or []]
     if args.all_projects:
-        projects += install.git_projects(Path(args.all_projects).expanduser())
+        projects += install.project_dirs([Path(args.all_projects).expanduser()])
     if args.global_:
         return [(install.default_settings(), None)]
     if not projects:
@@ -150,6 +150,14 @@ def _settings_targets(args) -> list[tuple[Path, Path | None]]:
             seen.add(p)
             out.append((install.project_settings(p), p))
     return out
+
+
+def cmd_sync(cfg, args) -> int:
+    from devmonitor import install
+
+    done = install.sync_hooks(cfg.project_roots)
+    print("\n".join(f"hooks installed: {d}" for d in done) or "all project folders have current hooks")
+    return 0
 
 
 def cmd_install(cfg, args) -> int:
@@ -205,13 +213,15 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--remove", action="store_true", help="remove the task with this title")
     t.add_argument("--clear", action="store_true", help="remove all tasks of this owner")
 
+    sub.add_parser("sync", help="install per-project hooks into new repos and worktrees under project_roots")
+
     for name, fn_help in (("install", "install into Claude Code"), ("uninstall", "remove from Claude Code")):
         i = sub.add_parser(name, help=fn_help)
         i.add_argument("what", choices=("hooks", "skill", "service", "all"))
         i.add_argument("--project", action="append", metavar="DIR",
                        help="hooks into DIR/.claude/settings.local.json (repeatable)")
         i.add_argument("--all-projects", nargs="?", const=str(Path.home() / "Projects"), metavar="ROOT",
-                       help="every git repo directly under ROOT (default ~/Projects)")
+                       help="every git repo directly under ROOT (default ~/Projects) and all its worktrees")
         i.add_argument("--global", dest="global_", action="store_true",
                        help="hooks into ~/.claude/settings.json (all sessions)")
         i.add_argument("--settings", help="explicit settings file to edit")
@@ -226,6 +236,7 @@ COMMANDS = {
     "run": cmd_run,
     "status": cmd_status,
     "task": cmd_task,
+    "sync": cmd_sync,
     "install": cmd_install,
     "uninstall": cmd_uninstall,
 }

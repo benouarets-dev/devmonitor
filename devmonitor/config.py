@@ -37,6 +37,15 @@ class Config:
     claude_sessions_dir: Path = Path.home() / ".claude" / "sessions"
     # Show live sessions from the registry that have no hook state yet.
     registry_sessions: bool = True
+    # Roots whose git repos (and all their worktrees, e.g. Orca workspaces) get
+    # per-project hooks kept in place by the engine. Empty list: no auto sync.
+    project_roots: list = None  # type: ignore[assignment]
+    # Seconds between hook syncs.
+    sync_interval: float = 30.0
+
+    def __post_init__(self):
+        if self.project_roots is None:
+            self.project_roots = [Path.home() / "Projects"]
 
     @property
     def sessions_dir(self) -> Path:
@@ -71,6 +80,10 @@ def load() -> Config:
             cfg.claude_sessions_dir = Path(data["claude_sessions_dir"]).expanduser()
         if "registry_sessions" in data:
             cfg.registry_sessions = bool(data["registry_sessions"])
+        if "project_roots" in data:
+            cfg.project_roots = [Path(p).expanduser() for p in data["project_roots"]]
+        if "sync_interval" in data:
+            cfg.sync_interval = float(data["sync_interval"])
         if "prefix" in data:
             cfg.prefix = str(data["prefix"])
 

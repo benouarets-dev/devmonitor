@@ -331,6 +331,20 @@ class ProjectInstallTests(TempCase):
                        env=env, check=True, capture_output=True)
         self.assertEqual(json.loads((proj / ".claude" / "settings.local.json").read_text()), {})
 
+    def test_sync_covers_worktrees(self):
+        root = Path(self.tmp.name) / "projects"
+        repo = root / "repo"
+        env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+               "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+        subprocess.run(["git", "init", "-q", str(repo)], check=True, env=env)
+        subprocess.run(["git", "-C", str(repo), "commit", "-q", "--allow-empty", "-m", "x"], check=True, env=env)
+        wt = Path(self.tmp.name) / "elsewhere" / "wt"
+        subprocess.run(["git", "-C", str(repo), "worktree", "add", "-q", str(wt)], check=True, env=env)
+        done = install.sync_hooks([root], "/r/bin/devmonitor hook")
+        self.assertEqual(sorted(done), sorted([str(repo.resolve()), str(wt.resolve())]))
+        self.assertTrue(install.has_hooks(wt, "/r/bin/devmonitor hook"))
+        self.assertEqual(install.sync_hooks([root], "/r/bin/devmonitor hook"), [])  # idempotent
+
     def test_requires_a_target(self):
         r = subprocess.run([str(REPO / "bin" / "devmonitor"), "install", "hooks"], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
