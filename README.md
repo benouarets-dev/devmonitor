@@ -28,7 +28,7 @@ devmonitor hook ──▶ ~/.local/state/devmonitor/sessions/<id>.json   (sessio
 devmonitor run   (systemd user service, every 2 s)
   ├─ reads ~/.claude/sessions/<pid>.json    session names, live sessions without hooks, crashed sessions
   ├─ reads transcript JSONL incrementally    token usage per model, subagent models
-  ├─ re-renders all sessions                 "no event for N min", expiry, orphan cleanup
+  ├─ re-renders all sessions                 "seit N min kein Event", expiry, orphan cleanup
   └─ every 30 s: hook sync                    per-project hooks into new repos and all git worktrees
                                               (git only runs when a stat fingerprint changed)
 ```
@@ -221,10 +221,10 @@ devmonitor writes one file per session: `data/tasks.d/claude-<project>-<id8>.jso
   sessions find it.
 - **The session task** comes first. Its title is the latest prompt, cleaned up: slash
   commands become `/cmd args`, messages from other sessions become
-  `Message from <name>: …`, and finished background tasks become
-  `Background task <status>: <description>` (never their id or output path).
+  `Nachricht von <name>: …`, and finished background tasks become
+  `Hintergrundaufgabe <status>: <description>` (never their id or output path).
   - `running` while Claude works. The note is the current tool, e.g.
-    `Bash: Run the test suite`, plus "no event for N min" when it goes quiet.
+    `Bash: Run the test suite`, plus "seit N min kein Event" when it goes quiet.
   - `blocked` while a permission prompt is open or after a failed turn.
   - `done` when the turn has finished or the session has ended.
   - If Claude Code's registry has reported the session `idle` for more than 20 s while
@@ -287,7 +287,7 @@ The config file is `~/.config/devmonitor/config.toml`. Every key is optional:
 tasks_dir = "~/Projects/opngw-dashboard/data/tasks.d"
 state_dir = "~/.local/state/devmonitor"
 interval = 2                     # engine tick, seconds
-quiet_after_min = 10             # "no event for N min" note on working sessions
+quiet_after_min = 10             # "seit N min kein Event" note on working sessions
 stale_after_h = 6                # remove sessions without any event
 keep_ended_min = 15              # keep ended sessions visible
 keep_agents_min = 60             # keep finished subagents visible
@@ -333,6 +333,13 @@ engine needs a restart after config changes: `systemctl --user restart devmonito
   `devmonitor install service --enable` again. The install reports a blocked push, and a
   blocked engine retries every 5 min instead of every 10 s. Needs `codesign` (command
   line tools: `xcode-select --install`).
+
+## Language of the generated texts
+
+The texts devmonitor writes for people (task titles and notes in tasks.d, run summaries,
+waiting reasons, engine log lines) are German, as the dashboard's user reads them.
+Machine values of the tasks.d contract (`state`, `phase`, `kind`, keys) stay English, as do
+code, docs and the CLI.
 
 ## Roll back to the Python version
 

@@ -84,7 +84,7 @@ func SessionTask(cfg *config.Config, session map[string]any, now time.Time) map[
 	// Cleaned again here so titles stored before a cleaner fix get repaired too.
 	title := events.PromptTitle(session["prompt"], 120)
 	if title == "" {
-		title = "Claude session in " + pyval.Str(project)
+		title = "Claude-Session in " + pyval.Str(project)
 	}
 	task := map[string]any{"title": title, "kind": "session", "phase": phase, "updated_at": session["last_event"]}
 	quiet, _ := AgeSeconds(session["last_event"], now)
@@ -93,27 +93,27 @@ func SessionTask(cfg *config.Config, session map[string]any, now time.Time) map[
 	switch {
 	case pyval.EqualStr(phase, "working"):
 		task["state"] = "running"
-		note = pyval.Str(pyval.Or(session["activity"], "thinking"))
+		note = pyval.Str(pyval.Or(session["activity"], "denkt nach"))
 		if quiet >= cfg.QuietAfter {
-			note += " · no event for " + Minutes(quiet)
+			note += " · seit " + Minutes(quiet) + " kein Event"
 		}
 		task["started"] = pyval.Or(session["turn_started"], session["started"])
 	case pyval.EqualStr(phase, "waiting"):
 		task["state"] = "blocked"
-		note = pyval.Str(pyval.Or(session["waiting_reason"], "waiting for the user"))
+		note = pyval.Str(pyval.Or(session["waiting_reason"], "wartet auf den Nutzer"))
 		task["started"] = pyval.Or(session["turn_started"], session["started"])
 	case pyval.EqualStr(phase, "ended"):
 		task["state"] = "done"
-		note = "session ended"
+		note = "Session beendet"
 		if pyval.Truthy(session["end_reason"]) {
 			note += " (" + pyval.Str(session["end_reason"]) + ")"
 		}
 	default:
 		task["state"] = "done"
-		note = "turn finished · waiting for the next prompt"
+		note = "Runde fertig · wartet auf den nächsten Prompt"
 	}
 	if tools := session["tools"]; pyval.Truthy(tools) {
-		note += " · " + pyval.Str(tools) + " tool calls"
+		note += " · Tool-Aufrufe: " + pyval.Str(tools)
 	}
 	task["note"] = note
 	return task
@@ -359,11 +359,11 @@ func RenderRegistrySession(session map[string]any, host string) map[string]any {
 		state = "running"
 	}
 	task := map[string]any{
-		"title":      "Claude session " + pyval.Str(pyval.Or(session["name"], pyval.Cut(pyval.Str(session["session_id"]), 8))),
+		"title":      "Claude-Session " + pyval.Str(pyval.Or(session["name"], pyval.Cut(pyval.Str(session["session_id"]), 8))),
 		"state":      state,
 		"kind":       "session",
 		"phase":      status,
-		"note":       "status " + status + " · no devmonitor hooks in this session",
+		"note":       "Status " + status + " · keine devmonitor-Hooks in dieser Session",
 		"updated_at": session["last_event"],
 	}
 	return map[string]any{
@@ -428,11 +428,11 @@ func RenderProcessSession(session map[string]any, host string) map[string]any {
 		"project_dir":  session["project_dir"],
 		"source":       "process",
 		"tasks": []any{map[string]any{
-			"title":      title + " session in " + pyval.Str(pyval.Or(session["project"], session["cwd"], "?")),
+			"title":      title + "-Session in " + pyval.Str(pyval.Or(session["project"], session["cwd"], "?")),
 			"state":      "running",
 			"kind":       "session",
 			"phase":      "unknown",
-			"note":       "process seen · no devmonitor adapter",
+			"note":       "Prozess erkannt · kein devmonitor-Adapter",
 			"updated_at": session["last_event"],
 		}},
 	}

@@ -1,2358 +1,2358 @@
 {
- "kind": "events",
- "initial": {
-  "session_id": "abcdef1234"
- },
- "steps": [
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<cross-session-message from=\"uds:/run/x.sock\" from-name=\"devmonitor\" from-mode=\"bypass\">\ndevmonitor is live: hooks are in.\nmore</cross-session-message>"
-   },
-   "now": "2026-12-07T10:00:00+01:00",
-   "now_ms": 1800000000000
+  "kind": "events",
+  "initial": {
+    "session_id": "abcdef1234"
   },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<command-name>rename</command-name>\n<command-message>rename</command-message>\n<command-args>devmonitor\nsecond</command-args>"
-   },
-   "now": "2026-12-07T10:01:00+01:00",
-   "now_ms": 1800000060000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<task-notification> <task-id>bi567qaf3</task-id> <status>failed</status> <summary>Background command \"Push rebased branch\" failed with exit code 1</summary></task-notification>"
-   },
-   "now": "2026-12-07T10:02:00+01:00",
-   "now_ms": 1800000120000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<task-notification><task-id>x1</task-id></task-notification>"
-   },
-   "now": "2026-12-07T10:03:00+01:00",
-   "now_ms": 1800000180000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<task-notification><status>done</status><summary>plain summary\nline</summary>"
-   },
-   "now": "2026-12-07T10:04:00+01:00",
-   "now_ms": 1800000240000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<system-reminder>ctx\nlines</system-reminder>\n\nFix the <b>build</b>"
-   },
-   "now": "2026-12-07T10:05:00+01:00",
-   "now_ms": 1800000300000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<cross-session-message from=\"a\">\n<system-reminder>x</system-reminder></cross-session-message>"
-   },
-   "now": "2026-12-07T10:06:00+01:00",
-   "now_ms": 1800000360000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<cross-session-message>body only\n"
-   },
-   "now": "2026-12-07T10:07:00+01:00",
-   "now_ms": 1800000420000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-   },
-   "now": "2026-12-07T10:08:00+01:00",
-   "now_ms": 1800000480000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "  \n\n  spaced   out\ttext  "
-   },
-   "now": "2026-12-07T10:09:00+01:00",
-   "now_ms": 1800000540000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "a < b"
-   },
-   "now": "2026-12-07T10:10:00+01:00",
-   "now_ms": 1800000600000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "<local-command-stdout>out</local-command-stdout>"
-   },
-   "now": "2026-12-07T10:11:00+01:00",
-   "now_ms": 1800000660000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": ""
-   },
-   "now": "2026-12-07T10:12:00+01:00",
-   "now_ms": 1800000720000
-  }
- ],
- "after": [
-  {
-   "step": 0,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:00:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "Message from devmonitor: devmonitor is live: hooks are in.",
-    "turn_started": "2026-12-07T10:00:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000000000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:00:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 1,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:01:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "/rename devmonitor",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 2,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000060000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:01:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "/rename devmonitor",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:01:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 2,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:02:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "Background task failed: Push rebased branch",
-    "turn_started": "2026-12-07T10:02:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 3,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000120000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:02:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Background task failed: Push rebased branch",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:02:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 3,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:03:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "Background task finished",
-    "turn_started": "2026-12-07T10:03:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 4,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000180000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:03:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Background task finished",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:03:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:03:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 4,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:04:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "Background task done: plain summary",
-    "turn_started": "2026-12-07T10:04:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 5,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000240000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:04:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Background task done: plain summary",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:04:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:04:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 5,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:05:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "Fix the build",
-    "turn_started": "2026-12-07T10:05:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 6,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000300000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:05:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the build",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:05:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 6,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:06:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "Message from a",
-    "turn_started": "2026-12-07T10:06:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 7,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Message from a",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000360000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:06:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Message from a",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:06:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:06:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Message from a",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 7,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:07:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "Message from another session: body only",
-    "turn_started": "2026-12-07T10:07:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 8,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000420000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:07:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Message from another session: body only",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:07:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:07:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 8,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:08:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-    "turn_started": "2026-12-07T10:08:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 9,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000480000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:08:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:08:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:08:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 9,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:09:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "spaced out text",
-    "turn_started": "2026-12-07T10:09:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 10,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000540000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:09:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "spaced out text",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:09:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:09:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 10,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:10:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "a < b",
-    "turn_started": "2026-12-07T10:10:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 11,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": "2026-12-07T10:10:00+01:00",
-      "outcome": "failed",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-11",
-      "started_at": "2026-12-07T10:10:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "a < b",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000600000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:10:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "a < b",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:10:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:10:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": "2026-12-07T10:10:00+01:00",
-      "outcome": "failed",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-11",
-      "started_at": "2026-12-07T10:10:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "a < b",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 11,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:11:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "a < b",
-    "turn_started": "2026-12-07T10:11:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 12,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": "2026-12-07T10:10:00+01:00",
-      "outcome": "failed",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-11",
-      "started_at": "2026-12-07T10:10:00+01:00",
-      "ended_at": "2026-12-07T10:11:00+01:00",
-      "outcome": "failed",
-      "summary": "a < b",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-12",
-      "started_at": "2026-12-07T10:11:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": null,
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000660000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:11:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "a < b",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:11:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:11:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": "2026-12-07T10:10:00+01:00",
-      "outcome": "failed",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-11",
-      "started_at": "2026-12-07T10:10:00+01:00",
-      "ended_at": "2026-12-07T10:11:00+01:00",
-      "outcome": "failed",
-      "summary": "a < b",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-12",
-      "started_at": "2026-12-07T10:11:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": null,
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 12,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:12:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "agents": {},
-    "prompt": "a < b",
-    "turn_started": "2026-12-07T10:12:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 13,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": "2026-12-07T10:10:00+01:00",
-      "outcome": "failed",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-11",
-      "started_at": "2026-12-07T10:10:00+01:00",
-      "ended_at": "2026-12-07T10:11:00+01:00",
-      "outcome": "failed",
-      "summary": "a < b",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-12",
-      "started_at": "2026-12-07T10:11:00+01:00",
-      "ended_at": "2026-12-07T10:12:00+01:00",
-      "outcome": "failed",
-      "summary": null,
-      "tool_calls": 0
-     },
-     {
-      "id": "run-13",
-      "started_at": "2026-12-07T10:12:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": null,
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000720000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:12:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "a < b",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:12:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:12:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": "2026-12-07T10:10:00+01:00",
-      "outcome": "failed",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-11",
-      "started_at": "2026-12-07T10:10:00+01:00",
-      "ended_at": "2026-12-07T10:11:00+01:00",
-      "outcome": "failed",
-      "summary": "a < b",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-12",
-      "started_at": "2026-12-07T10:11:00+01:00",
-      "ended_at": "2026-12-07T10:12:00+01:00",
-      "outcome": "failed",
-      "summary": null,
-      "tool_calls": 0
-     },
-     {
-      "id": "run-13",
-      "started_at": "2026-12-07T10:12:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": null,
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  }
- ],
- "renders": [
-  {
-   "now": "2026-12-07T10:20:00+01:00",
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:12:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "a < b",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:12:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:12:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from devmonitor: devmonitor is live: hooks are in.",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-2",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:02:00+01:00",
-      "outcome": "failed",
-      "summary": "/rename devmonitor",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-3",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "ended_at": "2026-12-07T10:03:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task failed: Push rebased branch",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-4",
-      "started_at": "2026-12-07T10:03:00+01:00",
-      "ended_at": "2026-12-07T10:04:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task finished",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-5",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "ended_at": "2026-12-07T10:05:00+01:00",
-      "outcome": "failed",
-      "summary": "Background task done: plain summary",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-6",
-      "started_at": "2026-12-07T10:05:00+01:00",
-      "ended_at": "2026-12-07T10:06:00+01:00",
-      "outcome": "failed",
-      "summary": "Fix the build",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-7",
-      "started_at": "2026-12-07T10:06:00+01:00",
-      "ended_at": "2026-12-07T10:07:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from a",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-8",
-      "started_at": "2026-12-07T10:07:00+01:00",
-      "ended_at": "2026-12-07T10:08:00+01:00",
-      "outcome": "failed",
-      "summary": "Message from another session: body only",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-9",
-      "started_at": "2026-12-07T10:08:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "failed",
-      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-10",
-      "started_at": "2026-12-07T10:09:00+01:00",
-      "ended_at": "2026-12-07T10:10:00+01:00",
-      "outcome": "failed",
-      "summary": "spaced out text",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-11",
-      "started_at": "2026-12-07T10:10:00+01:00",
-      "ended_at": "2026-12-07T10:11:00+01:00",
-      "outcome": "failed",
-      "summary": "a < b",
-      "tool_calls": 0
-     },
-     {
-      "id": "run-12",
-      "started_at": "2026-12-07T10:11:00+01:00",
-      "ended_at": "2026-12-07T10:12:00+01:00",
-      "outcome": "failed",
-      "summary": null,
-      "tool_calls": 0
-     },
-     {
-      "id": "run-13",
-      "started_at": "2026-12-07T10:12:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": null,
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  }
- ],
- "prune": null,
- "transcripts": null,
- "usage_summary": null
+  "steps": [
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<cross-session-message from=\"uds:/run/x.sock\" from-name=\"devmonitor\" from-mode=\"bypass\">\ndevmonitor is live: hooks are in.\nmore</cross-session-message>"
+      },
+      "now": "2026-12-07T10:00:00+01:00",
+      "now_ms": 1800000000000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<command-name>rename</command-name>\n<command-message>rename</command-message>\n<command-args>devmonitor\nsecond</command-args>"
+      },
+      "now": "2026-12-07T10:01:00+01:00",
+      "now_ms": 1800000060000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<task-notification> <task-id>bi567qaf3</task-id> <status>failed</status> <summary>Background command \"Push rebased branch\" failed with exit code 1</summary></task-notification>"
+      },
+      "now": "2026-12-07T10:02:00+01:00",
+      "now_ms": 1800000120000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<task-notification><task-id>x1</task-id></task-notification>"
+      },
+      "now": "2026-12-07T10:03:00+01:00",
+      "now_ms": 1800000180000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<task-notification><status>done</status><summary>plain summary\nline</summary>"
+      },
+      "now": "2026-12-07T10:04:00+01:00",
+      "now_ms": 1800000240000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<system-reminder>ctx\nlines</system-reminder>\n\nFix the <b>build</b>"
+      },
+      "now": "2026-12-07T10:05:00+01:00",
+      "now_ms": 1800000300000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<cross-session-message from=\"a\">\n<system-reminder>x</system-reminder></cross-session-message>"
+      },
+      "now": "2026-12-07T10:06:00+01:00",
+      "now_ms": 1800000360000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<cross-session-message>body only\n"
+      },
+      "now": "2026-12-07T10:07:00+01:00",
+      "now_ms": 1800000420000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "now": "2026-12-07T10:08:00+01:00",
+      "now_ms": 1800000480000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "  \n\n  spaced   out\ttext  "
+      },
+      "now": "2026-12-07T10:09:00+01:00",
+      "now_ms": 1800000540000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "a < b"
+      },
+      "now": "2026-12-07T10:10:00+01:00",
+      "now_ms": 1800000600000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "<local-command-stdout>out</local-command-stdout>"
+      },
+      "now": "2026-12-07T10:11:00+01:00",
+      "now_ms": 1800000660000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": ""
+      },
+      "now": "2026-12-07T10:12:00+01:00",
+      "now_ms": 1800000720000
+    }
+  ],
+  "after": [
+    {
+      "step": 0,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:00:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+        "turn_started": "2026-12-07T10:00:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000000000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:00:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 1,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:01:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "/rename devmonitor",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 2,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000060000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:01:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "/rename devmonitor",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:01:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 2,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:02:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "Hintergrundaufgabe failed: Push rebased branch",
+        "turn_started": "2026-12-07T10:02:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 3,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000120000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:02:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Hintergrundaufgabe failed: Push rebased branch",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:02:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 3,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:03:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "Hintergrundaufgabe beendet",
+        "turn_started": "2026-12-07T10:03:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 4,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000180000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:03:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Hintergrundaufgabe beendet",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:03:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:03:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 4,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:04:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "Hintergrundaufgabe done: plain summary",
+        "turn_started": "2026-12-07T10:04:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 5,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000240000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:04:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Hintergrundaufgabe done: plain summary",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:04:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:04:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 5,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:05:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "Fix the build",
+        "turn_started": "2026-12-07T10:05:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 6,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000300000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:05:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the build",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:05:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 6,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:06:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "Nachricht von a",
+        "turn_started": "2026-12-07T10:06:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 7,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000360000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:06:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Nachricht von a",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:06:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:06:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 7,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:07:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "Nachricht von einer anderen Session: body only",
+        "turn_started": "2026-12-07T10:07:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 8,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000420000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:07:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Nachricht von einer anderen Session: body only",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:07:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:07:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 8,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:08:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+        "turn_started": "2026-12-07T10:08:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 9,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000480000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:08:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:08:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:08:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 9,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:09:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "spaced out text",
+        "turn_started": "2026-12-07T10:09:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 10,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000540000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:09:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "spaced out text",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:09:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:09:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 10,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:10:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "a < b",
+        "turn_started": "2026-12-07T10:10:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 11,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": "2026-12-07T10:10:00+01:00",
+            "outcome": "failed",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-11",
+            "started_at": "2026-12-07T10:10:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "a < b",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000600000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:10:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "a < b",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:10:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:10:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": "2026-12-07T10:10:00+01:00",
+            "outcome": "failed",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-11",
+            "started_at": "2026-12-07T10:10:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "a < b",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 11,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:11:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "a < b",
+        "turn_started": "2026-12-07T10:11:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 12,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": "2026-12-07T10:10:00+01:00",
+            "outcome": "failed",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-11",
+            "started_at": "2026-12-07T10:10:00+01:00",
+            "ended_at": "2026-12-07T10:11:00+01:00",
+            "outcome": "failed",
+            "summary": "a < b",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-12",
+            "started_at": "2026-12-07T10:11:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": null,
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000660000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:11:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "a < b",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:11:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:11:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": "2026-12-07T10:10:00+01:00",
+            "outcome": "failed",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-11",
+            "started_at": "2026-12-07T10:10:00+01:00",
+            "ended_at": "2026-12-07T10:11:00+01:00",
+            "outcome": "failed",
+            "summary": "a < b",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-12",
+            "started_at": "2026-12-07T10:11:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": null,
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 12,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:12:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "agents": {},
+        "prompt": "a < b",
+        "turn_started": "2026-12-07T10:12:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 13,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": "2026-12-07T10:10:00+01:00",
+            "outcome": "failed",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-11",
+            "started_at": "2026-12-07T10:10:00+01:00",
+            "ended_at": "2026-12-07T10:11:00+01:00",
+            "outcome": "failed",
+            "summary": "a < b",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-12",
+            "started_at": "2026-12-07T10:11:00+01:00",
+            "ended_at": "2026-12-07T10:12:00+01:00",
+            "outcome": "failed",
+            "summary": null,
+            "tool_calls": 0
+          },
+          {
+            "id": "run-13",
+            "started_at": "2026-12-07T10:12:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": null,
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000720000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:12:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "a < b",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:12:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:12:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": "2026-12-07T10:10:00+01:00",
+            "outcome": "failed",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-11",
+            "started_at": "2026-12-07T10:10:00+01:00",
+            "ended_at": "2026-12-07T10:11:00+01:00",
+            "outcome": "failed",
+            "summary": "a < b",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-12",
+            "started_at": "2026-12-07T10:11:00+01:00",
+            "ended_at": "2026-12-07T10:12:00+01:00",
+            "outcome": "failed",
+            "summary": null,
+            "tool_calls": 0
+          },
+          {
+            "id": "run-13",
+            "started_at": "2026-12-07T10:12:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": null,
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    }
+  ],
+  "renders": [
+    {
+      "now": "2026-12-07T10:20:00+01:00",
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:12:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "a < b",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:12:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:12:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von devmonitor: devmonitor is live: hooks are in.",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-2",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:02:00+01:00",
+            "outcome": "failed",
+            "summary": "/rename devmonitor",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-3",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "ended_at": "2026-12-07T10:03:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe failed: Push rebased branch",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-4",
+            "started_at": "2026-12-07T10:03:00+01:00",
+            "ended_at": "2026-12-07T10:04:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe beendet",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-5",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "ended_at": "2026-12-07T10:05:00+01:00",
+            "outcome": "failed",
+            "summary": "Hintergrundaufgabe done: plain summary",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-6",
+            "started_at": "2026-12-07T10:05:00+01:00",
+            "ended_at": "2026-12-07T10:06:00+01:00",
+            "outcome": "failed",
+            "summary": "Fix the build",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-7",
+            "started_at": "2026-12-07T10:06:00+01:00",
+            "ended_at": "2026-12-07T10:07:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von a",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-8",
+            "started_at": "2026-12-07T10:07:00+01:00",
+            "ended_at": "2026-12-07T10:08:00+01:00",
+            "outcome": "failed",
+            "summary": "Nachricht von einer anderen Session: body only",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-9",
+            "started_at": "2026-12-07T10:08:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "failed",
+            "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-10",
+            "started_at": "2026-12-07T10:09:00+01:00",
+            "ended_at": "2026-12-07T10:10:00+01:00",
+            "outcome": "failed",
+            "summary": "spaced out text",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-11",
+            "started_at": "2026-12-07T10:10:00+01:00",
+            "ended_at": "2026-12-07T10:11:00+01:00",
+            "outcome": "failed",
+            "summary": "a < b",
+            "tool_calls": 0
+          },
+          {
+            "id": "run-12",
+            "started_at": "2026-12-07T10:11:00+01:00",
+            "ended_at": "2026-12-07T10:12:00+01:00",
+            "outcome": "failed",
+            "summary": null,
+            "tool_calls": 0
+          },
+          {
+            "id": "run-13",
+            "started_at": "2026-12-07T10:12:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": null,
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    }
+  ],
+  "prune": null,
+  "transcripts": null,
+  "usage_summary": null
 }

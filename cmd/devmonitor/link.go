@@ -74,9 +74,9 @@ func (s *spokeExt) Pass(cfg *config.Config, st *engine.Stats, beat map[string]an
 	status := s.spoke.Status()
 	if status.LastError != s.lastError {
 		if status.LastError != "" {
-			s.logf(fmt.Sprintf("link to %s failed: %s", cfg.PushURL, status.LastError))
+			s.logf(fmt.Sprintf("Verbindung zu %s fehlgeschlagen: %s", cfg.PushURL, status.LastError))
 		} else if s.lastError != "" {
-			s.logf(fmt.Sprintf("link to %s works again", cfg.PushURL))
+			s.logf(fmt.Sprintf("Verbindung zu %s funktioniert wieder", cfg.PushURL))
 		}
 		s.lastError = status.LastError
 	}
@@ -139,16 +139,16 @@ func linkExtensions(cfg *config.Config, logf func(string)) ([]engine.Extension, 
 		if err != nil {
 			cancel()
 			firstErr = err
-			logf(fmt.Sprintf("receiver not started: %v", err))
+			logf(fmt.Sprintf("Empfänger nicht gestartet: %v", err))
 		} else {
-			logf(fmt.Sprintf("receiving remote sessions on %s:%d (v2 link and v1)", cfg.ReceiveBind, cfg.ReceivePort))
+			logf(fmt.Sprintf("empfange Sessions anderer Rechner auf %s:%d (v2-Link und v1)", cfg.ReceiveBind, cfg.ReceivePort))
 			exts = append(exts, &hubExt{hub: hub, cancel: cancel})
 		}
 	}
 	if cfg.PushURL != "" {
 		ctx, cancel := context.WithCancel(context.Background())
 		spoke := remote.StartSpoke(ctx, cfg, snapshotFiles(cfg), nil)
-		logf(fmt.Sprintf("linking to %s as %s", cfg.PushURL, cfg.Host))
+		logf(fmt.Sprintf("verbinde mit %s als %s", cfg.PushURL, cfg.Host))
 		exts = append(exts, &spokeExt{spoke: spoke, cancel: cancel, logf: logf})
 	}
 	return exts, firstErr

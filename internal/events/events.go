@@ -168,14 +168,14 @@ func PromptTitle(prompt any, limit int) string {
 				label = FirstLine(s[1], 120)
 			}
 		}
-		state := "finished"
+		state := "beendet"
 		if st := p.taskStatus.FindStringSubmatch(body); st != nil {
 			state = FirstLine(st[1], 120)
 		}
 		if label != "" {
-			return Short("Background task "+state+": "+label, limit)
+			return Short("Hintergrundaufgabe "+state+": "+label, limit)
 		}
-		return Short("Background task "+state, limit)
+		return Short("Hintergrundaufgabe "+state, limit)
 	}
 	if m := p.cross.FindStringSubmatch(text); m != nil {
 		attrs := map[string]string{}
@@ -187,13 +187,13 @@ func PromptTitle(prompt any, limit int) string {
 			sender = attrs["from"]
 		}
 		if sender == "" {
-			sender = "another session"
+			sender = "einer anderen Session"
 		}
 		body := FirstLine(stripTags(p, m[2]), limit)
 		if body != "" {
-			return Short("Message from "+sender+": "+body, limit)
+			return Short("Nachricht von "+sender+": "+body, limit)
 		}
-		return Short("Message from "+sender, limit)
+		return Short("Nachricht von "+sender, limit)
 	}
 	return FirstLine(stripTags(p, text), limit)
 }
@@ -384,7 +384,7 @@ func finishToolCall(session, event map[string]any, tool string, failed bool, now
 			}
 		}
 	}
-	errText := "tool failed"
+	errText := "Tool fehlgeschlagen"
 	if pyval.Truthy(event["is_interrupt"]) {
 		errText = "interrupted"
 	}
@@ -775,7 +775,7 @@ func apply(session, event map[string]any, now string, nowMs int64) {
 				setRunOutcome(session, "running")
 			}
 			if failed {
-				session["activity"] = DescribeTool(tool, inp, cwd) + " (failed)"
+				session["activity"] = DescribeTool(tool, inp, cwd) + " (fehlgeschlagen)"
 			}
 		}
 		switch tool {
@@ -786,7 +786,7 @@ func apply(session, event map[string]any, now string, nowMs int64) {
 		}
 	case "PermissionRequest":
 		session["phase"] = "waiting"
-		session["waiting_reason"] = "needs permission: " + DescribeTool(tool, inp, cwd)
+		session["waiting_reason"] = "braucht Freigabe: " + DescribeTool(tool, inp, cwd)
 		setRunOutcome(session, "waiting")
 	case "Notification":
 		kind := pyval.StrOr(event["notification_type"])
@@ -798,7 +798,7 @@ func apply(session, event map[string]any, now string, nowMs int64) {
 			if message != "" {
 				session["waiting_reason"] = message
 			} else {
-				session["waiting_reason"] = "needs input"
+				session["waiting_reason"] = "braucht Eingabe"
 			}
 			setRunOutcome(session, "waiting")
 		}
@@ -810,7 +810,7 @@ func apply(session, event map[string]any, now string, nowMs int64) {
 	case "StopFailure":
 		closeRun(session, now, "failed")
 		session["phase"] = "waiting"
-		session["waiting_reason"] = "turn failed: " + Short(pyval.Or(event["error"], event["message"], "error"), 80)
+		session["waiting_reason"] = "Runde fehlgeschlagen: " + Short(pyval.Or(event["error"], event["message"], "error"), 80)
 	case "SubagentStart":
 		if !hasAgent {
 			break

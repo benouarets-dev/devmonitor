@@ -1,1614 +1,1614 @@
 {
- "kind": "agents",
- "raws": [
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "session_start",
-   "name": "codex-1",
-   "pid": 4242
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "prompt",
-   "prompt": "Fix the parser\nmore",
-   "model": "gpt-5"
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "tool_start",
-   "tool": "shell",
-   "tool_use_id": "c1",
-   "description": "Run tests",
-   "command": "curl https://secret"
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "tool_end",
-   "tool": "shell",
-   "tool_use_id": "c1",
-   "usage": {
-    "model": "gpt-5",
-    "input_tokens": 10,
-    "output_tokens": 3
-   }
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "tool_start",
-   "tool": "apply_patch",
-   "tool_use_id": "c2"
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "tool_error",
-   "tool_use_id": "c2"
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "waiting",
-   "tool": "shell"
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "subagent_start",
-   "subagent_id": "s1"
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "subagent_end",
-   "subagent_id": "s1",
-   "subagent_type": "worker"
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "turn_end",
-   "usage": {
-    "input_tokens": 20,
-    "output_tokens": 0
-   }
-  },
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "session_end"
-  }
- ],
- "now_ms0": 1800000000000,
- "t0": "2026-12-07T10:00:00+01:00",
- "after": [
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:00:00+01:00",
-   "now_ms": 1800000000000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "SessionStart",
-    "cwd": "/nonexistent-golden/work/proj",
-    "session_name": "codex-1"
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:00:00+01:00",
-    "last_hook": "SessionStart",
-    "name": "codex-1",
-    "agents": {},
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000000000,
-    "agent": "codex",
-    "pid": 4242
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:00:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:01:00+01:00",
-   "now_ms": 1800000060000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "UserPromptSubmit",
-    "cwd": "/nonexistent-golden/work/proj",
-    "prompt": "Fix the parser\nmore"
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:01:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "name": "codex-1",
-    "agents": {},
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000060000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 0
-     }
-    ],
-    "model": "gpt-5"
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:01:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:01:00+01:00",
-      "state": "running",
-      "note": "thinking",
-      "started": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:02:00+01:00",
-   "now_ms": 1800000120000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "PreToolUse",
-    "cwd": "/nonexistent-golden/work/proj",
-    "tool_use_id": "c1",
-    "tool_name": "shell",
-    "tool_input": {
-     "description": "Run tests"
-    }
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:02:00+01:00",
-    "last_hook": "PreToolUse",
-    "name": "codex-1",
-    "agents": {},
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000120000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": "shell",
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 0
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "running",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": null,
-      "summary": "shell"
-     }
-    ],
-    "tool_seq": 1
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:02:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "state": "running",
-      "note": "shell",
-      "started": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "running",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": null,
-      "summary": "shell"
-     }
-    ],
-    "usage": null
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:03:00+01:00",
-   "now_ms": 1800000180000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "PostToolUse",
-    "cwd": "/nonexistent-golden/work/proj",
-    "tool_use_id": "c1",
-    "tool_name": "shell",
-    "tool_input": {}
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:03:00+01:00",
-    "last_hook": "PostToolUse",
-    "name": "codex-1",
-    "agents": {},
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000180000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": "shell",
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 1
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     }
-    ],
-    "tool_seq": 1,
-    "tools": 1,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
-    }
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:03:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:03:00+01:00",
-      "state": "running",
-      "note": "shell · 1 tool calls",
-      "started": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 1
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
-      }
-     ]
-    }
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:04:00+01:00",
-   "now_ms": 1800000240000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "PreToolUse",
-    "cwd": "/nonexistent-golden/work/proj",
-    "tool_use_id": "c2",
-    "tool_name": "apply_patch",
-    "tool_input": {}
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:04:00+01:00",
-    "last_hook": "PreToolUse",
-    "name": "codex-1",
-    "agents": {},
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000240000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": "apply_patch",
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 1
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "running",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "started_ms": 1800000240000,
-      "duration_ms": null,
-      "summary": "apply_patch"
-     }
-    ],
-    "tool_seq": 2,
-    "tools": 1,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
-    }
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:04:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:04:00+01:00",
-      "state": "running",
-      "note": "apply_patch · 1 tool calls",
-      "started": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 1
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "running",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "duration_ms": null,
-      "summary": "apply_patch"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
-      }
-     ]
-    }
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:05:00+01:00",
-   "now_ms": 1800000300000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "PostToolUseFailure",
-    "cwd": "/nonexistent-golden/work/proj",
-    "tool_use_id": "c2",
-    "tool_name": "tool",
-    "tool_input": {}
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:05:00+01:00",
-    "last_hook": "PostToolUseFailure",
-    "name": "codex-1",
-    "agents": {},
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000300000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": "tool (failed)",
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "started_ms": 1800000240000,
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "tool_seq": 2,
-    "tools": 2,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
-    }
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:05:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "state": "running",
-      "note": "tool (failed) · 2 tool calls",
-      "started": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
-      }
-     ]
-    }
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:06:00+01:00",
-   "now_ms": 1800000360000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "PermissionRequest",
-    "cwd": "/nonexistent-golden/work/proj",
-    "tool_name": "shell"
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "waiting",
-    "last_event": "2026-12-07T10:06:00+01:00",
-    "last_hook": "PermissionRequest",
-    "name": "codex-1",
-    "agents": {},
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000360000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": "needs permission: shell",
-    "activity": "tool (failed)",
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "waiting",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "started_ms": 1800000240000,
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "tool_seq": 2,
-    "tools": 2,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
-    }
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:06:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "waiting",
-      "updated_at": "2026-12-07T10:06:00+01:00",
-      "state": "blocked",
-      "note": "needs permission: shell · 2 tool calls",
-      "started": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "waiting",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
-      }
-     ]
-    }
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:07:00+01:00",
-   "now_ms": 1800000420000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "SubagentStart",
-    "cwd": "/nonexistent-golden/work/proj",
-    "agent_id": "s1",
-    "agent_type": "subagent"
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "waiting",
-    "last_event": "2026-12-07T10:07:00+01:00",
-    "last_hook": "SubagentStart",
-    "name": "codex-1",
-    "agents": {
-     "s1": {
-      "title": "subagent",
-      "type": "subagent",
-      "parent": null,
-      "model": null,
-      "state": "running",
-      "started": "2026-12-07T10:07:00+01:00",
-      "updated": "2026-12-07T10:07:00+01:00",
-      "ended": null,
-      "activity": null
-     }
+  "kind": "agents",
+  "raws": [
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "session_start",
+      "name": "codex-1",
+      "pid": 4242
     },
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000420000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": "needs permission: shell",
-    "activity": "tool (failed)",
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "waiting",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "started_ms": 1800000240000,
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "tool_seq": 2,
-    "tools": 2,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
-    }
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:07:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "waiting",
-      "updated_at": "2026-12-07T10:07:00+01:00",
-      "state": "blocked",
-      "note": "needs permission: shell · 2 tool calls",
-      "started": "2026-12-07T10:01:00+01:00"
-     },
-     {
-      "title": "Agent: subagent",
-      "state": "running",
-      "kind": "agent",
-      "agent_id": "s1",
-      "parent_agent_id": null,
-      "model": null,
-      "updated_at": "2026-12-07T10:07:00+01:00",
-      "note": "subagent",
-      "started": "2026-12-07T10:07:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "waiting",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
-      }
-     ]
-    }
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:08:00+01:00",
-   "now_ms": 1800000480000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "SubagentStop",
-    "cwd": "/nonexistent-golden/work/proj",
-    "agent_id": "s1",
-    "agent_type": "worker"
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "waiting",
-    "last_event": "2026-12-07T10:08:00+01:00",
-    "last_hook": "SubagentStop",
-    "name": "codex-1",
-    "agents": {
-     "s1": {
-      "title": "subagent",
-      "type": "subagent",
-      "parent": null,
-      "model": null,
-      "state": "done",
-      "started": "2026-12-07T10:07:00+01:00",
-      "updated": "2026-12-07T10:08:00+01:00",
-      "ended": "2026-12-07T10:08:00+01:00",
-      "activity": null
-     }
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "prompt",
+      "prompt": "Fix the parser\nmore",
+      "model": "gpt-5"
     },
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000480000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": "needs permission: shell",
-    "activity": "tool (failed)",
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "waiting",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "tool_start",
       "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "started_ms": 1800000240000,
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "tool_seq": 2,
-    "tools": 2,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
-    }
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:08:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "waiting",
-      "updated_at": "2026-12-07T10:08:00+01:00",
-      "state": "blocked",
-      "note": "needs permission: shell · 2 tool calls",
-      "started": "2026-12-07T10:01:00+01:00"
-     },
-     {
-      "title": "Agent: subagent",
-      "state": "done",
-      "kind": "agent",
-      "agent_id": "s1",
-      "parent_agent_id": null,
-      "model": null,
-      "updated_at": "2026-12-07T10:08:00+01:00",
-      "note": "subagent",
-      "started": "2026-12-07T10:07:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": null,
-      "outcome": "waiting",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
-      }
-     ]
-    }
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:09:00+01:00",
-   "now_ms": 1800000540000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "Stop",
-    "cwd": "/nonexistent-golden/work/proj"
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:09:00+01:00",
-    "last_hook": "Stop",
-    "name": "codex-1",
-    "agents": {
-     "s1": {
-      "title": "subagent",
-      "type": "subagent",
-      "parent": null,
-      "model": null,
-      "state": "done",
-      "started": "2026-12-07T10:07:00+01:00",
-      "updated": "2026-12-07T10:08:00+01:00",
-      "ended": "2026-12-07T10:08:00+01:00",
-      "activity": null
-     }
+      "tool_use_id": "c1",
+      "description": "Run tests",
+      "command": "curl https://secret"
     },
-    "ended": null,
-    "source": null,
-    "event_ms": 1800000540000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "success",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "tool_end",
       "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
+      "tool_use_id": "c1",
+      "usage": {
+        "model": "gpt-5",
+        "input_tokens": 10,
+        "output_tokens": 3
+      }
+    },
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "tool_start",
       "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "started_ms": 1800000240000,
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "tool_seq": 2,
-    "tools": 2,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "unknown": {
-      "input_tokens": 20,
-      "output_tokens": 0,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
+      "tool_use_id": "c2"
+    },
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "tool_error",
+      "tool_use_id": "c2"
+    },
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "waiting",
+      "tool": "shell"
+    },
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "subagent_start",
+      "subagent_id": "s1"
+    },
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "subagent_end",
+      "subagent_id": "s1",
+      "subagent_type": "worker"
+    },
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "turn_end",
+      "usage": {
+        "input_tokens": 20,
+        "output_tokens": 0
+      }
+    },
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "session_end"
     }
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:09:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:09:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 2 tool calls"
-     },
-     {
-      "title": "Agent: subagent",
-      "state": "done",
-      "kind": "agent",
-      "agent_id": "s1",
-      "parent_agent_id": null,
-      "model": null,
-      "updated_at": "2026-12-07T10:08:00+01:00",
-      "note": "subagent",
-      "started": "2026-12-07T10:07:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "success",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 30,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
+  ],
+  "now_ms0": 1800000000000,
+  "t0": "2026-12-07T10:00:00+01:00",
+  "after": [
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:00:00+01:00",
+      "now_ms": 1800000000000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "SessionStart",
+        "cwd": "/nonexistent-golden/work/proj",
+        "session_name": "codex-1"
       },
-      {
-       "model": "unknown",
-       "input_tokens": 20,
-       "output_tokens": 0,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
-      }
-     ]
-    }
-   }
-  },
-  {
-   "key": "codex-th-1",
-   "now": "2026-12-07T10:10:00+01:00",
-   "now_ms": 1800000600000,
-   "event": {
-    "session_id": "codex-th-1",
-    "hook_event_name": "SessionEnd",
-    "cwd": "/nonexistent-golden/work/proj"
-   },
-   "session": {
-    "session_id": "codex-th-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "ended",
-    "last_event": "2026-12-07T10:10:00+01:00",
-    "last_hook": "SessionEnd",
-    "name": "codex-1",
-    "agents": {
-     "s1": {
-      "title": "subagent",
-      "type": "subagent",
-      "parent": null,
-      "model": null,
-      "state": "done",
-      "started": "2026-12-07T10:07:00+01:00",
-      "updated": "2026-12-07T10:08:00+01:00",
-      "ended": "2026-12-07T10:08:00+01:00",
-      "activity": null
-     }
-    },
-    "ended": "2026-12-07T10:10:00+01:00",
-    "source": null,
-    "event_ms": 1800000600000,
-    "agent": "codex",
-    "pid": 4242,
-    "prompt": "Fix the parser",
-    "turn_started": "2026-12-07T10:01:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "success",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "model": "gpt-5",
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "started_ms": 1800000120000,
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "started_ms": 1800000240000,
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "tool_seq": 2,
-    "tools": 2,
-    "agent_usage": {
-     "gpt-5": {
-      "input_tokens": 10,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "unknown": {
-      "input_tokens": 20,
-      "output_tokens": 0,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     }
-    },
-    "end_reason": null
-   },
-   "render": {
-    "owner": "codex-1",
-    "updated": "2026-12-07T10:10:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "codex-th-1",
-    "session_name": "codex-1",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Fix the parser",
-      "kind": "session",
-      "phase": "ended",
-      "updated_at": "2026-12-07T10:10:00+01:00",
-      "state": "done",
-      "note": "session ended · 2 tool calls"
-     },
-     {
-      "title": "Agent: subagent",
-      "state": "done",
-      "kind": "agent",
-      "agent_id": "s1",
-      "parent_agent_id": null,
-      "model": null,
-      "updated_at": "2026-12-07T10:08:00+01:00",
-      "note": "subagent",
-      "started": "2026-12-07T10:07:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:01:00+01:00",
-      "ended_at": "2026-12-07T10:09:00+01:00",
-      "outcome": "success",
-      "summary": "Fix the parser",
-      "tool_calls": 2
-     }
-    ],
-    "tool_calls": [
-     {
-      "id": "c1",
-      "tool": "shell",
-      "status": "success",
-      "started_at": "2026-12-07T10:02:00+01:00",
-      "duration_ms": 60000,
-      "summary": "shell"
-     },
-     {
-      "id": "c2",
-      "tool": "apply_patch",
-      "status": "error",
-      "started_at": "2026-12-07T10:04:00+01:00",
-      "duration_ms": 60000,
-      "summary": "apply_patch",
-      "error": "tool failed"
-     }
-    ],
-    "usage": {
-     "total": {
-      "input_tokens": 30,
-      "output_tokens": 3,
-      "cache_read_tokens": 0,
-      "cache_creation_tokens": 0
-     },
-     "models": [
-      {
-       "model": "gpt-5",
-       "input_tokens": 10,
-       "output_tokens": 3,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:00:00+01:00",
+        "last_hook": "SessionStart",
+        "name": "codex-1",
+        "agents": {},
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000000000,
+        "agent": "codex",
+        "pid": 4242
       },
-      {
-       "model": "unknown",
-       "input_tokens": 20,
-       "output_tokens": 0,
-       "cache_read_tokens": 0,
-       "cache_creation_tokens": 0
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:00:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
       }
-     ]
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:01:00+01:00",
+      "now_ms": 1800000060000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "UserPromptSubmit",
+        "cwd": "/nonexistent-golden/work/proj",
+        "prompt": "Fix the parser\nmore"
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:01:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "name": "codex-1",
+        "agents": {},
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000060000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 0
+          }
+        ],
+        "model": "gpt-5"
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:01:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:01:00+01:00",
+            "state": "running",
+            "note": "denkt nach",
+            "started": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:02:00+01:00",
+      "now_ms": 1800000120000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "PreToolUse",
+        "cwd": "/nonexistent-golden/work/proj",
+        "tool_use_id": "c1",
+        "tool_name": "shell",
+        "tool_input": {
+          "description": "Run tests"
+        }
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:02:00+01:00",
+        "last_hook": "PreToolUse",
+        "name": "codex-1",
+        "agents": {},
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000120000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": "shell",
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 0
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "running",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": null,
+            "summary": "shell"
+          }
+        ],
+        "tool_seq": 1
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:02:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "state": "running",
+            "note": "shell",
+            "started": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "running",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": null,
+            "summary": "shell"
+          }
+        ],
+        "usage": null
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:03:00+01:00",
+      "now_ms": 1800000180000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "PostToolUse",
+        "cwd": "/nonexistent-golden/work/proj",
+        "tool_use_id": "c1",
+        "tool_name": "shell",
+        "tool_input": {}
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:03:00+01:00",
+        "last_hook": "PostToolUse",
+        "name": "codex-1",
+        "agents": {},
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000180000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": "shell",
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 1
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          }
+        ],
+        "tool_seq": 1,
+        "tools": 1,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        }
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:03:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:03:00+01:00",
+            "state": "running",
+            "note": "shell · Tool-Aufrufe: 1",
+            "started": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 1
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:04:00+01:00",
+      "now_ms": 1800000240000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "PreToolUse",
+        "cwd": "/nonexistent-golden/work/proj",
+        "tool_use_id": "c2",
+        "tool_name": "apply_patch",
+        "tool_input": {}
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:04:00+01:00",
+        "last_hook": "PreToolUse",
+        "name": "codex-1",
+        "agents": {},
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000240000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": "apply_patch",
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 1
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "running",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "started_ms": 1800000240000,
+            "duration_ms": null,
+            "summary": "apply_patch"
+          }
+        ],
+        "tool_seq": 2,
+        "tools": 1,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        }
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:04:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:04:00+01:00",
+            "state": "running",
+            "note": "apply_patch · Tool-Aufrufe: 1",
+            "started": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 1
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "running",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "duration_ms": null,
+            "summary": "apply_patch"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:05:00+01:00",
+      "now_ms": 1800000300000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "PostToolUseFailure",
+        "cwd": "/nonexistent-golden/work/proj",
+        "tool_use_id": "c2",
+        "tool_name": "tool",
+        "tool_input": {}
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:05:00+01:00",
+        "last_hook": "PostToolUseFailure",
+        "name": "codex-1",
+        "agents": {},
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000300000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": "tool (fehlgeschlagen)",
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "started_ms": 1800000240000,
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "tool_seq": 2,
+        "tools": 2,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        }
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:05:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "state": "running",
+            "note": "tool (fehlgeschlagen) · Tool-Aufrufe: 2",
+            "started": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:06:00+01:00",
+      "now_ms": 1800000360000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "PermissionRequest",
+        "cwd": "/nonexistent-golden/work/proj",
+        "tool_name": "shell"
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "waiting",
+        "last_event": "2026-12-07T10:06:00+01:00",
+        "last_hook": "PermissionRequest",
+        "name": "codex-1",
+        "agents": {},
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000360000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": "braucht Freigabe: shell",
+        "activity": "tool (fehlgeschlagen)",
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "waiting",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "started_ms": 1800000240000,
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "tool_seq": 2,
+        "tools": 2,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        }
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:06:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "waiting",
+            "updated_at": "2026-12-07T10:06:00+01:00",
+            "state": "blocked",
+            "note": "braucht Freigabe: shell · Tool-Aufrufe: 2",
+            "started": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "waiting",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:07:00+01:00",
+      "now_ms": 1800000420000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "SubagentStart",
+        "cwd": "/nonexistent-golden/work/proj",
+        "agent_id": "s1",
+        "agent_type": "subagent"
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "waiting",
+        "last_event": "2026-12-07T10:07:00+01:00",
+        "last_hook": "SubagentStart",
+        "name": "codex-1",
+        "agents": {
+          "s1": {
+            "title": "subagent",
+            "type": "subagent",
+            "parent": null,
+            "model": null,
+            "state": "running",
+            "started": "2026-12-07T10:07:00+01:00",
+            "updated": "2026-12-07T10:07:00+01:00",
+            "ended": null,
+            "activity": null
+          }
+        },
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000420000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": "braucht Freigabe: shell",
+        "activity": "tool (fehlgeschlagen)",
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "waiting",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "started_ms": 1800000240000,
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "tool_seq": 2,
+        "tools": 2,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        }
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:07:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "waiting",
+            "updated_at": "2026-12-07T10:07:00+01:00",
+            "state": "blocked",
+            "note": "braucht Freigabe: shell · Tool-Aufrufe: 2",
+            "started": "2026-12-07T10:01:00+01:00"
+          },
+          {
+            "title": "Agent: subagent",
+            "state": "running",
+            "kind": "agent",
+            "agent_id": "s1",
+            "parent_agent_id": null,
+            "model": null,
+            "updated_at": "2026-12-07T10:07:00+01:00",
+            "note": "subagent",
+            "started": "2026-12-07T10:07:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "waiting",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:08:00+01:00",
+      "now_ms": 1800000480000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "SubagentStop",
+        "cwd": "/nonexistent-golden/work/proj",
+        "agent_id": "s1",
+        "agent_type": "worker"
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "waiting",
+        "last_event": "2026-12-07T10:08:00+01:00",
+        "last_hook": "SubagentStop",
+        "name": "codex-1",
+        "agents": {
+          "s1": {
+            "title": "subagent",
+            "type": "subagent",
+            "parent": null,
+            "model": null,
+            "state": "done",
+            "started": "2026-12-07T10:07:00+01:00",
+            "updated": "2026-12-07T10:08:00+01:00",
+            "ended": "2026-12-07T10:08:00+01:00",
+            "activity": null
+          }
+        },
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000480000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": "braucht Freigabe: shell",
+        "activity": "tool (fehlgeschlagen)",
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "waiting",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "started_ms": 1800000240000,
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "tool_seq": 2,
+        "tools": 2,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        }
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:08:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "waiting",
+            "updated_at": "2026-12-07T10:08:00+01:00",
+            "state": "blocked",
+            "note": "braucht Freigabe: shell · Tool-Aufrufe: 2",
+            "started": "2026-12-07T10:01:00+01:00"
+          },
+          {
+            "title": "Agent: subagent",
+            "state": "done",
+            "kind": "agent",
+            "agent_id": "s1",
+            "parent_agent_id": null,
+            "model": null,
+            "updated_at": "2026-12-07T10:08:00+01:00",
+            "note": "subagent",
+            "started": "2026-12-07T10:07:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": null,
+            "outcome": "waiting",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:09:00+01:00",
+      "now_ms": 1800000540000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "Stop",
+        "cwd": "/nonexistent-golden/work/proj"
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:09:00+01:00",
+        "last_hook": "Stop",
+        "name": "codex-1",
+        "agents": {
+          "s1": {
+            "title": "subagent",
+            "type": "subagent",
+            "parent": null,
+            "model": null,
+            "state": "done",
+            "started": "2026-12-07T10:07:00+01:00",
+            "updated": "2026-12-07T10:08:00+01:00",
+            "ended": "2026-12-07T10:08:00+01:00",
+            "activity": null
+          }
+        },
+        "ended": null,
+        "source": null,
+        "event_ms": 1800000540000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "success",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "started_ms": 1800000240000,
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "tool_seq": 2,
+        "tools": 2,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "unknown": {
+            "input_tokens": 20,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        }
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:09:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:09:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 2"
+          },
+          {
+            "title": "Agent: subagent",
+            "state": "done",
+            "kind": "agent",
+            "agent_id": "s1",
+            "parent_agent_id": null,
+            "model": null,
+            "updated_at": "2026-12-07T10:08:00+01:00",
+            "note": "subagent",
+            "started": "2026-12-07T10:07:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "success",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 30,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            {
+              "model": "unknown",
+              "input_tokens": 20,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "codex-th-1",
+      "now": "2026-12-07T10:10:00+01:00",
+      "now_ms": 1800000600000,
+      "event": {
+        "session_id": "codex-th-1",
+        "hook_event_name": "SessionEnd",
+        "cwd": "/nonexistent-golden/work/proj"
+      },
+      "session": {
+        "session_id": "codex-th-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "ended",
+        "last_event": "2026-12-07T10:10:00+01:00",
+        "last_hook": "SessionEnd",
+        "name": "codex-1",
+        "agents": {
+          "s1": {
+            "title": "subagent",
+            "type": "subagent",
+            "parent": null,
+            "model": null,
+            "state": "done",
+            "started": "2026-12-07T10:07:00+01:00",
+            "updated": "2026-12-07T10:08:00+01:00",
+            "ended": "2026-12-07T10:08:00+01:00",
+            "activity": null
+          }
+        },
+        "ended": "2026-12-07T10:10:00+01:00",
+        "source": null,
+        "event_ms": 1800000600000,
+        "agent": "codex",
+        "pid": 4242,
+        "prompt": "Fix the parser",
+        "turn_started": "2026-12-07T10:01:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "success",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "model": "gpt-5",
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "started_ms": 1800000120000,
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "started_ms": 1800000240000,
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "tool_seq": 2,
+        "tools": 2,
+        "agent_usage": {
+          "gpt-5": {
+            "input_tokens": 10,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "unknown": {
+            "input_tokens": 20,
+            "output_tokens": 0,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          }
+        },
+        "end_reason": null
+      },
+      "render": {
+        "owner": "codex-1",
+        "updated": "2026-12-07T10:10:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "codex-th-1",
+        "session_name": "codex-1",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Fix the parser",
+            "kind": "session",
+            "phase": "ended",
+            "updated_at": "2026-12-07T10:10:00+01:00",
+            "state": "done",
+            "note": "Session beendet · Tool-Aufrufe: 2"
+          },
+          {
+            "title": "Agent: subagent",
+            "state": "done",
+            "kind": "agent",
+            "agent_id": "s1",
+            "parent_agent_id": null,
+            "model": null,
+            "updated_at": "2026-12-07T10:08:00+01:00",
+            "note": "subagent",
+            "started": "2026-12-07T10:07:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:01:00+01:00",
+            "ended_at": "2026-12-07T10:09:00+01:00",
+            "outcome": "success",
+            "summary": "Fix the parser",
+            "tool_calls": 2
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "c1",
+            "tool": "shell",
+            "status": "success",
+            "started_at": "2026-12-07T10:02:00+01:00",
+            "duration_ms": 60000,
+            "summary": "shell"
+          },
+          {
+            "id": "c2",
+            "tool": "apply_patch",
+            "status": "error",
+            "started_at": "2026-12-07T10:04:00+01:00",
+            "duration_ms": 60000,
+            "summary": "apply_patch",
+            "error": "Tool fehlgeschlagen"
+          }
+        ],
+        "usage": {
+          "total": {
+            "input_tokens": 30,
+            "output_tokens": 3,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0
+          },
+          "models": [
+            {
+              "model": "gpt-5",
+              "input_tokens": 10,
+              "output_tokens": 3,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            },
+            {
+              "model": "unknown",
+              "input_tokens": 20,
+              "output_tokens": 0,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 0
+            }
+          ]
+        }
+      }
     }
-   }
-  }
- ],
- "bad": [
-  null,
-  {},
-  {
-   "agent": "codex",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "nope"
-  },
-  {
-   "agent": "claude",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "prompt"
-  },
-  {
-   "agent": "../x",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "prompt"
-  },
-  {
-   "agent": "codex",
-   "session_id": "",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "prompt"
-  },
-  {
-   "agent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-   "session_id": "th-1",
-   "cwd": "/nonexistent-golden/work/proj",
-   "event": "prompt"
-  }
- ]
+  ],
+  "bad": [
+    null,
+    {},
+    {
+      "agent": "codex",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "nope"
+    },
+    {
+      "agent": "claude",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "prompt"
+    },
+    {
+      "agent": "../x",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "prompt"
+    },
+    {
+      "agent": "codex",
+      "session_id": "",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "prompt"
+    },
+    {
+      "agent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "session_id": "th-1",
+      "cwd": "/nonexistent-golden/work/proj",
+      "event": "prompt"
+    }
+  ]
 }

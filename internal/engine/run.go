@@ -69,14 +69,14 @@ func Run(ctx context.Context, cfg *config.Config, opt Options) error {
 				}
 				done, err := install.SyncHooks(cfg.ProjectRoots, install.NewCommands(cfg.Binary), agents, install.BackupDir(cfg.StateDir))
 				if len(done) > 0 {
-					logf("hooks installed in: " + strings.Join(done, ", "))
+					logf("Hooks installiert in: " + strings.Join(done, ", "))
 					synced = append(synced, done...)
 					if len(synced) > 20 {
 						synced = synced[len(synced)-20:]
 					}
 				}
 				if err != nil {
-					logf(fmt.Sprintf("hook sync failed: %v", err))
+					logf(fmt.Sprintf("Hook-Sync fehlgeschlagen: %v", err))
 				} else {
 					syncSig = install.SyncSignature(cfg.ProjectRoots)
 				}

@@ -1,204 +1,204 @@
 {
- "kind": "registry",
- "cases": [
-  {
-   "entry": {
-    "pid": 1,
-    "sessionId": "regbusy01x",
-    "cwd": "/nonexistent-golden/work/proj",
-    "name": "dash",
-    "status": "busy",
-    "updatedAt": 1800000000000,
-    "startedAt": 1799999995000
-   },
-   "session": {
-    "session_id": "regbusy01x",
-    "name": "dash",
-    "project": "proj",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "last_event": "2027-01-15T08:00:00+00:00",
-    "registry_status": "busy",
-    "source_kind": "registry"
-   },
-   "render": {
-    "owner": "dash",
-    "updated": "2027-01-15T08:00:00+00:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "regbusy01x",
-    "session_name": "dash",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "registry",
-    "tasks": [
-     {
-      "title": "Claude session dash",
-      "state": "running",
-      "kind": "session",
-      "phase": "busy",
-      "note": "status busy · no devmonitor hooks in this session",
-      "updated_at": "2027-01-15T08:00:00+00:00"
-     }
-    ]
-   }
-  },
-  {
-   "entry": {
-    "pid": 1,
-    "sessionId": "regidle02",
-    "cwd": "",
-    "status": "idle",
-    "startedAt": 1800000001234
-   },
-   "session": {
-    "session_id": "regidle02",
-    "name": null,
-    "project": null,
-    "project_dir": null,
-    "cwd": "",
-    "last_event": "2027-01-15T08:00:01+00:00",
-    "registry_status": "idle",
-    "source_kind": "registry"
-   },
-   "render": {
-    "owner": "session · regidle0",
-    "updated": "2027-01-15T08:00:01+00:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "regidle02",
-    "session_name": null,
-    "project_dir": null,
-    "source": "registry",
-    "tasks": [
-     {
-      "title": "Claude session regidle0",
-      "state": "done",
-      "kind": "session",
-      "phase": "idle",
-      "note": "status idle · no devmonitor hooks in this session",
-      "updated_at": "2027-01-15T08:00:01+00:00"
-     }
-    ]
-   }
-  },
-  {
-   "entry": {
-    "pid": 1,
-    "sessionId": "regwait03",
-    "cwd": "/",
-    "status": "waiting"
-   },
-   "session": {
-    "session_id": "regwait03",
-    "name": null,
-    "project": "",
-    "project_dir": "/",
-    "cwd": "/",
-    "last_event": null,
-    "registry_status": "waiting",
-    "source_kind": "registry"
-   },
-   "render": {
-    "owner": "session · regwait0",
-    "updated": null,
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "regwait03",
-    "session_name": null,
-    "project_dir": "/",
-    "source": "registry",
-    "tasks": [
-     {
-      "title": "Claude session regwait0",
-      "state": "blocked",
-      "kind": "session",
-      "phase": "waiting",
-      "note": "status waiting · no devmonitor hooks in this session",
-      "updated_at": null
-     }
-    ]
-   }
-  },
-  {
-   "entry": {
-    "pid": 1,
-    "sessionId": "regodd04",
-    "cwd": "/nonexistent-golden/work/proj/",
-    "status": "shell",
-    "updatedAt": 1800000000999
-   },
-   "session": {
-    "session_id": "regodd04",
-    "name": null,
-    "project": "proj",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "cwd": "/nonexistent-golden/work/proj/",
-    "last_event": "2027-01-15T08:00:00+00:00",
-    "registry_status": "shell",
-    "source_kind": "registry"
-   },
-   "render": {
-    "owner": "proj · regodd04",
-    "updated": "2027-01-15T08:00:00+00:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "regodd04",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "registry",
-    "tasks": [
-     {
-      "title": "Claude session regodd04",
-      "state": "running",
-      "kind": "session",
-      "phase": "shell",
-      "note": "status shell · no devmonitor hooks in this session",
-      "updated_at": "2027-01-15T08:00:00+00:00"
-     }
-    ]
-   }
-  },
-  {
-   "entry": {
-    "pid": 1,
-    "sessionId": "regnone05",
-    "cwd": "/nonexistent-golden//a/./../b/"
-   },
-   "session": {
-    "session_id": "regnone05",
-    "name": null,
-    "project": "b",
-    "project_dir": "/nonexistent-golden/a/../b",
-    "cwd": "/nonexistent-golden//a/./../b/",
-    "last_event": null,
-    "registry_status": null,
-    "source_kind": "registry"
-   },
-   "render": {
-    "owner": "b · regnone0",
-    "updated": null,
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "regnone05",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/a/../b",
-    "source": "registry",
-    "tasks": [
-     {
-      "title": "Claude session regnone0",
-      "state": "running",
-      "kind": "session",
-      "phase": "unknown",
-      "note": "status unknown · no devmonitor hooks in this session",
-      "updated_at": null
-     }
-    ]
-   }
-  }
- ]
+  "kind": "registry",
+  "cases": [
+    {
+      "entry": {
+        "pid": 1,
+        "sessionId": "regbusy01x",
+        "cwd": "/nonexistent-golden/work/proj",
+        "name": "dash",
+        "status": "busy",
+        "updatedAt": 1800000000000,
+        "startedAt": 1799999995000
+      },
+      "session": {
+        "session_id": "regbusy01x",
+        "name": "dash",
+        "project": "proj",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "last_event": "2027-01-15T08:00:00+00:00",
+        "registry_status": "busy",
+        "source_kind": "registry"
+      },
+      "render": {
+        "owner": "dash",
+        "updated": "2027-01-15T08:00:00+00:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "regbusy01x",
+        "session_name": "dash",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "registry",
+        "tasks": [
+          {
+            "title": "Claude-Session dash",
+            "state": "running",
+            "kind": "session",
+            "phase": "busy",
+            "note": "Status busy · keine devmonitor-Hooks in dieser Session",
+            "updated_at": "2027-01-15T08:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "entry": {
+        "pid": 1,
+        "sessionId": "regidle02",
+        "cwd": "",
+        "status": "idle",
+        "startedAt": 1800000001234
+      },
+      "session": {
+        "session_id": "regidle02",
+        "name": null,
+        "project": null,
+        "project_dir": null,
+        "cwd": "",
+        "last_event": "2027-01-15T08:00:01+00:00",
+        "registry_status": "idle",
+        "source_kind": "registry"
+      },
+      "render": {
+        "owner": "session · regidle0",
+        "updated": "2027-01-15T08:00:01+00:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "regidle02",
+        "session_name": null,
+        "project_dir": null,
+        "source": "registry",
+        "tasks": [
+          {
+            "title": "Claude-Session regidle0",
+            "state": "done",
+            "kind": "session",
+            "phase": "idle",
+            "note": "Status idle · keine devmonitor-Hooks in dieser Session",
+            "updated_at": "2027-01-15T08:00:01+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "entry": {
+        "pid": 1,
+        "sessionId": "regwait03",
+        "cwd": "/",
+        "status": "waiting"
+      },
+      "session": {
+        "session_id": "regwait03",
+        "name": null,
+        "project": "",
+        "project_dir": "/",
+        "cwd": "/",
+        "last_event": null,
+        "registry_status": "waiting",
+        "source_kind": "registry"
+      },
+      "render": {
+        "owner": "session · regwait0",
+        "updated": null,
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "regwait03",
+        "session_name": null,
+        "project_dir": "/",
+        "source": "registry",
+        "tasks": [
+          {
+            "title": "Claude-Session regwait0",
+            "state": "blocked",
+            "kind": "session",
+            "phase": "waiting",
+            "note": "Status waiting · keine devmonitor-Hooks in dieser Session",
+            "updated_at": null
+          }
+        ]
+      }
+    },
+    {
+      "entry": {
+        "pid": 1,
+        "sessionId": "regodd04",
+        "cwd": "/nonexistent-golden/work/proj/",
+        "status": "shell",
+        "updatedAt": 1800000000999
+      },
+      "session": {
+        "session_id": "regodd04",
+        "name": null,
+        "project": "proj",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "cwd": "/nonexistent-golden/work/proj/",
+        "last_event": "2027-01-15T08:00:00+00:00",
+        "registry_status": "shell",
+        "source_kind": "registry"
+      },
+      "render": {
+        "owner": "proj · regodd04",
+        "updated": "2027-01-15T08:00:00+00:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "regodd04",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "registry",
+        "tasks": [
+          {
+            "title": "Claude-Session regodd04",
+            "state": "running",
+            "kind": "session",
+            "phase": "shell",
+            "note": "Status shell · keine devmonitor-Hooks in dieser Session",
+            "updated_at": "2027-01-15T08:00:00+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "entry": {
+        "pid": 1,
+        "sessionId": "regnone05",
+        "cwd": "/nonexistent-golden//a/./../b/"
+      },
+      "session": {
+        "session_id": "regnone05",
+        "name": null,
+        "project": "b",
+        "project_dir": "/nonexistent-golden/a/../b",
+        "cwd": "/nonexistent-golden//a/./../b/",
+        "last_event": null,
+        "registry_status": null,
+        "source_kind": "registry"
+      },
+      "render": {
+        "owner": "b · regnone0",
+        "updated": null,
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "regnone05",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/a/../b",
+        "source": "registry",
+        "tasks": [
+          {
+            "title": "Claude-Session regnone0",
+            "state": "running",
+            "kind": "session",
+            "phase": "unknown",
+            "note": "Status unknown · keine devmonitor-Hooks in dieser Session",
+            "updated_at": null
+          }
+        ]
+      }
+    }
+  ]
 }

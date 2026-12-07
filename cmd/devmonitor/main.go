@@ -170,7 +170,7 @@ func cmdRun(cfg *config.Config, raw []string) int {
 	if !a.bools["once"] {
 		var err error
 		if exts, err = engineExtensions(cfg, logf); err != nil {
-			logf(fmt.Sprintf("link not started: %v", err))
+			logf(fmt.Sprintf("Verbindung nicht gestartet: %v", err))
 		}
 	}
 	if err := engine.Run(ctx, cfg, engine.Options{Once: a.bools["once"], Extensions: exts, Log: logf}); err != nil {

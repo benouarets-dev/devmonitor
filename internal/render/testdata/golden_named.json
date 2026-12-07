@@ -1,209 +1,209 @@
 {
- "kind": "events",
- "initial": {
-  "session_id": "abcdef1234",
-  "tools": 3,
-  "agent": "codex",
-  "source_kind": null
- },
- "steps": [
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "UserPromptSubmit",
-    "prompt": "hi",
-    "session_name": "my-session"
-   },
-   "now": "2026-12-07T10:00:00+01:00",
-   "now_ms": 1800000000000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "Stop"
-   },
-   "now": "2026-12-07T10:01:00+01:00",
-   "now_ms": 1800000060000
-  }
- ],
- "after": [
-  {
-   "step": 0,
-   "session": {
+  "kind": "events",
+  "initial": {
     "session_id": "abcdef1234",
     "tools": 3,
     "agent": "codex",
-    "source_kind": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "working",
-    "last_event": "2026-12-07T10:00:00+01:00",
-    "last_hook": "UserPromptSubmit",
-    "name": "my-session",
-    "agents": {},
-    "prompt": "hi",
-    "turn_started": "2026-12-07T10:00:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "hi",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000000000
-   },
-   "render": {
-    "owner": "my-session",
-    "updated": "2026-12-07T10:00:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "abcdef1234",
-    "session_name": "my-session",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": null,
-    "tasks": [
-     {
-      "title": "hi",
-      "kind": "session",
-      "phase": "working",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "state": "running",
-      "note": "thinking · 3 tool calls",
-      "started": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": null,
-      "outcome": "running",
-      "summary": "hi",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
+    "source_kind": null
   },
-  {
-   "step": 1,
-   "session": {
-    "session_id": "abcdef1234",
-    "tools": 3,
-    "agent": "codex",
-    "source_kind": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:01:00+01:00",
-    "last_hook": "Stop",
-    "name": "my-session",
-    "agents": {},
-    "prompt": "hi",
-    "turn_started": "2026-12-07T10:00:00+01:00",
-    "waiting_reason": null,
-    "activity": null,
-    "run_seq": 1,
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "success",
-      "summary": "hi",
-      "tool_calls": 0
-     }
-    ],
-    "event_ms": 1800000060000
-   },
-   "render": {
-    "owner": "my-session",
-    "updated": "2026-12-07T10:01:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "abcdef1234",
-    "session_name": "my-session",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": null,
-    "tasks": [
-     {
-      "title": "hi",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:01:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 3 tool calls"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "success",
-      "summary": "hi",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  }
- ],
- "renders": [
-  {
-   "now": "2026-12-07T10:02:00+01:00",
-   "render": {
-    "owner": "my-session",
-    "updated": "2026-12-07T10:01:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "codex",
-    "session_id": "abcdef1234",
-    "session_name": "my-session",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": null,
-    "tasks": [
-     {
-      "title": "hi",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:01:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 3 tool calls"
-     }
-    ],
-    "runs": [
-     {
-      "id": "run-1",
-      "started_at": "2026-12-07T10:00:00+01:00",
-      "ended_at": "2026-12-07T10:01:00+01:00",
-      "outcome": "success",
-      "summary": "hi",
-      "tool_calls": 0
-     }
-    ],
-    "tool_calls": [],
-    "usage": null
-   }
-  }
- ],
- "prune": null,
- "transcripts": null,
- "usage_summary": null
+  "steps": [
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "UserPromptSubmit",
+        "prompt": "hi",
+        "session_name": "my-session"
+      },
+      "now": "2026-12-07T10:00:00+01:00",
+      "now_ms": 1800000000000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "Stop"
+      },
+      "now": "2026-12-07T10:01:00+01:00",
+      "now_ms": 1800000060000
+    }
+  ],
+  "after": [
+    {
+      "step": 0,
+      "session": {
+        "session_id": "abcdef1234",
+        "tools": 3,
+        "agent": "codex",
+        "source_kind": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "working",
+        "last_event": "2026-12-07T10:00:00+01:00",
+        "last_hook": "UserPromptSubmit",
+        "name": "my-session",
+        "agents": {},
+        "prompt": "hi",
+        "turn_started": "2026-12-07T10:00:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "hi",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000000000
+      },
+      "render": {
+        "owner": "my-session",
+        "updated": "2026-12-07T10:00:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "abcdef1234",
+        "session_name": "my-session",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": null,
+        "tasks": [
+          {
+            "title": "hi",
+            "kind": "session",
+            "phase": "working",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "state": "running",
+            "note": "denkt nach · Tool-Aufrufe: 3",
+            "started": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": null,
+            "outcome": "running",
+            "summary": "hi",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 1,
+      "session": {
+        "session_id": "abcdef1234",
+        "tools": 3,
+        "agent": "codex",
+        "source_kind": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:01:00+01:00",
+        "last_hook": "Stop",
+        "name": "my-session",
+        "agents": {},
+        "prompt": "hi",
+        "turn_started": "2026-12-07T10:00:00+01:00",
+        "waiting_reason": null,
+        "activity": null,
+        "run_seq": 1,
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "success",
+            "summary": "hi",
+            "tool_calls": 0
+          }
+        ],
+        "event_ms": 1800000060000
+      },
+      "render": {
+        "owner": "my-session",
+        "updated": "2026-12-07T10:01:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "abcdef1234",
+        "session_name": "my-session",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": null,
+        "tasks": [
+          {
+            "title": "hi",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:01:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 3"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "success",
+            "summary": "hi",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    }
+  ],
+  "renders": [
+    {
+      "now": "2026-12-07T10:02:00+01:00",
+      "render": {
+        "owner": "my-session",
+        "updated": "2026-12-07T10:01:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "codex",
+        "session_id": "abcdef1234",
+        "session_name": "my-session",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": null,
+        "tasks": [
+          {
+            "title": "hi",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:01:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 3"
+          }
+        ],
+        "runs": [
+          {
+            "id": "run-1",
+            "started_at": "2026-12-07T10:00:00+01:00",
+            "ended_at": "2026-12-07T10:01:00+01:00",
+            "outcome": "success",
+            "summary": "hi",
+            "tool_calls": 0
+          }
+        ],
+        "tool_calls": [],
+        "usage": null
+      }
+    }
+  ],
+  "prune": null,
+  "transcripts": null,
+  "usage_summary": null
 }

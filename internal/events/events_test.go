@@ -109,7 +109,7 @@ func TestQuietNote(t *testing.T) {
 	s := m("session_id", "abcdef1234")
 	apply(s, ev("UserPromptSubmit", "prompt", "long build"), iso(0))
 	note := tasks(render.RenderSession(cfg(t), s, at(25)))[0]["note"].(string)
-	if !strings.Contains(note, "no event for 25 min") {
+	if !strings.Contains(note, "seit 25 min kein Event") {
 		t.Fatal(note)
 	}
 }
@@ -169,7 +169,7 @@ func TestPromptTitles(t *testing.T) {
 	cross := "<cross-session-message from=\"uds:/run/x.sock\" from-name=\"devmonitor\" from-mode=\"bypass\">\n" +
 		"devmonitor is live: hooks are in.\nmore</cross-session-message>"
 	cases := map[string]string{
-		cross: "Message from devmonitor: devmonitor is live: hooks are in.",
+		cross: "Nachricht von devmonitor: devmonitor is live: hooks are in.",
 		"<command-name>/rename</command-name>\n<command-message>rename</command-message>\n<command-args>devmonitor</command-args>": "/rename devmonitor",
 		"<system-reminder>ctx\nlines</system-reminder>\n\nFix the <b>build</b>":                                                    "Fix the build",
 	}
@@ -189,10 +189,10 @@ func TestTaskNotificationTitle(t *testing.T) {
 		`<output-file>/tmp/x/tasks/bi567qaf3.output</output-file> <status>failed</status> ` +
 		`<summary>Background command "Push rebased branch and run gate" failed with exit code 1</summary>` +
 		`</task-notification>`
-	if got := events.PromptTitle(note, 120); got != "Background task failed: Push rebased branch and run gate" {
+	if got := events.PromptTitle(note, 120); got != "Hintergrundaufgabe failed: Push rebased branch and run gate" {
 		t.Fatal(got)
 	}
-	if got := events.PromptTitle("<task-notification><task-id>x1</task-id></task-notification>", 120); got != "Background task finished" {
+	if got := events.PromptTitle("<task-notification><task-id>x1</task-id></task-notification>", 120); got != "Hintergrundaufgabe beendet" {
 		t.Fatal(got)
 	}
 }
@@ -274,7 +274,7 @@ func TestToolCallsAreSecretSafe(t *testing.T) {
 		t.Fatal(got)
 	}
 	c0, c1 := calls[0].(map[string]any), calls[1].(map[string]any)
-	if pyval.Int(c0["duration_ms"]) != 250 || c0["error"] != "tool failed" || pyval.Int(c1["duration_ms"]) != 600 {
+	if pyval.Int(c0["duration_ms"]) != 250 || c0["error"] != "Tool fehlgeschlagen" || pyval.Int(c1["duration_ms"]) != 600 {
 		t.Fatal(calls)
 	}
 	if _, ok := c0["started_ms"]; ok {

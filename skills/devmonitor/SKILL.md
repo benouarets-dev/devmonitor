@@ -20,7 +20,7 @@ It has two parts:
   - A PostToolUse that overtakes its PreToolUse waits in `early_done` until the start
     arrives.
 - **Engine** (`devmonitor run`): a loop (every 2 s) that adds what needs a clock:
-  "no event for N min" notes, finished subagents expiring, ended sessions (after
+  "seit N min kein Event" notes, finished subagents expiring, ended sessions (after
   15 min) and stale ones (6 h without an event) leaving the dashboard, and
   cleanup of orphaned `claude-*` files that carry `"generator": "devmonitor"`.
   It never touches other task files.
@@ -86,7 +86,7 @@ Each file is `data/tasks.d/claude-<project>-<id8>.json` and is written atomicall
   - The engine closes a run as `success` if the registry has reported the session
     `idle` for more than 20 s without a Stop event.
 - **Prompt titles:** task notifications (`<task-notification>`) become
-  `Background task <status>: <description>`. Task ids and output paths never appear.
+  `Hintergrundaufgabe <status>: <description>`. Task ids and output paths never appear.
 - **`tool_calls`:** the last 10 calls,
   `[{id, tool, status, started_at, duration_ms, summary, agent_id?, error?}]`.
   - `status` is `running`, `success` or `error`; `error` is `tool failed` or `interrupted`.
@@ -241,7 +241,7 @@ the Go binary removes its hooks, adapters and service, then the Python checkout 
 - **No session files:** check that the hooks are in the project's settings file
   (`grep -c "devmonitor.* hook" <dir>/.claude/settings.local.json` should print 12; `grep -c "devmonitor.* inbox"` should print 2).
   Also check that `tasks dir` in `status` exists.
-- **Session only shows "no devmonitor hooks":** the session was started in a folder
+- **Session only shows "keine devmonitor-Hooks":** the session was started in a folder
   outside `project_roots`, i.e. not in a repo or worktree of a repo under `~/Projects`.
   Add that root to `project_roots` in the config.
 - **Errors:** run `tail ~/.local/state/devmonitor/hook.log`.

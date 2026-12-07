@@ -1,1569 +1,1569 @@
 {
- "kind": "events",
- "initial": {
-  "session_id": "abcdef1234"
- },
- "steps": [
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TodoWrite",
-    "tool_input": {
-     "todos": [
-      {
-       "content": "Write tests",
-       "status": "completed",
-       "activeForm": "Writing tests"
-      },
-      {
-       "content": "Ship it",
-       "status": "in_progress",
-       "activeForm": "Shipping it"
-      },
-      {
-       "content": "Tell user",
-       "status": "pending",
-       "activeForm": "Telling"
-      },
-      "junk"
-     ]
-    }
-   },
-   "now": "2026-12-07T10:00:00+01:00",
-   "now_ms": 1800000000000
+  "kind": "events",
+  "initial": {
+    "session_id": "abcdef1234"
   },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskCreate",
-    "tool_input": {
-     "subject": "Gate",
-     "activeForm": "Gating"
+  "steps": [
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TodoWrite",
+        "tool_input": {
+          "todos": [
+            {
+              "content": "Write tests",
+              "status": "completed",
+              "activeForm": "Writing tests"
+            },
+            {
+              "content": "Ship it",
+              "status": "in_progress",
+              "activeForm": "Shipping it"
+            },
+            {
+              "content": "Tell user",
+              "status": "pending",
+              "activeForm": "Telling"
+            },
+            "junk"
+          ]
+        }
+      },
+      "now": "2026-12-07T10:00:00+01:00",
+      "now_ms": 1800000000000
     },
-    "tool_response": {
-     "task": {
-      "id": "7",
-      "subject": "Gate"
-     }
-    }
-   },
-   "now": "2026-12-07T10:01:00+01:00",
-   "now_ms": 1800000060000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskUpdate",
-    "tool_input": {
-     "taskId": "7",
-     "status": "in_progress"
-    }
-   },
-   "now": "2026-12-07T10:02:00+01:00",
-   "now_ms": 1800000120000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskCreate",
-    "tool_input": {
-     "description": "Docs"
-    },
-    "tool_response": "Task #8 created successfully"
-   },
-   "now": "2026-12-07T10:03:00+01:00",
-   "now_ms": 1800000180000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskCreate",
-    "tool_input": {
-     "subject": "Json"
-    },
-    "tool_response": "{\"taskId\": 9}"
-   },
-   "now": "2026-12-07T10:03:30+01:00",
-   "now_ms": 1800000210000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskCreate",
-    "tool_input": {
-     "subject": "Word"
-    },
-    "tool_response": "created task 12 now"
-   },
-   "now": "2026-12-07T10:03:42+01:00",
-   "now_ms": 1800000222000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskUpdate",
-    "tool_input": {
-     "taskId": "15",
-     "status": "completed",
-     "subject": "Late one"
-    }
-   },
-   "now": "2026-12-07T10:04:00+01:00",
-   "now_ms": 1800000240000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TodoWrite",
-    "tool_input": {
-     "todos": [
-      {
-       "content": "Write tests",
-       "status": "completed",
-       "activeForm": "Writing tests"
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskCreate",
+        "tool_input": {
+          "subject": "Gate",
+          "activeForm": "Gating"
+        },
+        "tool_response": {
+          "task": {
+            "id": "7",
+            "subject": "Gate"
+          }
+        }
       },
-      {
-       "content": "Ship it",
-       "status": "completed",
-       "activeForm": "Shipping it"
+      "now": "2026-12-07T10:01:00+01:00",
+      "now_ms": 1800000060000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskUpdate",
+        "tool_input": {
+          "taskId": "7",
+          "status": "in_progress"
+        }
       },
-      {
-       "content": "Tell user",
-       "status": "in_progress",
-       "activeForm": "Telling the user"
+      "now": "2026-12-07T10:02:00+01:00",
+      "now_ms": 1800000120000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskCreate",
+        "tool_input": {
+          "description": "Docs"
+        },
+        "tool_response": "Task #8 created successfully"
       },
-      {
-       "content": "Same",
-       "status": "in_progress"
+      "now": "2026-12-07T10:03:00+01:00",
+      "now_ms": 1800000180000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskCreate",
+        "tool_input": {
+          "subject": "Json"
+        },
+        "tool_response": "{\"taskId\": 9}"
+      },
+      "now": "2026-12-07T10:03:30+01:00",
+      "now_ms": 1800000210000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskCreate",
+        "tool_input": {
+          "subject": "Word"
+        },
+        "tool_response": "created task 12 now"
+      },
+      "now": "2026-12-07T10:03:42+01:00",
+      "now_ms": 1800000222000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskUpdate",
+        "tool_input": {
+          "taskId": "15",
+          "status": "completed",
+          "subject": "Late one"
+        }
+      },
+      "now": "2026-12-07T10:04:00+01:00",
+      "now_ms": 1800000240000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TodoWrite",
+        "tool_input": {
+          "todos": [
+            {
+              "content": "Write tests",
+              "status": "completed",
+              "activeForm": "Writing tests"
+            },
+            {
+              "content": "Ship it",
+              "status": "completed",
+              "activeForm": "Shipping it"
+            },
+            {
+              "content": "Tell user",
+              "status": "in_progress",
+              "activeForm": "Telling the user"
+            },
+            {
+              "content": "Same",
+              "status": "in_progress"
+            }
+          ]
+        }
+      },
+      "now": "2026-12-07T10:05:00+01:00",
+      "now_ms": 1800000300000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskUpdate",
+        "tool_input": {
+          "taskId": "8",
+          "status": "deleted"
+        }
+      },
+      "now": "2026-12-07T10:06:00+01:00",
+      "now_ms": 1800000360000
+    },
+    {
+      "event": {
+        "session_id": "abcdef1234",
+        "cwd": "/nonexistent-golden/work/proj",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "TaskUpdate",
+        "tool_input": {
+          "id": 9,
+          "status": "in_progress",
+          "activeForm": "Jsoning"
+        }
+      },
+      "now": "2026-12-07T10:07:00+01:00",
+      "now_ms": 1800000420000
+    }
+  ],
+  "after": [
+    {
+      "step": 0,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:00:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 1,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Shipping it",
+            "state": "running",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Tell user",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "event_ms": 1800000000000
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:00:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 1"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "note": "Shipping it",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
       }
-     ]
+    },
+    {
+      "step": 1,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:01:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 2,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Shipping it",
+            "state": "running",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Tell user",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "event_ms": 1800000060000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:01:00+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:01:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:01:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 2"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "note": "Shipping it",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:01:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 2,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:02:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 3,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Shipping it",
+            "state": "running",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Tell user",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "event_ms": 1800000120000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:02:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 3"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "note": "Shipping it",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 3,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:03:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 4,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Shipping it",
+            "state": "running",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Tell user",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "event_ms": 1800000180000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          },
+          "8": {
+            "title": "Docs",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:00+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:03:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:03:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 4"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "note": "Shipping it",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Docs",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 4,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:03:30+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 5,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Shipping it",
+            "state": "running",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Tell user",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "event_ms": 1800000210000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          },
+          "8": {
+            "title": "Docs",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:00+01:00"
+          },
+          "9": {
+            "title": "Json",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:30+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:03:30+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:03:30+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 5"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "note": "Shipping it",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Docs",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:00+01:00"
+          },
+          {
+            "title": "Json",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:30+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 5,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:03:42+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 6,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Shipping it",
+            "state": "running",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Tell user",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "event_ms": 1800000222000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          },
+          "8": {
+            "title": "Docs",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:00+01:00"
+          },
+          "9": {
+            "title": "Json",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:30+01:00"
+          },
+          "12": {
+            "title": "Word",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:42+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:03:42+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:03:42+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 6"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "note": "Shipping it",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Docs",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:00+01:00"
+          },
+          {
+            "title": "Json",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:30+01:00"
+          },
+          {
+            "title": "Word",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:42+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 6,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:04:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 7,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Shipping it",
+            "state": "running",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Tell user",
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          }
+        ],
+        "event_ms": 1800000240000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          },
+          "8": {
+            "title": "Docs",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:00+01:00"
+          },
+          "9": {
+            "title": "Json",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:30+01:00"
+          },
+          "12": {
+            "title": "Word",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:42+01:00"
+          },
+          "15": {
+            "title": "Late one",
+            "label": null,
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:04:00+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:04:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:04:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 7"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00",
+            "note": "Shipping it",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Docs",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:00+01:00"
+          },
+          {
+            "title": "Json",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:30+01:00"
+          },
+          {
+            "title": "Word",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:42+01:00"
+          },
+          {
+            "title": "Late one",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:04:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 7,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:05:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 8,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Ship it",
+            "state": "done",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Telling the user",
+            "state": "running",
+            "started": "2026-12-07T10:05:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Same",
+            "label": "Same",
+            "state": "running",
+            "started": "2026-12-07T10:05:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          }
+        ],
+        "event_ms": 1800000300000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          },
+          "8": {
+            "title": "Docs",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:00+01:00"
+          },
+          "9": {
+            "title": "Json",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:30+01:00"
+          },
+          "12": {
+            "title": "Word",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:42+01:00"
+          },
+          "15": {
+            "title": "Late one",
+            "label": null,
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:04:00+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:05:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 8"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "note": "Telling the user",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Same",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Docs",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:00+01:00"
+          },
+          {
+            "title": "Json",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:30+01:00"
+          },
+          {
+            "title": "Word",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:42+01:00"
+          },
+          {
+            "title": "Late one",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:04:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 8,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:06:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 9,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Ship it",
+            "state": "done",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Telling the user",
+            "state": "running",
+            "started": "2026-12-07T10:05:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Same",
+            "label": "Same",
+            "state": "running",
+            "started": "2026-12-07T10:05:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          }
+        ],
+        "event_ms": 1800000360000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          },
+          "9": {
+            "title": "Json",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:30+01:00"
+          },
+          "12": {
+            "title": "Word",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:42+01:00"
+          },
+          "15": {
+            "title": "Late one",
+            "label": null,
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:04:00+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:06:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:06:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 9"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "note": "Telling the user",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Same",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Json",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:30+01:00"
+          },
+          {
+            "title": "Word",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:42+01:00"
+          },
+          {
+            "title": "Late one",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:04:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
+    },
+    {
+      "step": 9,
+      "session": {
+        "session_id": "abcdef1234",
+        "project_dir": "/nonexistent-golden/work/proj",
+        "project": "proj",
+        "cwd": "/nonexistent-golden/work/proj",
+        "started": "2026-12-07T10:00:00+01:00",
+        "phase": "idle",
+        "last_event": "2026-12-07T10:07:00+01:00",
+        "last_hook": "PostToolUse",
+        "agents": {},
+        "tools": 10,
+        "todos": [
+          {
+            "title": "Write tests",
+            "label": "Write tests",
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "label": "Ship it",
+            "state": "done",
+            "started": "2026-12-07T10:00:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "label": "Telling the user",
+            "state": "running",
+            "started": "2026-12-07T10:05:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Same",
+            "label": "Same",
+            "state": "running",
+            "started": "2026-12-07T10:05:00+01:00",
+            "updated": "2026-12-07T10:05:00+01:00"
+          }
+        ],
+        "event_ms": 1800000420000,
+        "tasks": {
+          "7": {
+            "title": "Gate",
+            "label": "Gating",
+            "state": "running",
+            "started": "2026-12-07T10:02:00+01:00",
+            "updated": "2026-12-07T10:02:00+01:00"
+          },
+          "9": {
+            "title": "Json",
+            "label": "Jsoning",
+            "state": "running",
+            "started": "2026-12-07T10:07:00+01:00",
+            "updated": "2026-12-07T10:07:00+01:00"
+          },
+          "12": {
+            "title": "Word",
+            "label": null,
+            "state": "queued",
+            "started": null,
+            "updated": "2026-12-07T10:03:42+01:00"
+          },
+          "15": {
+            "title": "Late one",
+            "label": null,
+            "state": "done",
+            "started": null,
+            "updated": "2026-12-07T10:04:00+01:00"
+          }
+        }
+      },
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:07:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:07:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 10"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "note": "Telling the user",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Same",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Json",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:07:00+01:00",
+            "note": "Jsoning",
+            "started": "2026-12-07T10:07:00+01:00"
+          },
+          {
+            "title": "Word",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:42+01:00"
+          },
+          {
+            "title": "Late one",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:04:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
     }
-   },
-   "now": "2026-12-07T10:05:00+01:00",
-   "now_ms": 1800000300000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskUpdate",
-    "tool_input": {
-     "taskId": "8",
-     "status": "deleted"
+  ],
+  "renders": [
+    {
+      "now": "2026-12-07T10:08:00+01:00",
+      "render": {
+        "owner": "proj · abcdef12",
+        "updated": "2026-12-07T10:07:00+01:00",
+        "generator": "devmonitor",
+        "host": "golden-host",
+        "agent": "claude",
+        "session_id": "abcdef1234",
+        "session_name": null,
+        "project_dir": "/nonexistent-golden/work/proj",
+        "source": "hooks",
+        "tasks": [
+          {
+            "title": "Claude-Session in proj",
+            "kind": "session",
+            "phase": "idle",
+            "updated_at": "2026-12-07T10:07:00+01:00",
+            "state": "done",
+            "note": "Runde fertig · wartet auf den nächsten Prompt · Tool-Aufrufe: 10"
+          },
+          {
+            "title": "Write tests",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Ship it",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:00:00+01:00"
+          },
+          {
+            "title": "Tell user",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "note": "Telling the user",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Same",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:05:00+01:00",
+            "started": "2026-12-07T10:05:00+01:00"
+          },
+          {
+            "title": "Gate",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:02:00+01:00",
+            "note": "Gating",
+            "started": "2026-12-07T10:02:00+01:00"
+          },
+          {
+            "title": "Json",
+            "state": "running",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:07:00+01:00",
+            "note": "Jsoning",
+            "started": "2026-12-07T10:07:00+01:00"
+          },
+          {
+            "title": "Word",
+            "state": "queued",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:03:42+01:00"
+          },
+          {
+            "title": "Late one",
+            "state": "done",
+            "kind": "todo",
+            "updated_at": "2026-12-07T10:04:00+01:00"
+          }
+        ],
+        "runs": [],
+        "tool_calls": [],
+        "usage": null
+      }
     }
-   },
-   "now": "2026-12-07T10:06:00+01:00",
-   "now_ms": 1800000360000
-  },
-  {
-   "event": {
-    "session_id": "abcdef1234",
-    "cwd": "/nonexistent-golden/work/proj",
-    "hook_event_name": "PostToolUse",
-    "tool_name": "TaskUpdate",
-    "tool_input": {
-     "id": 9,
-     "status": "in_progress",
-     "activeForm": "Jsoning"
-    }
-   },
-   "now": "2026-12-07T10:07:00+01:00",
-   "now_ms": 1800000420000
-  }
- ],
- "after": [
-  {
-   "step": 0,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:00:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 1,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Shipping it",
-      "state": "running",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Tell user",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "event_ms": 1800000000000
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:00:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 1 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "note": "Shipping it",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 1,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:01:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 2,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Shipping it",
-      "state": "running",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Tell user",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "event_ms": 1800000060000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:01:00+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:01:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:01:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 2 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "note": "Shipping it",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:01:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 2,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:02:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 3,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Shipping it",
-      "state": "running",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Tell user",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "event_ms": 1800000120000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:02:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 3 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "note": "Shipping it",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 3,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:03:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 4,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Shipping it",
-      "state": "running",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Tell user",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "event_ms": 1800000180000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     },
-     "8": {
-      "title": "Docs",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:00+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:03:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:03:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 4 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "note": "Shipping it",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Docs",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 4,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:03:30+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 5,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Shipping it",
-      "state": "running",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Tell user",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "event_ms": 1800000210000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     },
-     "8": {
-      "title": "Docs",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:00+01:00"
-     },
-     "9": {
-      "title": "Json",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:30+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:03:30+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:03:30+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 5 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "note": "Shipping it",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Docs",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:00+01:00"
-     },
-     {
-      "title": "Json",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:30+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 5,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:03:42+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 6,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Shipping it",
-      "state": "running",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Tell user",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "event_ms": 1800000222000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     },
-     "8": {
-      "title": "Docs",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:00+01:00"
-     },
-     "9": {
-      "title": "Json",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:30+01:00"
-     },
-     "12": {
-      "title": "Word",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:42+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:03:42+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:03:42+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 6 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "note": "Shipping it",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Docs",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:00+01:00"
-     },
-     {
-      "title": "Json",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:30+01:00"
-     },
-     {
-      "title": "Word",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:42+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 6,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:04:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 7,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Shipping it",
-      "state": "running",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Tell user",
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     }
-    ],
-    "event_ms": 1800000240000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     },
-     "8": {
-      "title": "Docs",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:00+01:00"
-     },
-     "9": {
-      "title": "Json",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:30+01:00"
-     },
-     "12": {
-      "title": "Word",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:42+01:00"
-     },
-     "15": {
-      "title": "Late one",
-      "label": null,
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:04:00+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:04:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:04:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 7 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00",
-      "note": "Shipping it",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Docs",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:00+01:00"
-     },
-     {
-      "title": "Json",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:30+01:00"
-     },
-     {
-      "title": "Word",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:42+01:00"
-     },
-     {
-      "title": "Late one",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:04:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 7,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:05:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 8,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Ship it",
-      "state": "done",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Telling the user",
-      "state": "running",
-      "started": "2026-12-07T10:05:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Same",
-      "label": "Same",
-      "state": "running",
-      "started": "2026-12-07T10:05:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     }
-    ],
-    "event_ms": 1800000300000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     },
-     "8": {
-      "title": "Docs",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:00+01:00"
-     },
-     "9": {
-      "title": "Json",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:30+01:00"
-     },
-     "12": {
-      "title": "Word",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:42+01:00"
-     },
-     "15": {
-      "title": "Late one",
-      "label": null,
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:04:00+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:05:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 8 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "note": "Telling the user",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Same",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Docs",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:00+01:00"
-     },
-     {
-      "title": "Json",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:30+01:00"
-     },
-     {
-      "title": "Word",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:42+01:00"
-     },
-     {
-      "title": "Late one",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:04:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 8,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:06:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 9,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Ship it",
-      "state": "done",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Telling the user",
-      "state": "running",
-      "started": "2026-12-07T10:05:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Same",
-      "label": "Same",
-      "state": "running",
-      "started": "2026-12-07T10:05:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     }
-    ],
-    "event_ms": 1800000360000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     },
-     "9": {
-      "title": "Json",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:30+01:00"
-     },
-     "12": {
-      "title": "Word",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:42+01:00"
-     },
-     "15": {
-      "title": "Late one",
-      "label": null,
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:04:00+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:06:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:06:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 9 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "note": "Telling the user",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Same",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Json",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:30+01:00"
-     },
-     {
-      "title": "Word",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:42+01:00"
-     },
-     {
-      "title": "Late one",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:04:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  },
-  {
-   "step": 9,
-   "session": {
-    "session_id": "abcdef1234",
-    "project_dir": "/nonexistent-golden/work/proj",
-    "project": "proj",
-    "cwd": "/nonexistent-golden/work/proj",
-    "started": "2026-12-07T10:00:00+01:00",
-    "phase": "idle",
-    "last_event": "2026-12-07T10:07:00+01:00",
-    "last_hook": "PostToolUse",
-    "agents": {},
-    "tools": 10,
-    "todos": [
-     {
-      "title": "Write tests",
-      "label": "Write tests",
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "label": "Ship it",
-      "state": "done",
-      "started": "2026-12-07T10:00:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "label": "Telling the user",
-      "state": "running",
-      "started": "2026-12-07T10:05:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Same",
-      "label": "Same",
-      "state": "running",
-      "started": "2026-12-07T10:05:00+01:00",
-      "updated": "2026-12-07T10:05:00+01:00"
-     }
-    ],
-    "event_ms": 1800000420000,
-    "tasks": {
-     "7": {
-      "title": "Gate",
-      "label": "Gating",
-      "state": "running",
-      "started": "2026-12-07T10:02:00+01:00",
-      "updated": "2026-12-07T10:02:00+01:00"
-     },
-     "9": {
-      "title": "Json",
-      "label": "Jsoning",
-      "state": "running",
-      "started": "2026-12-07T10:07:00+01:00",
-      "updated": "2026-12-07T10:07:00+01:00"
-     },
-     "12": {
-      "title": "Word",
-      "label": null,
-      "state": "queued",
-      "started": null,
-      "updated": "2026-12-07T10:03:42+01:00"
-     },
-     "15": {
-      "title": "Late one",
-      "label": null,
-      "state": "done",
-      "started": null,
-      "updated": "2026-12-07T10:04:00+01:00"
-     }
-    }
-   },
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:07:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:07:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 10 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "note": "Telling the user",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Same",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Json",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:07:00+01:00",
-      "note": "Jsoning",
-      "started": "2026-12-07T10:07:00+01:00"
-     },
-     {
-      "title": "Word",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:42+01:00"
-     },
-     {
-      "title": "Late one",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:04:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  }
- ],
- "renders": [
-  {
-   "now": "2026-12-07T10:08:00+01:00",
-   "render": {
-    "owner": "proj · abcdef12",
-    "updated": "2026-12-07T10:07:00+01:00",
-    "generator": "devmonitor",
-    "host": "golden-host",
-    "agent": "claude",
-    "session_id": "abcdef1234",
-    "session_name": null,
-    "project_dir": "/nonexistent-golden/work/proj",
-    "source": "hooks",
-    "tasks": [
-     {
-      "title": "Claude session in proj",
-      "kind": "session",
-      "phase": "idle",
-      "updated_at": "2026-12-07T10:07:00+01:00",
-      "state": "done",
-      "note": "turn finished · waiting for the next prompt · 10 tool calls"
-     },
-     {
-      "title": "Write tests",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Ship it",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:00:00+01:00"
-     },
-     {
-      "title": "Tell user",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "note": "Telling the user",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Same",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:05:00+01:00",
-      "started": "2026-12-07T10:05:00+01:00"
-     },
-     {
-      "title": "Gate",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:02:00+01:00",
-      "note": "Gating",
-      "started": "2026-12-07T10:02:00+01:00"
-     },
-     {
-      "title": "Json",
-      "state": "running",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:07:00+01:00",
-      "note": "Jsoning",
-      "started": "2026-12-07T10:07:00+01:00"
-     },
-     {
-      "title": "Word",
-      "state": "queued",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:03:42+01:00"
-     },
-     {
-      "title": "Late one",
-      "state": "done",
-      "kind": "todo",
-      "updated_at": "2026-12-07T10:04:00+01:00"
-     }
-    ],
-    "runs": [],
-    "tool_calls": [],
-    "usage": null
-   }
-  }
- ],
- "prune": null,
- "transcripts": null,
- "usage_summary": null
+  ],
+  "prune": null,
+  "transcripts": null,
+  "usage_summary": null
 }
