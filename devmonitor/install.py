@@ -157,7 +157,8 @@ def sync_signature(roots: list[Path]) -> tuple:
     for root in roots:
         parts.append((str(root), _mtime(root)))
         for repo in git_projects(root):
-            parts.append((str(repo), _mtime(repo / ".git" / "worktrees"), _mtime(project_settings(repo))))
+            parts.append((str(repo), _mtime(repo / ".git" / "worktrees"), _mtime(project_settings(repo)),
+                          _mtime(repo / ".claude" / LEGACY_BACKUP)))
             wt_dir = repo / ".git" / "worktrees"
             if wt_dir.is_dir():
                 for wt in wt_dir.iterdir():
@@ -166,7 +167,8 @@ def sync_signature(roots: list[Path]) -> tuple:
                         checkout = Path(gitdir.read_text().strip()).parent
                     except OSError:
                         continue
-                    parts.append((str(checkout), _mtime(project_settings(checkout))))
+                    parts.append((str(checkout), _mtime(project_settings(checkout)),
+                                  _mtime(checkout / ".claude" / LEGACY_BACKUP)))
     return tuple(parts)
 
 
@@ -175,6 +177,7 @@ def sync_hooks(roots: list[Path], command: str | None = None) -> list[str]:
     command = command or hook_command()
     done = []
     for project in project_dirs(roots):
+        move_legacy_backup(project)
         if has_hooks(project, command):
             continue
         install_hooks(project_settings(project), command)
@@ -191,10 +194,12 @@ def ensure_ignored(project: Path) -> str | None:
     ignored = subprocess.run(["git", "-C", str(project), "check-ignore", "-q", rel]).returncode == 0
     if ignored:
         return None
+    # info/exclude is read from the common dir, also for linked worktrees.
     git_dir = subprocess.run(
-        ["git", "-C", str(project), "rev-parse", "--git-dir"], capture_output=True, text=True, check=True
+        ["git", "-C", str(project), "rev-parse", "--git-common-dir"], capture_output=True, text=True, check=True
     ).stdout.strip()
-    exclude = (project / git_dir / "info" / "exclude") if not Path(git_dir).is_absolute() else Path(git_dir) / "info" / "exclude"
+    common = Path(git_dir) if Path(git_dir).is_absolute() else project / git_dir
+    exclude = common / "info" / "exclude"
     exclude.parent.mkdir(parents=True, exist_ok=True)
     with open(exclude, "a") as fh:
         fh.write(f"\n{rel}\n")
@@ -210,13 +215,50 @@ def _load_settings(path: Path) -> dict:
     return data
 
 
+LEGACY_BACKUP = "settings.local.json.devmonitor-bak"
+
+
+def backup_dir() -> Path:
+    """Backups live in devmonitor's state dir, never next to the settings file: a file
+    inside a checkout shows up as untracked and breaks gates (e.g. Go module zips)."""
+    from devmonitor import config
+
+    return config.load().state_dir / "backups"
+
+
+def _backup_base(path: Path) -> Path:
+    return backup_dir() / store.safe_name(str(path.resolve()).lstrip("/"))
+
+
 def _save_settings(path: Path, data: dict) -> str:
+    """Writes settings. Keeps `<base>.original.json` (before devmonitor first touched the
+    file, never overwritten) and `<base>.last.json` (before this write) outside the checkout."""
     backup = ""
     if path.exists():
-        shutil.copy2(path, path.with_name(path.name + ".devmonitor-bak"))
-        backup = f" (backup: {path.name}.devmonitor-bak)"
+        base = _backup_base(path)
+        base.parent.mkdir(parents=True, exist_ok=True)
+        original = base.with_name(base.name + ".original.json")
+        if not original.exists():
+            shutil.copy2(path, original)
+        last = base.with_name(base.name + ".last.json")
+        shutil.copy2(path, last)
+        backup = f" (backup: {last})"
     store.write_json(path, data)
     return backup
+
+
+def move_legacy_backup(project: Path) -> str | None:
+    """Moves a settings.local.json.devmonitor-bak left inside a checkout by older
+    versions into the backup dir (as the original, if none is kept yet)."""
+    legacy = project / ".claude" / LEGACY_BACKUP
+    if not legacy.is_file():
+        return None
+    base = _backup_base(project_settings(project))
+    base.parent.mkdir(parents=True, exist_ok=True)
+    original = base.with_name(base.name + ".original.json")
+    target = original if not original.exists() else base.with_name(base.name + ".legacy.json")
+    shutil.move(str(legacy), str(target))
+    return f"moved {legacy} -> {target}"
 
 
 def install_hooks(path: Path, command: str, dry_run: bool = False) -> str:

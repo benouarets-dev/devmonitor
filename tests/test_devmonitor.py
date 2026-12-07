@@ -32,8 +32,17 @@ class TempCase(unittest.TestCase):
         root = Path(self.tmp.name)
         self.cfg = Config(tasks_dir=root / "tasks.d", state_dir=root / "state",
                           claude_sessions_dir=root / "claude-sessions")
+        # In-process code that calls config.load() (e.g. install.backup_dir) must stay in tmp.
+        self._env = {k: os.environ.get(k) for k in ("DEVMONITOR_STATE_DIR", "DEVMONITOR_CONFIG")}
+        os.environ["DEVMONITOR_STATE_DIR"] = str(self.cfg.state_dir)
+        os.environ["DEVMONITOR_CONFIG"] = "/nonexistent"
 
     def tearDown(self):
+        for k, v in self._env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
         self.tmp.cleanup()
 
 
@@ -343,7 +352,10 @@ class InstallTests(TempCase):
         install.install_hooks(path, "/r/bin/devmonitor hook")
         data = json.loads(path.read_text())
         self.assertEqual(set(data["hooks"]), set(install.HOOK_EVENTS))
-        self.assertTrue((Path(self.tmp.name) / "settings.json.devmonitor-bak").exists())
+        self.assertFalse((Path(self.tmp.name) / "settings.json.devmonitor-bak").exists())
+        backups = sorted(p.name for p in (self.cfg.state_dir / "backups").iterdir())
+        self.assertEqual(len(backups), 2)  # .original.json + .last.json, outside the folder
+        self.assertTrue(any(b.endswith(".original.json") for b in backups))
         entry = data["hooks"]["PreToolUse"][0]["hooks"][0]
         self.assertTrue(entry["async"])
 
@@ -387,8 +399,15 @@ class ProjectInstallTests(TempCase):
         subprocess.run(["git", "-C", str(repo), "commit", "-q", "--allow-empty", "-m", "x"], check=True, env=env)
         wt = Path(self.tmp.name) / "elsewhere" / "wt"
         subprocess.run(["git", "-C", str(repo), "worktree", "add", "-q", str(wt)], check=True, env=env)
+        (wt / ".claude").mkdir()
+        (wt / ".claude" / install.LEGACY_BACKUP).write_text('{"old": true}')
         done = install.sync_hooks([root], "/r/bin/devmonitor hook")
         self.assertEqual(sorted(done), sorted([str(repo.resolve()), str(wt.resolve())]))
+        self.assertFalse((wt / ".claude" / install.LEGACY_BACKUP).exists())  # moved out of the checkout
+        self.assertEqual(sorted(p.name for p in (wt / ".claude").iterdir()), ["settings.local.json"])
+        status = subprocess.run(["git", "-C", str(wt), "status", "--porcelain", "--ignored=no"],
+                                capture_output=True, text=True, env=env).stdout
+        self.assertNotIn(".claude", status)  # nothing devmonitor writes shows up in git
         self.assertTrue(install.has_hooks(wt, "/r/bin/devmonitor hook"))
         self.assertEqual(install.sync_hooks([root], "/r/bin/devmonitor hook"), [])  # idempotent
         sig = install.sync_signature([root])

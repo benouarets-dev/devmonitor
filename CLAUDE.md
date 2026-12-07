@@ -11,6 +11,9 @@
   `hook.log`.
 - **No secrets in output.** Tool summaries come only from `events.tool_detail`, and
   `test_tool_calls_are_secret_safe` must stay green.
+- **Write nothing else into checkouts.** The only file devmonitor writes into a project
+  is the git-ignored `.claude/settings.local.json`. Backups and state go to the state dir;
+  any other file there breaks gates.
 - **Hooks stay per project.** Never install them into `~/.claude/settings.json` unless
   the user asks for it explicitly.
 - **The file contract is frozen.** The dashboard (opngw-dashboard, /tasks and /agents)

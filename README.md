@@ -136,8 +136,9 @@ The full field list (the file contract the dashboard relies on) is in
 
 **What devmonitor writes:**
 - `data/tasks.d/claude-*.json`.
-- Its own state in `~/.local/state/devmonitor/`.
-- `.claude/settings.local.json` in project folders.
+- Its own state in `~/.local/state/devmonitor/`, including the settings backups in
+  `backups/`.
+- `.claude/settings.local.json` in project folders, and nothing else in any checkout.
 
 **What devmonitor never writes:**
 - tool arguments, results or error texts;

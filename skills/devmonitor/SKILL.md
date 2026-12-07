@@ -119,7 +119,13 @@ unless the user asks for it in so many words.
      SubagentStart/Stop, SessionEnd).
    - Hooks that belong to other tools stay as they are. Running it again replaces the
      old devmonitor entries instead of adding duplicates.
-   - If a settings file already existed, it saves a backup as `<file>.devmonitor-bak`.
+   - Backups go to `~/.local/state/devmonitor/backups/`, never into the checkout:
+     `<path>.original.json` (the state before devmonitor first touched the file) and
+     `<path>.last.json`.
+     - A file next to the settings would be untracked in git, would break gates (e.g. Go
+       module zips) and could slip into `git add -A`.
+     - The sync moves `settings.local.json.devmonitor-bak` files left behind by older
+       versions out of all checkouts.
    - New repos and worktrees under `project_roots` get their hooks from the engine's sync.
 4. Install the engine as a systemd user service:
    `~/Projects/devmonitor/bin/devmonitor install service --enable`.
