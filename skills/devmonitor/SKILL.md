@@ -1,6 +1,6 @@
 ---
 name: devmonitor
-description: Set up, check or remove devmonitor, the Python engine that streams Claude Code session, subagent, todo, run, tool-call and token-usage activity into the opngw dashboard (~/Projects/opngw-dashboard, data/tasks.d). Use when the user asks to install devmonitor as a hook, to start or stop its engine, to see why the dashboard shows no or stale sessions, or to report a task to the dashboard by hand.
+description: Set up, check or remove devmonitor, the Python engine that streams session, subagent, todo, run, tool-call and token-usage activity of Claude Code and other coding agents (Codex, Pi, Hermes, Antigravity, Gemini CLI …), on this and other machines, into the opngw dashboard (~/Projects/opngw-dashboard, data/tasks.d), and relays messages between sessions across machines (devmonitor msg). Use when the user asks to install devmonitor as a hook, to connect another machine or agent, to message a session on another machine, to start or stop its engine, to see why the dashboard shows no or stale sessions, or to report a task to the dashboard by hand.
 ---
 
 # devmonitor
@@ -56,7 +56,11 @@ Each file is `data/tasks.d/claude-<project>-<id8>.json` and is written atomicall
 - **File-level fields:** `owner`, `updated`, `generator: "devmonitor"`, `session_id`,
   `session_name` (null if unknown) and `project_dir`.
 - **`host`:** the machine the session runs on (short hostname, or `host` in the config).
-- **`source`:** `hooks` or `registry`.
+- **`agent`:** `claude`, `codex`, `pi`, `hermes`, `antigravity`, `gemini`, … (default
+  `claude`).
+- **`source`:** `hooks`, `registry` or `process`. `process` means another coding agent seen
+  only as a running process: one session task, state `running`, phase `unknown`, never
+  events. The dashboard relies on exactly `"process"` (opngw-dashboard 5dc8f15).
 - **Files from other machines:** `remote-<host>--claude-<project>-<id8>.json`, same
   content. The receiver forces `host` to the pushing machine and removes a host's files
   when it has not pushed for 3 min. The dashboard shows them as `owner @ host`
@@ -170,6 +174,17 @@ Rules: the token never goes into a repo or a message; the receiver serves only p
 and loopback client networks (`receive_allow`), caps bodies at 4 MiB, and a snapshot can
 only write `remote-<its host>--*` files. `devmonitor remote off` switches both sides off.
 
+## Other coding agents
+
+- Running agents without an adapter appear by process scan (`source: process`).
+- Adapters live in `adapters/<agent>/` and send the neutral event format of
+  `devmonitor/agents.py` to `devmonitor event` (JSON or JSON lines on stdin). Keys:
+  agent, session_id, event (session_start, prompt, tool_start, tool_end, tool_error,
+  waiting, turn_end, session_end, subagent_start, subagent_end), cwd, name, prompt,
+  tool, tool_use_id, description, model, pid, usage.
+- `description` must be a summary the agent wrote itself, never a command, URL, query,
+  file content or error text. Adapters never send tool arguments.
+
 ## Messages between sessions on any machine
 
 Works like cross-session messages on one host, but across machines:
@@ -207,7 +222,7 @@ Works like cross-session messages on one host, but across machines:
   env var `DEVMONITOR_TASKS_DIR`. Other keys are `interval`, `quiet_after_min`,
   `stale_after_h`, `keep_ended_min`, `keep_agents_min`, `prefix`, `project_roots`,
   `sync_interval`, `host`, `push_url`, `token_file`, `receive_port`, `receive_bind`,
-  `receive_allow` and `remote_stale_after_min`.
+  `receive_allow`, `remote_stale_after_min` and `process_agents`.
 
 ## Report a task by hand
 

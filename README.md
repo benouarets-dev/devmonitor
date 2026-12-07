@@ -96,6 +96,7 @@ Running sessions pick up the new settings at their next event. If one does not, 
 | `run [--once] [--interval S]` | Runs the engine loop |
 | `remote token\|receive\|push URL\|off\|status` | Sessions from other machines: show the token, turn the receiver on, push to a receiver, switch off, list hosts |
 | `msg send <name@host> <text>\|peers\|inbox` | Messages between sessions on any machine |
+| `event` | Neutral events from other agents' adapters (JSON or JSON lines on stdin); never fails the caller |
 | `sync` | Installs per-project hooks into new repos and worktrees under `project_roots` (the engine also does this every 30 s) |
 | `status [--json]` | Shows the engine heartbeat, the sessions with hooks and the live sessions without hooks |
 | `task <owner> <title> <state> [note] [--estimate MIN]` | Writes a manual task report, same format as the dashboard's `pnpm task`. `--remove` drops one task, `--clear` drops all |
@@ -120,6 +121,22 @@ A pushing machine renders into `~/.local/state/devmonitor/tasks.d` and sends a f
 snapshot when it changes, and at least every 60 s. The receiver writes
 `remote-<host>--claude-*.json` and forces `host`; a host that stops pushing disappears
 after 3 min. `devmonitor remote off` switches push and receive off.
+
+## Other coding agents
+
+devmonitor shows Codex, Pi, Hermes, Antigravity, Gemini CLI, OpenCode, Aider, Cursor
+Agent, Amp, Qwen Code, Crush, Factory Droid and Kiro next to Claude Code:
+
+- **Without setup:** the engine scans the processes every 10 s and shows each running
+  agent as a session with `"source": "process"` (state `running`, phase `unknown`, its
+  project from the working directory). Turn it off with `process_agents = false`.
+- **With an adapter** (`adapters/<agent>/`, see `adapters/README.md`): the agent's own
+  hooks, plugins or notify calls send neutral events to `devmonitor event`. Those
+  sessions get the same runs, tool calls, usage, remote push and messages as Claude
+  Code sessions. Once an adapter reports a process (by pid or project), the process-only
+  entry disappears.
+
+Every file carries `"agent"` (`claude`, `codex`, `pi`, …).
 
 ## Messages between sessions
 
@@ -227,6 +244,7 @@ receive_port = 8791              # dashboard machine: receiver port (0 = off)
 receive_bind = "0.0.0.0"
 receive_allow = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8"]
 remote_stale_after_min = 3       # remove a silent host's files
+process_agents = true            # show other coding agents found by process scan
 ```
 
 The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR`,
@@ -263,6 +281,7 @@ rm -rf ~/.local/state/devmonitor            # optional: state and usage offsets
   - `registry.py`: Claude's session registry.
   - `install.py`: hooks, sync, skill, service (systemd or launchd).
   - `remote.py`: push and receive between machines.
+  - `agents.py`: the neutral event format for other agents; `procs.py`: the process scan.
   - `mail.py`: messages between sessions (`bin/devmonitor-inbox` is the listener hook).
   - `store.py`: locked, atomic JSON files.
   - `cli.py`: the command line.
