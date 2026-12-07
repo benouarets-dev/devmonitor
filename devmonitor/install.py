@@ -405,16 +405,14 @@ def install_service(enable: bool = False) -> str:
             lines.append(f"engine app: {macos.app_dir()} (Local Network: \"devmonitor\")")
         except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
             argv = [str(WRAPPER), "run"]
-            lines.append(f"warning: no engine app ({exc}); pushes to other machines may be blocked "
-                         "by Local Network privacy")
+            lines.append(f"WARNING: no engine app ({exc}). The engine runs without it, and macOS "
+                         "Local Network privacy will block its pushes to other machines.")
         args = "".join(f"<string>{escape(a)}</string>" for a in argv)
         path.write_text(LAUNCHD.format(label=LAUNCHD_LABEL, args=args,
                                        path=escape(os.environ.get("PATH", "/usr/bin:/bin")), log=escape(str(log))))
         lines.insert(0, f"launch agent written: {path}")
         if enable:
-            subprocess.run(["launchctl", "bootout", f"{_launchd_domain()}/{LAUNCHD_LABEL}"], check=False,
-                           capture_output=True)
-            subprocess.run(["launchctl", "bootstrap", _launchd_domain(), str(path)], check=True)
+            _launchd_reload(path)
             lines.append(f"loaded: launchctl print {_launchd_domain()}/{LAUNCHD_LABEL} · log {log}")
             if cfg.push_url:
                 lines.append(_check_push(cfg))
@@ -430,6 +428,21 @@ def install_service(enable: bool = False) -> str:
     else:
         lines.append("start with: systemctl --user daemon-reload && systemctl --user enable --now devmonitor")
     return "\n".join(lines)
+
+
+def _launchd_reload(path: Path) -> None:
+    """bootout, then bootstrap; launchd needs a moment to unload, so retry exit 5."""
+    import time
+
+    subprocess.run(["launchctl", "bootout", f"{_launchd_domain()}/{LAUNCHD_LABEL}"], check=False,
+                   capture_output=True)
+    for attempt in range(10):
+        r = subprocess.run(["launchctl", "bootstrap", _launchd_domain(), str(path)], capture_output=True,
+                           text=True)
+        if r.returncode == 0:
+            return
+        time.sleep(0.5 + attempt * 0.5)
+    raise RuntimeError(f"launchctl bootstrap failed (exit {r.returncode}): {r.stderr.strip()}")
 
 
 def _check_push(cfg, wait: float = 20.0) -> str:

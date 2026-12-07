@@ -69,13 +69,21 @@ def build_app(app: Path | None = None, compile: bool = True) -> Path:
     (contents / "Info.plist").write_text(INFO_PLIST.format(bundle_id=BUNDLE_ID, executable=EXECUTABLE))
     if not compile:
         return exe
-    cc = subprocess.run(["xcrun", "--find", "clang"], capture_output=True, text=True)
-    compiler = cc.stdout.strip() if cc.returncode == 0 and cc.stdout.strip() else "cc"
-    try:
-        subprocess.run([compiler, "-O2", "-o", str(exe), str(LAUNCHER_SRC)], check=True, capture_output=True)
-    except (OSError, subprocess.CalledProcessError) as exc:
-        raise RuntimeError(f"cannot compile the launcher ({exc}); install the command line tools: "
-                           "xcode-select --install") from None
+    # `xcrun clang` sets the SDK; a bare clang path finds no system headers (errno.h).
+    attempts = [["xcrun", "clang"], ["cc"]]
+    errors = []
+    for compiler in attempts:
+        try:
+            subprocess.run([*compiler, "-O2", "-o", str(exe), str(LAUNCHER_SRC)], check=True,
+                           capture_output=True, text=True)
+            break
+        except OSError as exc:
+            errors.append(f"{compiler[0]}: {exc}")
+        except subprocess.CalledProcessError as exc:
+            errors.append(f"{' '.join(compiler)}: {(exc.stderr or '').strip().splitlines()[-1:] or exc}")
+    else:
+        raise RuntimeError("cannot compile the launcher (" + "; ".join(map(str, errors)) +
+                           "); install the command line tools: xcode-select --install")
     subprocess.run(["codesign", "--force", "--sign", "-", "--identifier", BUNDLE_ID, str(app)],
                    check=True, capture_output=True)
     stamp_file.write_text(stamp)
