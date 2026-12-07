@@ -1,4 +1,16 @@
 #!/usr/bin/env bash
 # Runs devmonitor straight from this checkout, no install needed.
-here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
-exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 -m devmonitor "$@"
+# Interpreter: $DEVMONITOR_PYTHON, else `python = "…"` in the config, else python3.
+src="$0"
+while [ -L "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+done
+here="$(cd -P "$(dirname "$src")/.." && pwd)"
+py="${DEVMONITOR_PYTHON:-}"
+if [ -z "$py" ]; then
+  conf="${DEVMONITOR_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/devmonitor/config.toml}"
+  [ -f "$conf" ] && py="$(sed -n 's/^python *= *"\(.*\)" *$/\1/p' "$conf" | head -1)"
+fi
+exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" "${py:-python3}" -m devmonitor "$@"

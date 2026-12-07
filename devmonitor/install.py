@@ -43,6 +43,16 @@ def default_settings() -> Path:
     return Path.home() / ".claude" / "settings.json"
 
 
+def python_cmd() -> str:
+    """The configured interpreter, quoted for a hook command ("python3" by default)."""
+    import shlex
+
+    from devmonitor import config
+
+    py = config.load().python
+    return py if py == "python3" else shlex.quote(py)
+
+
 def hook_command(executable: Path | None = None) -> str:
     """The command written into settings: python3 -S straight on the hook entry.
 
@@ -53,13 +63,13 @@ def hook_command(executable: Path | None = None) -> str:
         return f"{executable} hook"
     import shlex
 
-    return f"python3 -S {shlex.quote(str(HOOK_ENTRY))}"
+    return f"{python_cmd()} -S {shlex.quote(str(HOOK_ENTRY))}"
 
 
 def inbox_command() -> str:
     import shlex
 
-    return f"python3 -S {shlex.quote(str(INBOX_ENTRY))}"
+    return f"{python_cmd()} -S {shlex.quote(str(INBOX_ENTRY))}"
 
 
 def _inbox_hook() -> dict:

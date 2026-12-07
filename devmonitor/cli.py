@@ -249,6 +249,21 @@ def set_config_keys(path: Path, values: dict) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
+INSTALL_URL = "https://raw.githubusercontent.com/benouarets-dev/devmonitor/main/install.sh"
+
+
+def _lan_ip() -> str:
+    """This machine's address on the network the default route uses (no packet is sent)."""
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try:
+            s.connect(("10.255.255.255", 1))
+            return s.getsockname()[0]
+        except OSError:
+            return socket.gethostname()
+
+
 def cmd_remote(cfg, args) -> int:
     from devmonitor import remote
 
@@ -266,8 +281,7 @@ def cmd_remote(cfg, args) -> int:
         set_config_keys(conf, values)
         print(f"{conf}: receiver on {args.bind or cfg.receive_bind}:{args.port}")
         print("restart the engine: " + __import__("devmonitor.install", fromlist=["x"]).restart_hint())
-        print("then on each remote machine: devmonitor remote push http://<this-machine>:%d" % args.port)
-        print("and paste the token from `devmonitor remote token` when asked")
+        print("then `devmonitor remote invite` prints the install line for the other machines")
         return 0
     if args.action == "push":
         if not args.url or not args.url.startswith(("http://", "https://")):
@@ -287,6 +301,27 @@ def cmd_remote(cfg, args) -> int:
         print("test push: " + ("ok" if ok else f"failed ({p.last_error})"))
         print("restart the engine so it pushes continuously (devmonitor install service --enable)")
         return 0 if ok else 1
+    if args.action == "configure":
+        values = {}
+        if args.python:
+            values["python"] = args.python
+        if args.host:
+            values["host"] = store.safe_name(args.host).replace("--", "-")[:64]
+        if args.project_root:
+            values["project_roots"] = [str(Path(p).expanduser()) for p in args.project_root]
+        if args.agent_adapters:
+            values["agent_adapters"] = [] if args.agent_adapters == "none" else args.agent_adapters.split(",")
+        set_config_keys(conf, values)
+        print(f"{conf}: " + ", ".join(f"{k} = {v}" for k, v in values.items()))
+        return 0
+    if args.action == "invite":
+        token = remote.ensure_token(cfg.token_file)
+        if not cfg.receive_port:
+            raise SystemExit("this machine does not receive yet: devmonitor remote receive")
+        ip = args.url or _lan_ip()
+        print("# run on the other machine (the token is a secret: share it only with your own machines)")
+        print(f"curl -fsSL {INSTALL_URL} | bash -s -- --hub {ip}:{cfg.receive_port} --token {token}")
+        return 0
     if args.action == "off":
         set_config_keys(conf, {"push_url": "", "receive_port": 0})
         print(f"{conf}: push and receive switched off; restart the engine")
@@ -353,13 +388,16 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--remove", action="store_true", help="remove the task with this title")
     t.add_argument("--clear", action="store_true", help="remove all tasks of this owner")
 
-    rm = sub.add_parser("remote", help="sessions from other machines: token, receive, push, off, status")
-    rm.add_argument("action", choices=("token", "receive", "push", "off", "status"))
-    rm.add_argument("url", nargs="?", help="push: the dashboard machine's receiver URL")
+    rm = sub.add_parser("remote", help="sessions from other machines: token, receive, push, invite, configure, off, status")
+    rm.add_argument("action", choices=("token", "receive", "push", "invite", "configure", "off", "status"))
+    rm.add_argument("url", nargs="?", help="push: the receiver URL; invite: address to put in the line")
     rm.add_argument("--port", type=int, default=8791, help="receive: port (default 8791)")
     rm.add_argument("--bind", help="receive: address to bind (default 0.0.0.0, private clients only)")
-    rm.add_argument("--host", help="push: name for this machine (default: hostname)")
+    rm.add_argument("--host", help="push/configure: name for this machine (default: hostname)")
     rm.add_argument("--new", action="store_true", help="token: replace the token")
+    rm.add_argument("--python", help="configure: interpreter for hooks and the wrapper")
+    rm.add_argument("--project-root", action="append", help="configure: folder with git repos (repeatable)")
+    rm.add_argument("--agent-adapters", help="configure: comma list of agents, or none")
 
     ms = sub.add_parser("msg", help="messages between sessions on any machine: send, peers, inbox")
     ms.add_argument("action", choices=("send", "peers", "inbox"))

@@ -45,6 +45,7 @@ class Config:
         remote_stale_after: float = 180.0,
         process_agents: bool = True,
         agent_adapters: list | None = None,
+        python: str = "python3",
     ):
         # Folder the dashboard reads (opngw-dashboard/data/tasks.d).
         self.tasks_dir = tasks_dir
@@ -89,6 +90,9 @@ class Config:
         # Agents whose adapters the hook sync installs into every project (None: every
         # agent installed on this machine, see adapters.installed_agents).
         self.agent_adapters = agent_adapters
+        # Interpreter for hooks, adapters and the wrapper (Python 3.11+; on macOS usually
+        # Homebrew's, since /usr/bin/python3 is older). Set by install.sh.
+        self.python = python
 
     @property
     def sessions_dir(self) -> Path:
@@ -150,6 +154,8 @@ def load() -> Config:
             cfg.receive_bind = str(data["receive_bind"])
         if "receive_allow" in data:
             cfg.receive_allow = [str(n) for n in data["receive_allow"]]
+        if "python" in data:
+            cfg.python = str(data["python"]) or "python3"
         if "agent_adapters" in data:
             cfg.agent_adapters = [str(a) for a in data["agent_adapters"]]
         if "process_agents" in data:

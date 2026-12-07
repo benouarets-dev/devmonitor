@@ -217,7 +217,9 @@ def run(cfg, agent: str, raw: str) -> str | None:
 # ---------------------------------------------------------------- install
 
 def command(agent: str) -> str:
-    return f"python3 -S {shlex.quote(str(ADAPTER_ENTRY))} {agent}"
+    from devmonitor.install import python_cmd
+
+    return f"{python_cmd()} -S {shlex.quote(str(ADAPTER_ENTRY))} {agent}"
 
 
 def _claude_style(agent: str, events: list[str], timeout, async_ok: bool) -> dict:
