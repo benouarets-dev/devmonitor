@@ -64,8 +64,8 @@ claude_sessions_dir = "~/.claude/sessions"
 registry_sessions = true   # also show live sessions without hooks
 ```
 
-The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR` and
-`DEVMONITOR_CONFIG` and `DEVMONITOR_CLAUDE_SESSIONS` override the config file.
+The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR`, `DEVMONITOR_CONFIG` and
+`DEVMONITOR_CLAUDE_SESSIONS` override the config file.
 
 ## Development
 
