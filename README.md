@@ -324,8 +324,11 @@ engine needs a restart after config changes: `systemctl --user restart devmonito
 - **macOS: push fails with "No route to host" (errno 65) under launchd, but works from
   the Terminal.** Local Network privacy blocks background processes that are no app. The
   launchd service therefore runs the engine through `DevmonitorEngine.app`
-  (`~/Library/Application Support/devmonitor/`, holding a copy of the Go binary, ad-hoc
-  signed, with `NSLocalNetworkUsageDescription`). Allow "devmonitor" when macOS asks, or
+  (`~/Library/Application Support/devmonitor/`, ad-hoc signed, with
+  `NSLocalNetworkUsageDescription`). Its executable is a copy of the binary used only as a
+  launcher: `devmonitor spawn <binary> run` starts the installed binary as its child, so the
+  app stays the responsible process. Updates leave the signed app alone (it is rebuilt only
+  when its launcher protocol changes), so the approval survives them. Allow "devmonitor" when macOS asks, or
   in System Settings > Privacy & Security > Local Network, then run
   `devmonitor install service --enable` again. The install reports a blocked push, and a
   blocked engine retries every 5 min instead of every 10 s. Needs `codesign` (command

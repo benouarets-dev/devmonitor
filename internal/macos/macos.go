@@ -67,7 +67,8 @@ func AppDir(home string) string {
 	return filepath.Join(home, "Library", "Application Support", "devmonitor", AppName)
 }
 
-// ExecutablePath is the bundle's executable (the copy of the devmonitor binary).
+// ExecutablePath is the bundle's executable: a copy of the devmonitor binary, used only as
+// a stable launcher ("spawn") for the installed binary.
 func ExecutablePath(app string) string {
 	return filepath.Join(app, "Contents", "MacOS", Executable)
 }
@@ -77,19 +78,19 @@ func StampFile(app string) string {
 	return filepath.Join(filepath.Dir(app), filepath.Base(app)+".stamp")
 }
 
-// Stamp is the sha256 of the binary, Info.plist and the bundle id: a new stamp means a
-// rebuild (and possibly a new Local Network prompt).
+// LauncherVersion names the launcher protocol of the bundle's executable: it runs
+// "<exe> spawn <binary> run". Raise it only when that protocol changes, because every
+// rebuild of the bundle costs a new Local Network approval on the Mac.
+const LauncherVersion = "1"
+
+// Stamp identifies a bundle build: launcher protocol, Info.plist and bundle id. It does not
+// depend on the binary, so updates keep the signed app and its Local Network approval.
 func Stamp(binary string) (string, error) {
-	f, err := os.Open(binary)
-	if err != nil {
+	if _, err := os.Stat(binary); err != nil {
 		return "", err
 	}
-	defer f.Close()
 	h := sha256.New()
-	if _, err := io.Copy(h, f); err != nil {
-		return "", err
-	}
-	h.Write([]byte(InfoPlist + BundleID))
+	h.Write([]byte("launcher " + LauncherVersion + "\n" + InfoPlist + BundleID))
 	return hex.EncodeToString(h.Sum(nil)), nil
 }
 

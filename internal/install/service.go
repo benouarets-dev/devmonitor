@@ -140,7 +140,9 @@ func InstallService(o ServiceOptions) (string, error) {
 	app := macos.AppDir(o.Home)
 	argv := []string{o.Binary, "run"}
 	if exe, err := macos.BuildApp(app, o.Binary, true); err == nil {
-		argv = []string{exe, "run"}
+		// The app stays the responsible process (Local Network) and starts the current
+		// binary as its child, so updates never touch the signed app.
+		argv = []string{exe, "spawn", o.Binary, "run"}
 		lines = append(lines, fmt.Sprintf("engine app: %s (Local Network: \"devmonitor\")", app))
 	} else {
 		lines = append(lines, fmt.Sprintf("WARNING: no engine app (%v). The engine runs without it, and macOS "+

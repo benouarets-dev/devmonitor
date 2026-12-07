@@ -229,8 +229,9 @@ the Go binary removes its hooks, adapters and service, then the Python checkout 
 ## Check and troubleshoot
 
 - **macOS, push "No route to host" (errno 65) only under launchd:** Local Network
-  privacy. `devmonitor install service --enable` builds `DevmonitorEngine.app` (a copy of the Go binary,
-  signed, with NSLocalNetworkUsageDescription) and runs the engine through it; allow
+  privacy. `devmonitor install service --enable` builds `DevmonitorEngine.app` (signed, with
+  NSLocalNetworkUsageDescription; its executable only launches the installed binary as a
+  child via `devmonitor spawn`, so updates keep the app and its approval) and runs the engine through it; allow
   "devmonitor" in System Settings > Privacy & Security > Local Network and run the install
   again. It reports whether the first push got through.
 

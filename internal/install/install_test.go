@@ -338,7 +338,7 @@ func TestServiceFiles(t *testing.T) {
 		t.Fatal(string(unit))
 	}
 
-	// macOS variant: the app's copy of the binary runs the engine.
+	// macOS variant: the app's copy of the binary spawns the installed binary.
 	bin := filepath.Join(home, "devmonitor")
 	os.WriteFile(bin, []byte("bin"), 0o755)
 	origSign := macos.Codesign
@@ -349,7 +349,7 @@ func TestServiceFiles(t *testing.T) {
 		t.Fatalf("%q %v", out, err)
 	}
 	b, _ := os.ReadFile(ServicePath(home, true))
-	if got := plistArgs(t, string(b)); !reflect.DeepEqual(got, []string{macos.ExecutablePath(macos.AppDir(home)), "run"}) {
+	if got := plistArgs(t, string(b)); !reflect.DeepEqual(got, []string{macos.ExecutablePath(macos.AppDir(home)), "spawn", bin, "run"}) {
 		t.Fatalf("%v", got)
 	}
 }

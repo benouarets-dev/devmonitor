@@ -60,6 +60,8 @@ func run(argv []string, startedMs int64) int {
 	case "hook":
 		// Hooks never fail and print nothing.
 		return hook.Run(os.Stdin, startedMs)
+	case "spawn":
+		return cmdSpawn(argv[1:])
 	case "version", "--version":
 		fmt.Println("devmonitor", version)
 		return 0

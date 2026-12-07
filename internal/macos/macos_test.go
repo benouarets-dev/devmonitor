@@ -78,14 +78,15 @@ func TestEngineAppBundle(t *testing.T) {
 	if len(calls) != 2 || calls[1][0] != "--verify" {
 		t.Fatalf("%v", calls)
 	}
-	// A new binary changes the stamp: copy and sign again.
+	// A new binary keeps the signed app (and its Local Network approval): the app only
+	// launches the installed binary, so it is verified, never copied or signed again.
 	os.WriteFile(bin, []byte("binary v2"), 0o755)
 	BuildApp(app, bin, true)
-	if len(calls) != 3 || calls[2][0] != "--force" {
+	if len(calls) != 3 || calls[2][0] != "--verify" {
 		t.Fatalf("%v", calls)
 	}
-	if b, _ := os.ReadFile(exe); string(b) != "binary v2" {
-		t.Fatal("binary not refreshed")
+	if b, _ := os.ReadFile(exe); string(b) != "binary v1" {
+		t.Fatal("app launcher replaced by an update")
 	}
 	if st, _ := os.Stat(exe); st.Mode()&0o111 == 0 {
 		t.Fatal("not executable")
