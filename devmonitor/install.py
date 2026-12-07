@@ -194,7 +194,7 @@ def sync_signature(roots: list[Path]) -> tuple:
     return tuple(parts)
 
 
-def sync_hooks(roots: list[Path], command: str | None = None) -> list[str]:
+def sync_hooks(roots: list[Path], command: str | None = None, agent_adapters: list | None = None) -> list[str]:
     """Installs per-project hooks wherever they are missing or outdated."""
     command = command or hook_command()
     done = []
@@ -205,12 +205,23 @@ def sync_hooks(roots: list[Path], command: str | None = None) -> list[str]:
         install_hooks(project_settings(project), command)
         ensure_ignored(project)
         done.append(str(project))
+    agents = list(agent_adapters if agent_adapters is not None else [])
+    if agents:
+        from devmonitor import adapters
+
+        for project in project_dirs(roots):
+            for agent in agents:
+                try:
+                    note = adapters.install(project, agent)
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    continue
+                if note and not note.startswith("skipped"):
+                    done.append(f"{project} ({agent})")
     return done
 
 
-def ensure_ignored(project: Path) -> str | None:
-    """Adds settings.local.json to .git/info/exclude unless git already ignores it."""
-    rel = ".claude/settings.local.json"
+def ensure_ignored(project: Path, rel: str = ".claude/settings.local.json") -> str | None:
+    """Adds rel to .git/info/exclude unless git already ignores it."""
     if not (project / ".git").exists():
         return None
     ignored = subprocess.run(["git", "-C", str(project), "check-ignore", "-q", rel]).returncode == 0

@@ -234,7 +234,10 @@ def run(cfg: Config, once: bool = False) -> int:
 
                 sig = sync_signature(cfg.project_roots)
                 if sig != sync_sig:  # git only runs when repos, worktrees or settings changed
-                    new = sync_hooks(cfg.project_roots)
+                    from devmonitor.adapters import installed_agents
+
+                    agents = cfg.agent_adapters if cfg.agent_adapters is not None else installed_agents()
+                    new = sync_hooks(cfg.project_roots, agent_adapters=agents)
                     if new:
                         print(f"hooks installed in: {', '.join(new)}", flush=True)
                         synced = (synced + new)[-20:]

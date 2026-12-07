@@ -166,10 +166,45 @@ def cmd_sync(cfg, args) -> int:
     return 0
 
 
+def _agent_projects(args) -> list[Path]:
+    from devmonitor import install
+
+    projects = [Path(p).expanduser().resolve() for p in args.project or []]
+    if args.all_projects:
+        projects += install.project_dirs([Path(args.all_projects).expanduser()])
+    if not projects:
+        raise SystemExit("name the projects: --project <dir> (repeatable) or --all-projects [root]")
+    return projects
+
+
+def _agent_install(args, remove: bool) -> int:
+    from devmonitor import adapters
+
+    agents = list(adapters.ADAPTERS) if args.agent == "all" else [args.agent]
+    if "hermes" in agents:
+        agents.remove("hermes")
+        if not remove:
+            print("Hermes has only a global config; add this yourself:\n" + adapters.hermes_snippet())
+        if args.agent == "hermes":
+            return 0
+    for project in _agent_projects(args):
+        for agent in agents:
+            note = adapters.uninstall(project, agent) if remove else adapters.install(project, agent, args.dry_run)
+            if note:
+                print(note)
+    if not remove and "codex" in agents:
+        print("Codex: trust the new hooks once with /hooks in each project.")
+    if not remove and "pi" in agents:
+        print("Pi: trust each project once so it loads .pi/extensions/.")
+    return 0
+
+
 def cmd_install(cfg, args) -> int:
     from devmonitor import install
 
     what = args.what
+    if what == "agent":
+        return _agent_install(args, remove=False)
     if what in ("hooks", "all"):
         for settings, project in _settings_targets(args):
             print(install.install_hooks(settings, install.hook_command(), dry_run=args.dry_run))
@@ -186,6 +221,8 @@ def cmd_uninstall(cfg, args) -> int:
     from devmonitor import install
 
     what = args.what
+    if what == "agent":
+        return _agent_install(args, remove=True)
     if what in ("hooks", "all"):
         for settings, _ in _settings_targets(args):
             if settings.exists():
@@ -336,7 +373,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name, fn_help in (("install", "install into Claude Code"), ("uninstall", "remove from Claude Code")):
         i = sub.add_parser(name, help=fn_help)
-        i.add_argument("what", choices=("hooks", "skill", "service", "all"))
+        i.add_argument("what", choices=("hooks", "skill", "service", "agent", "all"))
+        i.add_argument("agent", nargs="?", default="all",
+                       choices=("codex", "gemini", "droid", "kiro", "antigravity", "pi", "hermes", "all"),
+                       help="agent: which coding agent's adapter (default all)")
         i.add_argument("--project", action="append", metavar="DIR",
                        help="hooks into DIR/.claude/settings.local.json (repeatable)")
         i.add_argument("--all-projects", nargs="?", const=str(Path.home() / "Projects"), metavar="ROOT",

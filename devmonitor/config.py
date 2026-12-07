@@ -44,6 +44,7 @@ class Config:
         receive_allow: list | None = None,
         remote_stale_after: float = 180.0,
         process_agents: bool = True,
+        agent_adapters: list | None = None,
     ):
         # Folder the dashboard reads (opngw-dashboard/data/tasks.d).
         self.tasks_dir = tasks_dir
@@ -85,6 +86,9 @@ class Config:
         self.remote_stale_after = remote_stale_after
         # Show other coding agents (Codex, Pi, Hermes, …) found by process scan.
         self.process_agents = process_agents
+        # Agents whose adapters the hook sync installs into every project (None: every
+        # agent installed on this machine, see adapters.installed_agents).
+        self.agent_adapters = agent_adapters
 
     @property
     def sessions_dir(self) -> Path:
@@ -146,6 +150,8 @@ def load() -> Config:
             cfg.receive_bind = str(data["receive_bind"])
         if "receive_allow" in data:
             cfg.receive_allow = [str(n) for n in data["receive_allow"]]
+        if "agent_adapters" in data:
+            cfg.agent_adapters = [str(a) for a in data["agent_adapters"]]
         if "process_agents" in data:
             cfg.process_agents = bool(data["process_agents"])
         if "remote_stale_after_min" in data:

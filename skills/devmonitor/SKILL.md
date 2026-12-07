@@ -177,7 +177,13 @@ only write `remote-<its host>--*` files. `devmonitor remote off` switches both s
 ## Other coding agents
 
 - Running agents without an adapter appear by process scan (`source: process`).
-- Adapters live in `adapters/<agent>/` and send the neutral event format of
+- Adapters (`adapters/README.md`): `devmonitor install agent <codex|gemini|droid|kiro|antigravity|pi|hermes|all>
+  --project DIR | --all-projects`. The engine's sync installs them for every agent found
+  on the machine (`agent_adapters` in the config overrides). Codex needs `/hooks` trust,
+  Pi a trusted project, Hermes the printed snippet in `~/.hermes/config.yaml`.
+- Messages reach Codex and Factory Droid sessions at their next Stop; other agents read
+  them with `devmonitor msg inbox --session <agent>-<id>`.
+- Adapters send the neutral event format of
   `devmonitor/agents.py` to `devmonitor event` (JSON or JSON lines on stdin). Keys:
   agent, session_id, event (session_start, prompt, tool_start, tool_end, tool_error,
   waiting, turn_end, session_end, subagent_start, subagent_end), cwd, name, prompt,
@@ -222,7 +228,7 @@ Works like cross-session messages on one host, but across machines:
   env var `DEVMONITOR_TASKS_DIR`. Other keys are `interval`, `quiet_after_min`,
   `stale_after_h`, `keep_ended_min`, `keep_agents_min`, `prefix`, `project_roots`,
   `sync_interval`, `host`, `push_url`, `token_file`, `receive_port`, `receive_bind`,
-  `receive_allow`, `remote_stale_after_min` and `process_agents`.
+  `receive_allow`, `remote_stale_after_min`, `process_agents` and `agent_adapters`.
 
 ## Report a task by hand
 

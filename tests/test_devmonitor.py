@@ -641,7 +641,7 @@ class MailTests(TempCase):
             self._register(mac, "worker", "mac-sid")
             mac.tasks_dir.mkdir(parents=True)
             store.write_json(mac.tasks_dir / "claude-p-12345678.json",
-                             {"owner": "worker", "session_name": "worker", "generator": "devmonitor", "tasks": []})
+                             {"owner": "worker", "session_name": "worker", "session_id": "mac-sid", "generator": "devmonitor", "tasks": []})
             self.assertTrue(remote.Pusher(mac).maybe_push(0.0))
             # mac -> hub session
             self.assertEqual(mail.send(mac, "opngw-ceo@ws", "status?", sender="worker@mac"), "delivered")
@@ -731,6 +731,80 @@ class AgentTests(TempCase):
             self.assertEqual(list(self.cfg.tasks_dir.glob("claude-*.json")), [])
         finally:
             engine._proc_cache.update(at=0.0, procs=[])
+
+
+class AdapterTests(TempCase):
+    def test_codex_hooks_and_stop_delivery(self):
+        from devmonitor import adapters, mail
+
+        rollout = Path(self.tmp.name) / "rollout.jsonl"
+        rollout.write_text("\n".join(json.dumps(x) for x in (
+            {"type": "turn_context", "payload": {"model": "gpt-5.5"}},
+            {"type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {
+                "input_tokens": 100, "cached_input_tokens": 40, "output_tokens": 7}}}},
+        )) + "\n")
+        base = {"session_id": "th-9", "cwd": str(REPO), "transcript_path": str(rollout), "model": "gpt-5.5"}
+        adapters.run(self.cfg, "codex", json.dumps({**base, "hook_event_name": "SessionStart"}))
+        adapters.run(self.cfg, "codex", json.dumps({**base, "hook_event_name": "UserPromptSubmit",
+                                                     "prompt": "Add tests"}))
+        adapters.run(self.cfg, "codex", json.dumps({**base, "hook_event_name": "PreToolUse", "tool_name": "Bash",
+                                                     "tool_use_id": "t1", "tool_input": {"command": "rm -rf /x"}}))
+        adapters.run(self.cfg, "codex", json.dumps({**base, "hook_event_name": "PostToolUse", "tool_name": "Bash",
+                                                     "tool_use_id": "t1", "tool_response": "secret output"}))
+        self.assertIn("codex-th-9", mail.live_sessions(self.cfg))
+        mail.send(self.cfg, "codex-th-9", "please rebase", sender="opngw-ceo@x")
+        out = adapters.run(self.cfg, "codex", json.dumps({**base, "hook_event_name": "Stop"}))
+        self.assertEqual(json.loads(out)["decision"], "block")
+        self.assertIn("NOT your user", json.loads(out)["reason"])
+        path = next(self.cfg.tasks_dir.glob("claude-*.json"))
+        text = path.read_text()
+        data = json.loads(text)
+        self.assertEqual((data["agent"], data["tasks"][0]["title"]), ("codex", "Add tests"))
+        self.assertEqual(data["usage"]["models"][0], {"model": "gpt-5.5", "input_tokens": 60, "output_tokens": 7,
+                                                      "cache_read_tokens": 40, "cache_creation_tokens": 0})
+        self.assertNotIn("rm -rf", text)
+        self.assertNotIn("secret output", text)
+
+    def test_other_payload_shapes(self):
+        from devmonitor import adapters
+
+        c = adapters.convert
+        self.assertEqual(c("gemini", {"hook_event_name": "Notification", "notification_type": "ToolPermission",
+                                      "session_id": "g"})[0]["event"], "waiting")
+        self.assertEqual(c("gemini", {"hook_event_name": "AfterTool", "session_id": "g", "tool_name": "x",
+                                      "tool_response": {"error": "boom"}})[0]["event"], "tool_error")
+        ag = c("antigravity", {"hookEventName": "PreInvocation", "conversationId": "c1",
+                               "workspacePaths": ["/w"], "lastUserInput": "Do it"})[0]
+        self.assertEqual((ag["event"], ag["cwd"], ag["prompt"]), ("prompt", "/w", "Do it"))
+        he = c("hermes", {"hook_event_name": "pre_llm_call", "session_id": None,
+                          "extra": {"session_id": "h1", "user_message": "Hi"}})[0]
+        self.assertEqual((he["session_id"], he["event"]), ("h1", "prompt"))
+        self.assertEqual(c("codex-notify", {"type": "agent-turn-complete", "thread-id": "t"})[0]["event"], "turn_end")
+        self.assertEqual(c("codex", {"hook_event_name": "PreCompact", "session_id": "x"}), [])
+
+    def test_project_install_is_excluded_and_reversible(self):
+        from devmonitor import adapters
+
+        proj = Path(self.tmp.name) / "proj"
+        subprocess.run(["git", "init", "-q", str(proj)], check=True)
+        (proj / ".gemini").mkdir()
+        (proj / ".gemini" / "settings.json").write_text(json.dumps({"theme": "x", "hooks": {"BeforeTool": [
+            {"hooks": [{"type": "command", "command": "mine"}]}]}}))
+        for agent in ("codex", "gemini", "droid", "kiro", "antigravity", "pi"):
+            self.assertIn(agent, adapters.install(proj, agent))
+            self.assertIsNone(adapters.install(proj, agent))  # idempotent
+        status = subprocess.run(["git", "-C", str(proj), "status", "--porcelain"], capture_output=True,
+                                text=True).stdout
+        self.assertEqual(status, "")  # all excluded, nothing shows up for commits
+        gem = json.loads((proj / ".gemini" / "settings.json").read_text())
+        self.assertEqual(len(gem["hooks"]["BeforeTool"]), 2)
+        self.assertIn(str(REPO / "bin" / "devmonitor"), (proj / ".pi/extensions/devmonitor.ts").read_text())
+        for agent in ("codex", "gemini", "droid", "kiro", "antigravity", "pi"):
+            adapters.uninstall(proj, agent)
+        gem = json.loads((proj / ".gemini" / "settings.json").read_text())
+        self.assertEqual(gem, {"theme": "x", "hooks": {"BeforeTool": [{"hooks": [{"type": "command",
+                                                                                   "command": "mine"}]}]}})
+        self.assertFalse((proj / ".codex" / "hooks.json").exists())
 
 
 if __name__ == "__main__":

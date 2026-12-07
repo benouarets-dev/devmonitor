@@ -76,11 +76,25 @@ def check_message(msg: object) -> dict:
 
 # ---------------------------------------------------------------- local sessions
 
+def address_name(session: dict) -> str:
+    """The name other sessions use: the session name, else <agent>-<id8>."""
+    if session.get("name"):
+        return str(session["name"])
+    agent = session.get("agent") or "claude"
+    sid = str(session["session_id"])
+    return f"{agent}-{sid[len(agent) + 1:][:8]}" if sid.startswith(agent + "-") else f"{agent}-{sid[:8]}"
+
+
 def live_sessions(cfg: Config) -> dict[str, dict]:
-    """Live sessions on this machine by name (Claude Code registry)."""
+    """Live sessions on this machine by name: Claude Code's registry, then other agents
+    that report through adapters."""
     from devmonitor import registry
 
     out: dict[str, dict] = {}
+    for s in store.list_sessions(cfg):
+        if s.get("agent") and s.get("phase") != "ended":
+            out[address_name(s)] = {"sessionId": s["session_id"], "name": address_name(s),
+                                    "status": s.get("phase"), "cwd": s.get("cwd"), "agent": s["agent"]}
     for sid, entry in registry.load(cfg.claude_sessions_dir).items():
         name = entry.get("name")
         if name and (name not in out or (entry.get("updatedAt") or 0) > (out[name].get("updatedAt") or 0)):
@@ -203,8 +217,9 @@ def remote_names(cfg: Config, host: str) -> set[str]:
     names = set()
     for p in cfg.tasks_dir.glob(f"{REMOTE_PREFIX}{host}--*.json") if cfg.tasks_dir.is_dir() else []:
         data = store.read_json(p)
-        if isinstance(data, dict) and data.get("session_name"):
-            names.add(str(data["session_name"]))
+        if isinstance(data, dict) and data.get("session_id"):
+            names.add(address_name({"name": data.get("session_name"), "agent": data.get("agent"),
+                                    "session_id": data["session_id"]}))
     return names
 
 
@@ -228,9 +243,11 @@ def peers(cfg: Config) -> list[dict]:
 
     for p in sorted(cfg.tasks_dir.glob(f"{REMOTE_PREFIX}*--*.json")) if cfg.tasks_dir.is_dir() else []:
         data = store.read_json(p)
-        if isinstance(data, dict) and data.get("session_name") and data.get("source") != "ended":
+        if isinstance(data, dict) and data.get("session_id") and data.get("source") != "process":
             task = (data.get("tasks") or [{}])[0]
-            out.append({"address": f"{data['session_name']}@{host_of(p.name)}",
+            name = address_name({"name": data.get("session_name"), "agent": data.get("agent"),
+                                 "session_id": data["session_id"]})
+            out.append({"address": f"{name}@{host_of(p.name)}",
                         "status": task.get("state"), "cwd": data.get("project_dir")})
     return out
 
