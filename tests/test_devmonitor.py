@@ -106,6 +106,19 @@ class EventTests(unittest.TestCase):
         # Finished agents drop out after keep_agents.
         self.assertEqual(len(render_session(cfg, s, T0 + timedelta(hours=3))["tasks"]), 1)
 
+    def test_prompt_titles(self):
+        from devmonitor.events import prompt_title
+        cross = ('<cross-session-message from="uds:/run/x.sock" from-name="devmonitor" from-mode="bypass">\n'
+                 "devmonitor is live: hooks are in.\nmore</cross-session-message>")
+        self.assertEqual(prompt_title(cross), "Message from devmonitor: devmonitor is live: hooks are in.")
+        cmd = ("<command-name>/rename</command-name>\n<command-message>rename</command-message>\n"
+               "<command-args>devmonitor</command-args>")
+        self.assertEqual(prompt_title(cmd), "/rename devmonitor")
+        self.assertEqual(prompt_title("<system-reminder>ctx\nlines</system-reminder>\n\nFix the <b>build</b>"),
+                         "Fix the build")
+        self.assertEqual(prompt_title("x" * 300)[-1], "…")
+        self.assertEqual(len(prompt_title("x" * 300)), 120)
+
     def test_describe_tool(self):
         self.assertEqual(describe_tool("mcp__github__create_pr", {}), "github: create_pr")
         self.assertEqual(describe_tool("Edit", {"file_path": "/a/b/c.py"}, "/a"), "Edit b/c.py")

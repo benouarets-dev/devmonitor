@@ -59,7 +59,10 @@ def owner(session: dict) -> str:
 def session_task(cfg: Config, session: dict, now: datetime) -> dict:
     project = session.get("project") or "session"
     phase = session.get("phase") or "idle"
-    title = session.get("prompt") or f"Claude session in {project}"
+    from devmonitor.events import prompt_title
+
+    # Cleaned again here so titles stored before a cleaner fix get repaired too.
+    title = prompt_title(session.get("prompt")) or f"Claude session in {project}"
     task: dict = {"title": title, "kind": "session", "phase": phase, "updated_at": session.get("last_event")}
     quiet = age_seconds(session.get("last_event"), now) or 0
 

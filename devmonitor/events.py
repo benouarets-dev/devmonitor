@@ -30,6 +30,42 @@ def first_line(text: Any, limit: int = 120) -> str:
     return ""
 
 
+# Blocks that are context for the model, not what the user asked: dropped with their content.
+_DROP_BLOCKS = re.compile(
+    r"<(system-reminder|local-command-stdout|local-command-stderr|command-message)\b[^>]*>.*?</\1>",
+    re.S,
+)
+_TAG = re.compile(r"</?[A-Za-z][\w:-]*(?:\s[^<>]*)?/?>")
+_CROSS = re.compile(r"<cross-session-message\b([^>]*)>(.*?)(?:</cross-session-message>|$)", re.S)
+_ATTR = re.compile(r'([\w-]+)="([^"]*)"')
+_CMD_NAME = re.compile(r"<command-name>(.*?)</command-name>", re.S)
+_CMD_ARGS = re.compile(r"<command-args>(.*?)</command-args>", re.S)
+
+
+def prompt_title(prompt: Any, limit: int = 120) -> str:
+    """A clean one-line title from a UserPromptSubmit prompt.
+
+    Slash commands become "/cmd args", cross-session messages
+    "Message from <name>: <first line>", wrapper tags are stripped and
+    system reminders dropped.
+    """
+    text = str(prompt or "")
+    cmd = _CMD_NAME.search(text)
+    if cmd:
+        name = cmd.group(1).strip()
+        if not name.startswith("/"):
+            name = "/" + name
+        args = _CMD_ARGS.search(text)
+        return short(f"{name} {first_line(args.group(1)) if args else ''}".strip(), limit)
+    cross = _CROSS.search(text)
+    if cross:
+        attrs = dict(_ATTR.findall(cross.group(1)))
+        sender = attrs.get("from-name") or attrs.get("from") or "another session"
+        body = first_line(_TAG.sub("", _DROP_BLOCKS.sub("", cross.group(2))), limit)
+        return short(f"Message from {sender}: {body}" if body else f"Message from {sender}", limit)
+    return first_line(_TAG.sub("", _DROP_BLOCKS.sub("", text)), limit)
+
+
 def project_root(cwd: str) -> Path:
     """Nearest parent with a .git entry, else cwd itself."""
     p = Path(cwd)
@@ -183,7 +219,7 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
         session["ended"] = None
         session["source"] = event.get("source")
     elif name == "UserPromptSubmit":
-        prompt = first_line(event.get("prompt"))
+        prompt = prompt_title(event.get("prompt"))
         if prompt:
             session["prompt"] = prompt
         session["phase"] = "working"
