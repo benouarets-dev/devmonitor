@@ -53,39 +53,50 @@ Keep these fields stable. The dashboard groups by them.
 
 ## Set it up as a hook
 
-Do these steps in order. Ask the user before step 3, because it edits their global Claude Code settings.
+The user wants the hooks **per project folder, never global**. Do not use `--global`
+unless the user asks for it in so many words.
 
 1. Run the gate: `~/Projects/devmonitor/scripts/check.sh`. It must print `check: ok`.
-2. Preview the hooks: `~/Projects/devmonitor/bin/devmonitor install hooks --dry-run`.
-3. Install the hooks: `~/Projects/devmonitor/bin/devmonitor install hooks`.
-   - This edits `~/.claude/settings.json`. Pass `--settings <path>` to edit a project's
-     `.claude/settings.json` instead.
+2. Preview the hooks: `~/Projects/devmonitor/bin/devmonitor install hooks --project <dir> --dry-run`.
+3. Install the hooks per project:
+   `~/Projects/devmonitor/bin/devmonitor install hooks --project <dir>` (repeatable), or
+   `--all-projects` for every git repo directly under `~/Projects`.
+   - This writes `<dir>/.claude/settings.local.json`, which Claude Code loads for sessions
+     started in that folder and which is never committed. If git does not already ignore
+     the file, devmonitor adds it to `.git/info/exclude`.
+   - Do not use the committed `.claude/settings.json`: it would put a machine-specific
+     path into a public repo.
+   - The install refuses to run without a target.
    - It adds one entry per event (SessionStart, UserPromptSubmit, Pre/PostToolUse,
      PostToolUseFailure, PermissionRequest, Notification, Stop, StopFailure,
      SubagentStart/Stop, SessionEnd).
    - Hooks that belong to other tools stay as they are. Running it again replaces the
      old devmonitor entries instead of adding duplicates.
-   - It saves a backup as `settings.json.devmonitor-bak`.
+   - If a settings file already existed, it saves a backup as `<file>.devmonitor-bak`.
+   - After you add a new repo under `~/Projects`, run `--all-projects` again.
 4. Install the engine as a systemd user service:
    `~/Projects/devmonitor/bin/devmonitor install service --enable`.
    For a single foreground run, use `devmonitor run` instead.
-5. Optionally link this skill globally: `devmonitor install skill`. This creates the
-   symlink `~/.claude/skills/devmonitor`.
+5. Optionally link this skill: `devmonitor install skill`. This creates the global
+   symlink `~/.claude/skills/devmonitor`, so ask the user first.
 6. Verify the setup:
    - Run `devmonitor status`. The engine should show as running, and the current
      session should appear after its next event.
    - Open the dashboard's Tasks page (dashboard on :8790).
 
-Hooks take effect in sessions that start after the install. A running session may need
-`/hooks` or a restart.
+Hooks take effect in sessions that start in that folder after the install. A session only
+loads the settings of the folder it was started in, not of the folders it edits. A running
+session may need `/hooks` or a restart.
 
 ## Check and troubleshoot
 
 - Run `devmonitor status`. It shows the engine pid, its last tick and every session with
   phase, idle minutes and current activity. Add `--json` for the full state.
-- **No session files:** check that the hooks are in settings.json
-  (`grep -c "devmonitor hook" ~/.claude/settings.json` should print 12). Also check that
-  `tasks dir` in `status` exists.
+- **No session files:** check that the hooks are in the project's settings file
+  (`grep -c "devmonitor hook" <dir>/.claude/settings.local.json` should print 12).
+  Also check that `tasks dir` in `status` exists.
+- **Session only shows "no devmonitor hooks":** the session was started in a folder
+  without hooks, or before the install.
 - **Errors:** run `tail ~/.local/state/devmonitor/hook.log`.
 - **Engine not running:** run `systemctl --user status devmonitor` and
   `journalctl --user -u devmonitor -n 50`.
@@ -106,8 +117,9 @@ devmonitor task <owner> --clear
 
 ## Remove
 
-Run `devmonitor uninstall hooks`, `devmonitor uninstall service` and
-`devmonitor uninstall skill`, or `devmonitor uninstall all` for all three.
+Remove the hooks with `devmonitor uninstall hooks --project <dir>`, or with
+`--all-projects` for every repo. Run `devmonitor uninstall service` for the engine
+and `devmonitor uninstall skill` for the skill link.
 Removing the hooks leaves every other hook in place.
 
 ## Changing devmonitor

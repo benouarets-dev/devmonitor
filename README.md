@@ -16,8 +16,9 @@ devmonitor run (every 2 s) ── quiet notes, expiry, cleanup ──▶ data/ta
 ## Quick start
 
 ```bash
-bin/devmonitor install hooks --dry-run      # preview
-bin/devmonitor install hooks                # ~/.claude/settings.json, keeps foreign hooks, writes a backup
+bin/devmonitor install hooks --all-projects --dry-run   # preview
+bin/devmonitor install hooks --all-projects             # <repo>/.claude/settings.local.json for every repo in ~/Projects
+bin/devmonitor install hooks --project ~/Projects/opngw # or single folders (repeatable)
 bin/devmonitor install service --enable     # engine as systemd user service
 bin/devmonitor install skill                # ~/.claude/skills/devmonitor -> skills/devmonitor
 bin/devmonitor status
@@ -31,7 +32,7 @@ bin/devmonitor status
 | `run [--once] [--interval S]` | Runs the engine loop |
 | `status [--json]` | Shows the engine heartbeat and all sessions |
 | `task <owner> <title> <state> [note]` | Writes a manual task report (same format as the dashboard's `pnpm task`) |
-| `install` / `uninstall hooks\|skill\|service\|all` | Wires devmonitor into Claude Code, or removes it |
+| `install` / `uninstall hooks\|skill\|service\|all` | Wires devmonitor into Claude Code, or removes it. Hooks need a target: `--project DIR`, `--all-projects [ROOT]`, `--global` or `--settings FILE` |
 
 ## Mapping
 

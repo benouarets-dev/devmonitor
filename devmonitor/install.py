@@ -70,6 +70,33 @@ def strip_hooks(settings: dict) -> dict:
     return settings
 
 
+def project_settings(project: Path) -> Path:
+    """Per-project, never committed: <project>/.claude/settings.local.json."""
+    return project / ".claude" / "settings.local.json"
+
+
+def git_projects(root: Path) -> list[Path]:
+    return sorted(p for p in root.iterdir() if p.is_dir() and (p / ".git").exists())
+
+
+def ensure_ignored(project: Path) -> str | None:
+    """Adds settings.local.json to .git/info/exclude unless git already ignores it."""
+    rel = ".claude/settings.local.json"
+    if not (project / ".git").exists():
+        return None
+    ignored = subprocess.run(["git", "-C", str(project), "check-ignore", "-q", rel]).returncode == 0
+    if ignored:
+        return None
+    git_dir = subprocess.run(
+        ["git", "-C", str(project), "rev-parse", "--git-dir"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    exclude = (project / git_dir / "info" / "exclude") if not Path(git_dir).is_absolute() else Path(git_dir) / "info" / "exclude"
+    exclude.parent.mkdir(parents=True, exist_ok=True)
+    with open(exclude, "a") as fh:
+        fh.write(f"\n{rel}\n")
+    return f"added {rel} to {exclude}"
+
+
 def _load_settings(path: Path) -> dict:
     if not path.exists():
         return {}
@@ -79,18 +106,21 @@ def _load_settings(path: Path) -> dict:
     return data
 
 
-def _save_settings(path: Path, data: dict) -> None:
+def _save_settings(path: Path, data: dict) -> str:
+    backup = ""
     if path.exists():
         shutil.copy2(path, path.with_name(path.name + ".devmonitor-bak"))
+        backup = f" (backup: {path.name}.devmonitor-bak)"
     store.write_json(path, data)
+    return backup
 
 
 def install_hooks(path: Path, command: str, dry_run: bool = False) -> str:
     data = merge_hooks(_load_settings(path), command)
     if dry_run:
         return json.dumps(data.get("hooks", {}), indent=2)
-    _save_settings(path, data)
-    return f"devmonitor hooks for {len(HOOK_EVENTS)} events written to {path} (backup: {path.name}.devmonitor-bak)"
+    backup = _save_settings(path, data)
+    return f"devmonitor hooks for {len(HOOK_EVENTS)} events written to {path}{backup}"
 
 
 def uninstall_hooks(path: Path, dry_run: bool = False) -> str:

@@ -202,6 +202,27 @@ class InstallTests(TempCase):
         self.assertTrue((Path(self.tmp.name) / "settings.json.devmonitor-bak").exists())
 
 
+class ProjectInstallTests(TempCase):
+    def test_project_hooks_and_exclude(self):
+        proj = Path(self.tmp.name) / "proj"
+        subprocess.run(["git", "init", "-q", str(proj)], check=True)
+        env = {**os.environ, "DEVMONITOR_CONFIG": "/nonexistent", "GIT_CONFIG_GLOBAL": "/dev/null"}
+        subprocess.run([str(REPO / "bin" / "devmonitor"), "install", "hooks", "--project", str(proj)],
+                       env=env, check=True, capture_output=True)
+        data = json.loads((proj / ".claude" / "settings.local.json").read_text())
+        self.assertEqual(set(data["hooks"]), set(install.HOOK_EVENTS))
+        ignored = subprocess.run(["git", "-C", str(proj), "check-ignore", "-q", ".claude/settings.local.json"], env=env)
+        self.assertEqual(ignored.returncode, 0)
+        subprocess.run([str(REPO / "bin" / "devmonitor"), "uninstall", "hooks", "--project", str(proj)],
+                       env=env, check=True, capture_output=True)
+        self.assertEqual(json.loads((proj / ".claude" / "settings.local.json").read_text()), {})
+
+    def test_requires_a_target(self):
+        r = subprocess.run([str(REPO / "bin" / "devmonitor"), "install", "hooks"], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("--project", r.stderr)
+
+
 class CliTests(TempCase):
     def _run(self, *args, stdin=""):
         env = {**os.environ, "DEVMONITOR_TASKS_DIR": str(self.cfg.tasks_dir),

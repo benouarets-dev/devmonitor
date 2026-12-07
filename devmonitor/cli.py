@@ -128,10 +128,28 @@ def cmd_task(cfg, args) -> int:
     return 0
 
 
-def _settings_path(args) -> Path:
-    from devmonitor.install import default_settings
+def _settings_targets(args) -> list[tuple[Path, Path | None]]:
+    """(settings file, project dir or None) for --settings / --project / --all-projects."""
+    from devmonitor import install
 
-    return Path(args.settings).expanduser() if args.settings else default_settings()
+    if args.settings:
+        return [(Path(args.settings).expanduser(), None)]
+    projects = [Path(p).expanduser().resolve() for p in args.project or []]
+    if args.all_projects:
+        projects += install.git_projects(Path(args.all_projects).expanduser())
+    if args.global_:
+        return [(install.default_settings(), None)]
+    if not projects:
+        raise SystemExit(
+            "name the projects: --project <dir> (repeatable) or --all-projects [root];"
+            " --global for ~/.claude/settings.json"
+        )
+    seen, out = set(), []
+    for p in projects:
+        if p not in seen:
+            seen.add(p)
+            out.append((install.project_settings(p), p))
+    return out
 
 
 def cmd_install(cfg, args) -> int:
@@ -139,7 +157,10 @@ def cmd_install(cfg, args) -> int:
 
     what = args.what
     if what in ("hooks", "all"):
-        print(install.install_hooks(_settings_path(args), install.hook_command(), dry_run=args.dry_run))
+        for settings, project in _settings_targets(args):
+            print(install.install_hooks(settings, install.hook_command(), dry_run=args.dry_run))
+            if project and not args.dry_run and (note := install.ensure_ignored(project)):
+                print("  " + note)
     if what in ("skill", "all") and not args.dry_run:
         print(install.install_skill())
     if what in ("service", "all") and not args.dry_run:
@@ -152,7 +173,9 @@ def cmd_uninstall(cfg, args) -> int:
 
     what = args.what
     if what in ("hooks", "all"):
-        print(install.uninstall_hooks(_settings_path(args), dry_run=args.dry_run))
+        for settings, _ in _settings_targets(args):
+            if settings.exists():
+                print(install.uninstall_hooks(settings, dry_run=args.dry_run))
     if what in ("skill", "all") and not args.dry_run:
         print(install.uninstall_skill())
     if what in ("service", "all") and not args.dry_run:
@@ -185,7 +208,13 @@ def build_parser() -> argparse.ArgumentParser:
     for name, fn_help in (("install", "install into Claude Code"), ("uninstall", "remove from Claude Code")):
         i = sub.add_parser(name, help=fn_help)
         i.add_argument("what", choices=("hooks", "skill", "service", "all"))
-        i.add_argument("--settings", help="settings.json to edit (default ~/.claude/settings.json)")
+        i.add_argument("--project", action="append", metavar="DIR",
+                       help="hooks into DIR/.claude/settings.local.json (repeatable)")
+        i.add_argument("--all-projects", nargs="?", const=str(Path.home() / "Projects"), metavar="ROOT",
+                       help="every git repo directly under ROOT (default ~/Projects)")
+        i.add_argument("--global", dest="global_", action="store_true",
+                       help="hooks into ~/.claude/settings.json (all sessions)")
+        i.add_argument("--settings", help="explicit settings file to edit")
         i.add_argument("--dry-run", action="store_true", help="print the resulting hooks, change nothing")
         if name == "install":
             i.add_argument("--enable", action="store_true", help="service: enable and start it now")
