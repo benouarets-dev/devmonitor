@@ -527,6 +527,31 @@ class SubagentTests(unittest.TestCase):
         self.assertEqual(list(s["agents"]), ["a1"])
 
 
+class MacOSTests(TempCase):
+    def test_engine_app_bundle(self):
+        import plistlib
+
+        from devmonitor import macos
+
+        app = Path(self.tmp.name) / macos.APP_NAME
+        exe = macos.build_app(app, compile=False)
+        info = plistlib.loads((app / "Contents" / "Info.plist").read_bytes())
+        self.assertEqual(info["CFBundleIdentifier"], "dev.devmonitor.engine")
+        self.assertEqual(info["CFBundleExecutable"], exe.name)
+        self.assertTrue(info["NSLocalNetworkUsageDescription"])
+        self.assertTrue(info["LSUIElement"])
+        self.assertTrue(macos.blocked_by_local_network("URLError: [Errno 65] No route to host"))
+        self.assertFalse(macos.blocked_by_local_network("HTTP 401"))
+
+    def test_launchd_plist_is_valid(self):
+        import plistlib
+
+        plist = install.LAUNCHD.format(label="l", args="<string>/a</string><string>run</string>",
+                                       path="/usr/bin", log="/tmp/x.log")
+        data = plistlib.loads(plist.encode())
+        self.assertEqual(data["ProgramArguments"], ["/a", "run"])
+
+
 class RemoteTests(TempCase):
     def _file(self, owner="opngw-ceo", **extra):
         return {"owner": owner, "generator": "devmonitor", "tasks": [{"title": "x", "state": "running"}], **extra}

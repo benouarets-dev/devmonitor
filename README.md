@@ -288,6 +288,16 @@ engine needs a restart after config changes: `systemctl --user restart devmonito
 - **The engine is down.** Check `systemctl --user status devmonitor` and
   `journalctl --user -u devmonitor -n 50`.
 
+- **macOS: push fails with "No route to host" (Errno 65) under launchd, but works from
+  the Terminal.** Local Network privacy blocks background processes that are no app. The
+  launchd service therefore runs the engine through `DevmonitorEngine.app`
+  (`~/Library/Application Support/devmonitor/`, built from `macos/launcher.c`, ad-hoc
+  signed, with `NSLocalNetworkUsageDescription`). Allow "devmonitor" when macOS asks, or
+  in System Settings > Privacy & Security > Local Network, then run
+  `devmonitor install service --enable` again. The install reports a blocked push, and a
+  blocked engine retries every 5 min instead of every 10 s. Needs the command line tools
+  (`xcode-select --install`) for the launcher.
+
 ## Uninstall
 
 ```bash

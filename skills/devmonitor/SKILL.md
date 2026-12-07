@@ -214,6 +214,12 @@ Works like cross-session messages on one host, but across machines:
 
 ## Check and troubleshoot
 
+- **macOS, push "No route to host" (Errno 65) only under launchd:** Local Network
+  privacy. `devmonitor install service --enable` builds `DevmonitorEngine.app` (signed
+  launcher with NSLocalNetworkUsageDescription) and runs the engine through it; allow
+  "devmonitor" in System Settings > Privacy & Security > Local Network and run the install
+  again. It reports whether the first push got through.
+
 - Run `devmonitor status`. It shows the engine pid and its last tick. It lists every
   session with hooks (phase, idle minutes, current activity) and every live session
   without hooks (with the folder it was started in). Add `--json` for the full state.

@@ -359,7 +359,8 @@ LAUNCHD = """<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0">
 <dict>
   <key>Label</key><string>{label}</string>
-  <key>ProgramArguments</key><array><string>{exe}</string><string>run</string></array>
+  <key>ProgramArguments</key><array>{args}</array>
+  <key>AssociatedBundleIdentifiers</key><string>dev.devmonitor.engine</string>
   <key>EnvironmentVariables</key><dict><key>PATH</key><string>{path}</string></dict>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
@@ -392,16 +393,31 @@ def install_service(enable: bool = False) -> str:
     if is_macos():
         from devmonitor import config
 
-        log = config.load().state_dir / "engine.log"
+        from devmonitor import macos
+
+        cfg = config.load()
+        log = cfg.state_dir / "engine.log"
         log.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(LAUNCHD.format(label=LAUNCHD_LABEL, exe=escape(str(WRAPPER)),
+        lines = []
+        try:
+            launcher = macos.build_app()
+            argv = [str(launcher), str(WRAPPER), "run"]
+            lines.append(f"engine app: {macos.app_dir()} (Local Network: \"devmonitor\")")
+        except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+            argv = [str(WRAPPER), "run"]
+            lines.append(f"warning: no engine app ({exc}); pushes to other machines may be blocked "
+                         "by Local Network privacy")
+        args = "".join(f"<string>{escape(a)}</string>" for a in argv)
+        path.write_text(LAUNCHD.format(label=LAUNCHD_LABEL, args=args,
                                        path=escape(os.environ.get("PATH", "/usr/bin:/bin")), log=escape(str(log))))
-        lines = [f"launch agent written: {path}"]
+        lines.insert(0, f"launch agent written: {path}")
         if enable:
             subprocess.run(["launchctl", "bootout", f"{_launchd_domain()}/{LAUNCHD_LABEL}"], check=False,
                            capture_output=True)
             subprocess.run(["launchctl", "bootstrap", _launchd_domain(), str(path)], check=True)
             lines.append(f"loaded: launchctl print {_launchd_domain()}/{LAUNCHD_LABEL} · log {log}")
+            if cfg.push_url:
+                lines.append(_check_push(cfg))
         else:
             lines.append(f"start with: launchctl bootstrap {_launchd_domain()} {path}")
         return "\n".join(lines)
@@ -414,6 +430,28 @@ def install_service(enable: bool = False) -> str:
     else:
         lines.append("start with: systemctl --user daemon-reload && systemctl --user enable --now devmonitor")
     return "\n".join(lines)
+
+
+def _check_push(cfg, wait: float = 20.0) -> str:
+    """After starting the launchd engine: did its first push get through?"""
+    import time
+
+    from devmonitor import macos
+    from devmonitor.engine import heartbeat_path
+
+    deadline = time.monotonic() + wait
+    while time.monotonic() < deadline:
+        time.sleep(2)
+        beat = store.read_json(heartbeat_path(cfg)) or {}
+        if "push_error" not in beat:
+            continue
+        err = beat.get("push_error")
+        if not err:
+            return f"push to {cfg.push_url}: ok"
+        if macos.blocked_by_local_network(err):
+            return "PUSH BLOCKED: " + macos.LOCAL_NETWORK_HINT
+        return f"push to {cfg.push_url} failed: {err}"
+    return "push not confirmed yet: check `devmonitor status` and the engine log"
 
 
 def restart_hint() -> str:

@@ -47,6 +47,7 @@ MAX_FILES = 200
 MAX_HOST = 64
 PUSH_EVERY = 60.0
 RETRY_AFTER = 10.0
+BLOCKED_RETRY = 300.0
 
 
 # ---------------------------------------------------------------- token
@@ -328,6 +329,7 @@ class Pusher:
         self.next_push = 0.0
         self.last_error: str | None = None
         self.last_ok: float | None = None
+        self.blocked = False  # macOS Local Network privacy: back off, do not hammer
 
     def body(self) -> bytes:
         return json.dumps({"host": self.cfg.host, "files": snapshot(self.cfg)},
@@ -345,7 +347,8 @@ class Pusher:
             self.last_digest = digest
             self.next_push = now + PUSH_EVERY
         else:
-            self.next_push = now + RETRY_AFTER
+            self.next_push = now + (BLOCKED_RETRY if self.blocked else RETRY_AFTER)
+        self.blocked = False
         return ok
 
     def push(self, body: bytes) -> bool:
@@ -368,6 +371,14 @@ class Pusher:
             return False
         except (urllib.error.URLError, OSError) as exc:
             self.last_error = type(exc).__name__ + ": " + str(getattr(exc, "reason", exc))[:120]
+            import sys
+
+            if sys.platform == "darwin":
+                from devmonitor import macos
+
+                if macos.blocked_by_local_network(self.last_error):
+                    self.last_error += " · " + macos.LOCAL_NETWORK_HINT
+                    self.blocked = True
             return False
         self.last_error = None
         self.last_ok = time.time()
