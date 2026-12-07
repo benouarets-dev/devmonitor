@@ -1,3 +1,8 @@
 #!/usr/bin/env bash
-# Old adapter entry point: forwards to the devmonitor binary.
-exec "$(dirname "$(readlink -f "$0")")/devmonitor" adapter "$@"
+"exec" "${0%-*}" "adapter" "$@"
+# Old hook entry point, valid as bash and as Python: Python-era settings call it as
+# 'python3 -S <repo>/bin/devmonitor-adapter …'. Both forward to the devmonitor binary;
+# 'devmonitor update' / sync rewrite the settings to call the binary directly.
+import os, sys
+launcher = os.path.join(os.path.dirname(os.path.realpath(sys.argv[0])), "devmonitor")
+os.execv(launcher, [launcher, "adapter"] + sys.argv[1:])

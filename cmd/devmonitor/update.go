@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -12,6 +14,7 @@ import (
 	"github.com/benouarets-dev/devmonitor/internal/engine"
 	"github.com/benouarets-dev/devmonitor/internal/install"
 	"github.com/benouarets-dev/devmonitor/internal/pyval"
+	"github.com/benouarets-dev/devmonitor/internal/registry"
 	"github.com/benouarets-dev/devmonitor/internal/store"
 )
 
@@ -108,7 +111,7 @@ func updatePost(cfg *config.Config, old string) int {
 	if len(cfg.ProjectRoots) > 0 {
 		cmdSync(cfg, nil)
 	} else {
-		fmt.Println("hooks: no project_roots, sync skipped")
+		repointKnownHooks(cfg)
 	}
 	darwin := install.IsMacOS()
 	if _, err := os.Stat(install.ServicePath(home(), darwin)); err != nil {
@@ -156,4 +159,74 @@ func relinkPath(bin string) {
 	if os.Symlink(bin, tmp) == nil && os.Rename(tmp, link) == nil {
 		fmt.Printf("path: %s -> %s\n", link, bin)
 	}
+}
+
+// repointKnownHooks rewrites devmonitor's entries in the settings files it can find without
+// project_roots: the projects of known sessions (state and Claude's registry), walking up to
+// the home folder. Only files whose hooks already call devmonitor are touched, so an update
+// never adds hooks anywhere new; the global ~/.claude/settings.json is left alone (old
+// entries there keep working through the bin/devmonitor-* forwarders).
+func repointKnownHooks(cfg *config.Config) {
+	dirs := map[string]bool{}
+	for _, s := range store.ListSessions(cfg.SessionsDir()) {
+		for _, k := range []string{"project_dir", "cwd"} {
+			if d := pyval.Str(s[k]); d != "" {
+				dirs[d] = true
+			}
+		}
+	}
+	for _, e := range registry.Load(cfg.ClaudeSessionsDir) {
+		if d := pyval.Str(e["cwd"]); d != "" {
+			dirs[d] = true
+		}
+	}
+	h := home()
+	files := map[string]bool{}
+	for d := range dirs {
+		for d != h && d != "/" && d != "." && strings.HasPrefix(d, h) {
+			files[install.ProjectSettings(d)] = true
+			d = filepath.Dir(d)
+		}
+	}
+	c := install.NewCommands(cfg.Binary)
+	n := 0
+	for f := range files {
+		if !hasOurHooks(f) {
+			continue
+		}
+		if _, err := install.InstallHooks(f, c, install.BackupDir(cfg.StateDir), false); err != nil {
+			fmt.Fprintf(os.Stderr, "hooks: %s: %v\n", f, err)
+			continue
+		}
+		n++
+	}
+	fmt.Printf("hooks: no project_roots; re-pointed devmonitor hooks in %d known settings file(s)\n", n)
+}
+
+// hasOurHooks reports whether a settings file has a hook command that is devmonitor's.
+func hasOurHooks(path string) bool {
+	data, err := os.ReadFile(path)
+	if err != nil || !bytes.Contains(data, []byte("devmonitor")) {
+		return false
+	}
+	var doc struct {
+		Hooks map[string][]struct {
+			Hooks []struct {
+				Command string `json:"command"`
+			} `json:"hooks"`
+		} `json:"hooks"`
+	}
+	if json.Unmarshal(data, &doc) != nil {
+		return false
+	}
+	for _, groups := range doc.Hooks {
+		for _, g := range groups {
+			for _, h := range g.Hooks {
+				if install.IsOurs(h.Command) {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
