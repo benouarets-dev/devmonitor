@@ -18,14 +18,14 @@
 #   --no-hooks             do not install the per-project hooks
 #   --no-service           do not install the engine service
 #   --no-agents            do not install adapters for other coding agents
-#   --python PATH          Python 3.11+ to use (found automatically otherwise)
+#   --go PATH              Go toolchain to build with (found automatically otherwise)
 set -euo pipefail
 
 # Everything runs inside main, so `curl … | bash` has read the whole script before any
 # command could consume stdin.
 main() {
 REPO_URL="${DEVMONITOR_REPO:-https://github.com/benouarets-dev/devmonitor.git}"
-HUB="" TOKEN="${DEVMONITOR_TOKEN:-}" NAME="" DIR="" RECEIVE="" PY=""
+HUB="" TOKEN="${DEVMONITOR_TOKEN:-}" NAME="" DIR="" RECEIVE="" GO=""
 PROJECTS=() HOOKS=1 SERVICE=1 AGENTS=1
 
 while [ $# -gt 0 ]; do
@@ -35,7 +35,7 @@ while [ $# -gt 0 ]; do
     --name) NAME="${2:?--name needs a value}"; shift 2 ;;
     --projects) PROJECTS+=("${2:?--projects needs a folder}"); shift 2 ;;
     --dir) DIR="${2:?--dir needs a folder}"; shift 2 ;;
-    --python) PY="${2:?--python needs a path}"; shift 2 ;;
+    --go) GO="${2:?--go needs a path}"; shift 2 ;;
     --receive)
       if [ $# -gt 1 ] && [[ "$2" =~ ^[0-9]+$ ]]; then RECEIVE="$2"; shift 2; else RECEIVE=8791; shift; fi ;;
     --no-hooks) HOOKS=0; shift ;;
@@ -51,25 +51,21 @@ OS="$(uname -s)"
 case "$OS" in Linux|Darwin) ;; *) die "unsupported system: $OS (Linux or macOS)" ;; esac
 command -v git >/dev/null || die "git is missing (macOS: xcode-select --install)"
 
-# ---------------------------------------------------------------- Python 3.11+
-py_ok() { "$1" -c 'import sys, tomllib; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; }
-if [ -n "$PY" ]; then
-  py_ok "$PY" || die "$PY is not Python 3.11+"
-else
-  for c in python3 python3.14 python3.13 python3.12 python3.11 \
-           /opt/homebrew/bin/python3 /usr/local/bin/python3 /home/linuxbrew/.linuxbrew/bin/python3; do
+# ---------------------------------------------------------------- Go
+if [ -z "$GO" ]; then
+  for c in go /usr/local/go/bin/go /opt/homebrew/bin/go /usr/local/bin/go /home/linuxbrew/.linuxbrew/bin/go; do
     p="$(command -v "$c" 2>/dev/null || true)"
-    if [ -n "$p" ] && py_ok "$p"; then PY="$p"; break; fi
+    if [ -n "$p" ]; then GO="$p"; break; fi
   done
 fi
-if [ -z "$PY" ] && [ "$OS" = Darwin ] && command -v brew >/dev/null; then
-  say "installing Python with Homebrew (macOS's own python3 is too old)"
-  brew install python </dev/null >/dev/null
-  PY="$(brew --prefix)/bin/python3"
+if [ -z "$GO" ] && command -v brew >/dev/null; then
+  say "installing Go with Homebrew"
+  brew install go </dev/null >/dev/null
+  GO="$(brew --prefix)/bin/go"
 fi
-[ -n "$PY" ] && py_ok "$PY" || die "Python 3.11+ not found. macOS: brew install python; Linux: your package manager"
-PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")"
-say "Python: $PY ($("$PY" -c 'import platform; print(platform.python_version())'))"
+[ -n "$GO" ] && [ -x "$GO" ] || die "Go not found. macOS: brew install go; Linux: https://go.dev/dl or your package manager"
+export PATH="$(dirname "$GO"):$PATH"
+say "Go: $GO ($("$GO" env GOVERSION))"
 
 # ---------------------------------------------------------------- checkout
 if [ -z "$DIR" ]; then
@@ -83,13 +79,13 @@ else
   mkdir -p "$(dirname "$DIR")"
   git clone -q "$REPO_URL" "$DIR"
 fi
-DM="$DIR/bin/devmonitor"
+DM="$HOME/.local/lib/devmonitor/devmonitor"
+"$DIR/scripts/build.sh" "$DM"
 mkdir -p "$HOME/.local/bin"
 ln -sf "$DM" "$HOME/.local/bin/devmonitor"
-export DEVMONITOR_PYTHON="$PY"
 
 # ---------------------------------------------------------------- config
-CONF_ARGS=(--python "$PY")
+CONF_ARGS=(--binary "$DM")
 [ -n "$NAME" ] && CONF_ARGS+=(--host "$NAME")
 [ ${#PROJECTS[@]} -eq 0 ] && PROJECTS=("$HOME/Projects")
 for p in "${PROJECTS[@]}"; do CONF_ARGS+=(--project-root "$p"); done
@@ -104,7 +100,7 @@ if [ -n "$HUB" ]; then
   fi
   [ -n "$TOKEN" ] || die "empty token"
   say "pushing to $URL"
-  printf '%s\n' "$TOKEN" | "$DM" remote push "$URL" || warn "test push failed: check the address, the token and the firewall of the dashboard machine (port ${URL##*:})"
+  printf '%s\n' "$TOKEN" | "$DM" remote push "$URL" || warn "test link failed: check the address, the token and the firewall of the dashboard machine (port ${URL##*:})"
 elif [ -n "$RECEIVE" ]; then
   say "receiver on port $RECEIVE"
   "$DM" remote receive --port "$RECEIVE"
