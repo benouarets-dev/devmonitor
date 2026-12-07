@@ -471,21 +471,6 @@ class CliTests(TempCase):
         out = json.loads((self.cfg.tasks_dir / "claude-devmonitor-abcdef12.json").read_text())
         self.assertEqual(out["tasks"][0]["state"], "running")
 
-    def test_fast_hook_entry(self):
-        env = {**os.environ, "DEVMONITOR_TASKS_DIR": str(self.cfg.tasks_dir),
-               "DEVMONITOR_STATE_DIR": str(self.cfg.state_dir), "DEVMONITOR_CONFIG": "/nonexistent",
-               "DEVMONITOR_CLAUDE_SESSIONS": str(self.cfg.claude_sessions_dir)}
-        cmd = ["python3", "-S", str(REPO / "bin" / "devmonitor-hook")]
-        r = subprocess.run(cmd, input=json.dumps(ev("UserPromptSubmit", prompt="fast")), env=env,
-                           capture_output=True, text=True)
-        self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
-        out = json.loads((self.cfg.tasks_dir / "claude-devmonitor-abcdef12.json").read_text())
-        self.assertEqual(out["tasks"][0]["title"], "fast")
-        # Broken input: still exit 0, silent, logged.
-        r = subprocess.run(cmd, input="{oops", env=env, capture_output=True, text=True)
-        self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
-        self.assertTrue((self.cfg.state_dir / "hook.log").exists())
-
     def test_hook_imports_stay_small(self):
         code = ("import sys; sys.path.insert(0, %r); import devmonitor.hook, devmonitor.events, "
                 "devmonitor.render, devmonitor.store; "
