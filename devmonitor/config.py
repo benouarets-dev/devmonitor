@@ -33,6 +33,10 @@ class Config:
     keep_agents: float = 60 * 60
     # File name prefix of generated task files; only these are ever deleted.
     prefix: str = "claude-"
+    # Claude Code's live session registry (names, status).
+    claude_sessions_dir: Path = Path.home() / ".claude" / "sessions"
+    # Show live sessions from the registry that have no hook state yet.
+    registry_sessions: bool = True
 
     @property
     def sessions_dir(self) -> Path:
@@ -63,6 +67,10 @@ def load() -> Config:
             cfg.keep_ended = float(data["keep_ended_min"]) * 60
         if "keep_agents_min" in data:
             cfg.keep_agents = float(data["keep_agents_min"]) * 60
+        if "claude_sessions_dir" in data:
+            cfg.claude_sessions_dir = Path(data["claude_sessions_dir"]).expanduser()
+        if "registry_sessions" in data:
+            cfg.registry_sessions = bool(data["registry_sessions"])
         if "prefix" in data:
             cfg.prefix = str(data["prefix"])
 
@@ -70,4 +78,6 @@ def load() -> Config:
         cfg.tasks_dir = Path(v).expanduser()
     if v := os.environ.get("DEVMONITOR_STATE_DIR"):
         cfg.state_dir = Path(v).expanduser()
+    if v := os.environ.get("DEVMONITOR_CLAUDE_SESSIONS"):
+        cfg.claude_sessions_dir = Path(v).expanduser()
     return cfg

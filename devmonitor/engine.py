@@ -12,9 +12,17 @@ import signal
 import time
 from datetime import datetime, timezone
 
-from devmonitor import store
+from devmonitor import registry, store
 from devmonitor.config import Config
-from devmonitor.render import GENERATOR, age_seconds, now_iso, output_name, render_session
+from devmonitor.render import (
+    GENERATOR,
+    age_seconds,
+    now_iso,
+    output_name,
+    registry_session,
+    render_registry_session,
+    render_session,
+)
 
 
 def _expired(cfg: Config, session: dict, now: datetime) -> bool:
@@ -30,8 +38,26 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc).astimezone()
     stats = {"sessions": 0, "written": 0, "removed": 0}
     keep: set[str] = set()
+    live = registry.load(cfg.claude_sessions_dir)
+    known: set[str] = set()
 
     for session in store.list_sessions(cfg):
+        known.add(session["session_id"])
+        entry = live.get(session["session_id"])
+        changes: dict = {}
+        if entry:
+            if not session.get("in_registry"):
+                changes["in_registry"] = True
+            if entry.get("name") and entry["name"] != session.get("name"):
+                changes["name"] = entry["name"]
+        elif session.get("in_registry") and session.get("phase") != "ended":
+            # The process is gone without a SessionEnd event (crash, kill).
+            changes.update(phase="ended", ended=now.isoformat(timespec="seconds"),
+                           end_reason="process exited", activity=None)
+        if changes:
+            with store.edit_session(cfg, session["session_id"]) as s:
+                s.update(changes)
+            session.update(changes)
         name = output_name(cfg, session)
         if _expired(cfg, session, now):
             store.remove_session(cfg, session["session_id"])
@@ -42,6 +68,18 @@ def tick(cfg: Config, now: datetime | None = None) -> dict:
         keep.add(name)
         if store.write_json(cfg.tasks_dir / name, render_session(cfg, session, now), only_if_changed=True):
             stats["written"] += 1
+
+    # Live sessions without hooks: one minimal task each, straight from the registry.
+    if cfg.registry_sessions:
+        for sid, entry in live.items():
+            if sid in known:
+                continue
+            session = registry_session(entry)
+            name = output_name(cfg, session)
+            stats["sessions"] += 1
+            keep.add(name)
+            if store.write_json(cfg.tasks_dir / name, render_registry_session(session), only_if_changed=True):
+                stats["written"] += 1
 
     # Orphans: our own files (prefix + generator marker) without a session.
     if cfg.tasks_dir.is_dir():

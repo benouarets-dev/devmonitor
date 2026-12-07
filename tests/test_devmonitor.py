@@ -30,7 +30,8 @@ class TempCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
-        self.cfg = Config(tasks_dir=root / "tasks.d", state_dir=root / "state")
+        self.cfg = Config(tasks_dir=root / "tasks.d", state_dir=root / "state",
+                          claude_sessions_dir=root / "claude-sessions")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -136,6 +137,52 @@ class EngineTests(TempCase):
         self.assertEqual(sorted(p.name for p in self.cfg.tasks_dir.iterdir()), ["claude-manual.json", "opngw-1e.json"])
 
 
+class RegistryTests(TempCase):
+    def _register(self, sid, name, status="busy", pid=None):
+        self.cfg.claude_sessions_dir.mkdir(parents=True, exist_ok=True)
+        entry = {"pid": pid or os.getpid(), "sessionId": sid, "cwd": str(REPO), "name": name,
+                 "status": status, "updatedAt": int(T0.timestamp() * 1000)}
+        (self.cfg.claude_sessions_dir / f"{sid}.json").write_text(json.dumps(entry))
+
+    def test_names_and_registry_only_sessions(self):
+        self._register("hooked01", "devmonitor")
+        self._register("nohooks1", "opngw-dash", status="idle")
+        with store.edit_session(self.cfg, "hooked01") as s:
+            s.update({"project": "opngw", "phase": "working", "last_event": iso(0)})
+        engine.tick(self.cfg, T0)
+        hooked = json.loads((self.cfg.tasks_dir / "claude-opngw-hooked01.json").read_text())
+        self.assertEqual(hooked["owner"], "devmonitor")
+        self.assertEqual(hooked["session_name"], "devmonitor")
+        self.assertEqual(hooked["tasks"][0]["updated_at"], iso(0))
+        plain = json.loads((self.cfg.tasks_dir / "claude-devmonitor-nohooks1.json").read_text())
+        self.assertEqual(plain["owner"], "opngw-dash")
+        self.assertEqual(plain["source"], "registry")
+        self.assertEqual(plain["tasks"][0]["state"], "done")
+
+    def test_exited_process_ends_session(self):
+        self._register("hooked01", "devmonitor")
+        with store.edit_session(self.cfg, "hooked01") as s:
+            s.update({"project": "opngw", "phase": "working", "last_event": iso(0)})
+        engine.tick(self.cfg, T0)
+        self._register("hooked01", "devmonitor", pid=2**22 + 12345)  # not a live pid
+        engine.tick(self.cfg, T0)
+        out = json.loads((self.cfg.tasks_dir / "claude-opngw-hooked01.json").read_text())
+        self.assertEqual(out["tasks"][0]["state"], "done")
+        self.assertIn("process exited", out["tasks"][0]["note"])
+
+    def test_nested_agent_parent(self):
+        cfg = self.cfg
+        s = {"session_id": "abcdef1234"}
+        apply_event(s, ev("PreToolUse", tool_name="Agent", tool_input={"description": "outer"}), iso(0))
+        apply_event(s, ev("SubagentStart", agent_id="a1", agent_type="general"), iso(0))
+        apply_event(s, ev("PreToolUse", agent_id="a1", tool_name="Agent", tool_input={"description": "inner"}), iso(1))
+        apply_event(s, ev("SubagentStart", agent_id="a2", agent_type="general"), iso(1))
+        agents = {t["agent_id"]: t for t in render_session(cfg, s, T0)["tasks"] if t["kind"] == "agent"}
+        self.assertIsNone(agents["a1"]["parent_agent_id"])
+        self.assertEqual(agents["a2"]["parent_agent_id"], "a1")
+        self.assertEqual(agents["a2"]["title"], "Agent: inner")
+
+
 class InstallTests(TempCase):
     def test_merge_keeps_foreign_hooks(self):
         settings = {"theme": "dark", "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "other"}]}]}}
@@ -158,7 +205,8 @@ class InstallTests(TempCase):
 class CliTests(TempCase):
     def _run(self, *args, stdin=""):
         env = {**os.environ, "DEVMONITOR_TASKS_DIR": str(self.cfg.tasks_dir),
-               "DEVMONITOR_STATE_DIR": str(self.cfg.state_dir), "DEVMONITOR_CONFIG": "/nonexistent"}
+               "DEVMONITOR_STATE_DIR": str(self.cfg.state_dir), "DEVMONITOR_CONFIG": "/nonexistent",
+               "DEVMONITOR_CLAUDE_SESSIONS": str(self.cfg.claude_sessions_dir)}
         return subprocess.run([str(REPO / "bin" / "devmonitor"), *args], input=stdin, env=env,
                               capture_output=True, text=True, check=True)
 

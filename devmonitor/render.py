@@ -50,6 +50,9 @@ def output_path(cfg: Config, session: dict) -> Path:
 
 
 def owner(session: dict) -> str:
+    """The Claude session name when known (what other sessions address), else project · id8."""
+    if session.get("name"):
+        return str(session["name"])
     return f"{session.get('project') or 'session'} · {str(session['session_id'])[:8]}"
 
 
@@ -57,7 +60,7 @@ def session_task(cfg: Config, session: dict, now: datetime) -> dict:
     project = session.get("project") or "session"
     phase = session.get("phase") or "idle"
     title = session.get("prompt") or f"Claude session in {project}"
-    task: dict = {"title": title, "kind": "session", "phase": phase}
+    task: dict = {"title": title, "kind": "session", "phase": phase, "updated_at": session.get("last_event")}
     quiet = age_seconds(session.get("last_event"), now) or 0
 
     if phase == "working":
@@ -95,6 +98,8 @@ def agent_tasks(cfg: Config, session: dict, now: datetime) -> list[dict]:
             "state": "running" if a.get("state") == "running" else "done",
             "kind": "agent",
             "agent_id": agent_id,
+            "parent_agent_id": a.get("parent"),
+            "updated_at": a.get("updated") or a.get("ended") or a.get("started"),
         }
         note = [x for x in (a.get("type"), a.get("activity")) if x]
         if note:
@@ -112,7 +117,7 @@ def todo_tasks(session: dict) -> list[dict]:
     out = []
     for t in items:
         state = t.get("state") or "queued"
-        task = {"title": t.get("title") or "(untitled)", "state": state, "kind": "todo"}
+        task = {"title": t.get("title") or "(untitled)", "state": state, "kind": "todo", "updated_at": t.get("updated")}
         if state == "running" and t.get("label") and t["label"] != t["title"]:
             task["note"] = t["label"]
         if t.get("started"):
@@ -131,6 +136,53 @@ def render_session(cfg: Config, session: dict, now: datetime | None = None) -> d
         "updated": session.get("last_event"),
         "generator": GENERATOR,
         "session_id": session["session_id"],
+        "session_name": session.get("name"),
         "project_dir": session.get("project_dir"),
+        "source": session.get("source_kind", "hooks"),
         "tasks": tasks,
+    }
+
+
+_REGISTRY_STATE = {"busy": "running", "idle": "done", "waiting": "blocked"}
+
+
+def registry_session(entry: dict) -> dict:
+    """Minimal session state for a live session that has sent no hook event yet."""
+    from devmonitor.events import project_root
+
+    cwd = entry.get("cwd") or ""
+    root = project_root(cwd) if cwd else None
+    updated = entry.get("updatedAt") or entry.get("startedAt")
+    last = datetime.fromtimestamp(updated / 1000, timezone.utc).astimezone().isoformat(timespec="seconds") if updated else None
+    return {
+        "session_id": entry["sessionId"],
+        "name": entry.get("name"),
+        "project": root.name if root else None,
+        "project_dir": str(root) if root else None,
+        "cwd": cwd,
+        "last_event": last,
+        "registry_status": entry.get("status"),
+        "source_kind": "registry",
+    }
+
+
+def render_registry_session(session: dict) -> dict:
+    status = session.get("registry_status") or "unknown"
+    task = {
+        "title": f"Claude session {session.get('name') or str(session['session_id'])[:8]}",
+        "state": _REGISTRY_STATE.get(status, "running"),
+        "kind": "session",
+        "phase": status,
+        "note": f"status {status} · no devmonitor hooks in this session",
+        "updated_at": session.get("last_event"),
+    }
+    return {
+        "owner": owner(session),
+        "updated": session.get("last_event"),
+        "generator": GENERATOR,
+        "session_id": session["session_id"],
+        "session_name": session.get("name"),
+        "project_dir": session.get("project_dir"),
+        "source": "registry",
+        "tasks": [task],
     }

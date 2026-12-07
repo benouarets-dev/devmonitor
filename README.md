@@ -43,6 +43,10 @@ bin/devmonitor status
 - **TodoWrite and TaskCreate/TaskUpdate items.** pending → queued, in_progress → running, completed → done.
 - **Expiry.** Ended sessions disappear after 15 min. Sessions without an event for 6 h disappear too.
 - **Cleanup.** devmonitor only deletes `claude-*` files that it generated itself.
+- **Session names.** They come from Claude Code's registry, `~/.claude/sessions/<pid>.json`.
+  Live sessions without hooks still appear, with a single task built from their registry status.
+  A session whose process has gone without a SessionEnd event is shown as ended.
+- **File contract.** The fields are listed in `skills/devmonitor/SKILL.md`.
 
 ## Configuration
 
@@ -56,10 +60,12 @@ stale_after_h = 6
 keep_ended_min = 15
 keep_agents_min = 60
 prefix = "claude-"
+claude_sessions_dir = "~/.claude/sessions"
+registry_sessions = true   # also show live sessions without hooks
 ```
 
 The environment variables `DEVMONITOR_TASKS_DIR`, `DEVMONITOR_STATE_DIR` and
-`DEVMONITOR_CONFIG` override the config file.
+`DEVMONITOR_CONFIG` and `DEVMONITOR_CLAUDE_SESSIONS` override the config file.
 
 ## Development
 

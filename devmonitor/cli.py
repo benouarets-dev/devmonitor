@@ -39,6 +39,9 @@ def cmd_hook(cfg, args) -> int:
         session_id = event.get("session_id")
         if not session_id:
             return 0
+        from devmonitor import registry
+
+        event.setdefault("session_name", registry.name_of(cfg.claude_sessions_dir, session_id))
         now = now_iso()
         with store.edit_session(cfg, session_id) as session:
             apply_event(session, event, now)

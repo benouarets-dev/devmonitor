@@ -19,6 +19,10 @@ It has two parts:
   15 min) and stale ones (6 h without an event) leaving the dashboard, and
   cleanup of orphaned `claude-*` files that carry `"generator": "devmonitor"`.
   It never touches other task files.
+  - It reads Claude Code's live session registry (`~/.claude/sessions/<pid>.json`) and
+    uses the session name from `/rename` as `owner`.
+  - Live sessions without hooks also get a minimal file (`"source": "registry"`).
+  - A session whose process has died without a SessionEnd event is marked ended.
 
 Run everything through the wrapper `~/Projects/devmonitor/bin/devmonitor`. It needs no
 install. `~/.local/bin` may not hold a link to it.
@@ -30,6 +34,22 @@ install. `~/.local/bin` may not hold a link to it.
 | Session (latest prompt as title) | `running` during a turn (note: current tool), `blocked` on a permission prompt or a failed turn, `done` when the turn has finished or the session has ended |
 | `Agent: <description>` per subagent | `running` until SubagentStop, then `done` for 1 h |
 | TodoWrite / TaskCreate / TaskUpdate items | pending → `queued`, in_progress → `running`, completed → `done` |
+
+## File contract (agreed with the dashboard session opngw-dash)
+
+Each file is `data/tasks.d/claude-<project>-<id8>.json` and is written atomically (tmp + rename).
+
+- **File-level fields:** `owner`, `updated`, `generator: "devmonitor"`, `session_id`,
+  `session_name` (null if unknown) and `project_dir`.
+- **`source`:** `hooks` or `registry`.
+- **`owner`:** the session name; when it is unknown, `<project> · <id8>`.
+- **Per-task fields:** `title`, `state`, `note`, `started`, `updated_at` and `kind`
+  (`session` | `agent` | `todo`).
+- **Extra fields by kind:** session tasks carry `phase`; agent tasks carry `agent_id`
+  and `parent_agent_id` (for nested agents).
+- **Order:** the session task always comes first.
+
+Keep these fields stable. The dashboard groups by them.
 
 ## Set it up as a hook
 

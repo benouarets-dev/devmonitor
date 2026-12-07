@@ -119,7 +119,9 @@ def _apply_todos(session: dict, todos: Any, now: str) -> None:
         key = short(t.get("content"), 140)
         old = previous.get(key) or {}
         started = old.get("started") or (now if state == "running" else None)
-        out.append({"title": key, "label": title, "state": state, "started": started})
+        changed = old.get("state") != state or old.get("label") != title
+        updated = now if changed or not old.get("updated") else old["updated"]
+        out.append({"title": key, "label": title, "state": state, "started": started, "updated": updated})
     session["todos"] = out
 
 
@@ -132,6 +134,7 @@ def _apply_task_tool(session: dict, tool: str, inp: dict, response: Any, now: st
             "label": short(inp.get("activeForm"), 140) or None,
             "state": "queued",
             "started": None,
+            "updated": now,
         }
     elif tool == "TaskUpdate":
         tid = str(inp.get("taskId") or inp.get("task_id") or inp.get("id") or "")
@@ -142,6 +145,7 @@ def _apply_task_tool(session: dict, tool: str, inp: dict, response: Any, now: st
             tasks.pop(tid, None)
             return
         task = tasks.setdefault(tid, {"title": f"Task #{tid}", "label": None, "state": "queued", "started": None})
+        task["updated"] = now
         if inp.get("subject"):
             task["title"] = short(inp["subject"], 140)
         if inp.get("activeForm"):
@@ -166,6 +170,8 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
     session.setdefault("phase", "idle")
     session["last_event"] = now
     session["last_hook"] = name
+    if event.get("session_name"):
+        session["name"] = event["session_name"]
 
     agent_id = event.get("agent_id")
     agents: dict = session.setdefault("agents", {})
@@ -188,18 +194,22 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
         description = describe_tool(tool, inp, cwd)
         if agent_id and agent_id in agents:
             agents[agent_id]["activity"] = description
+            agents[agent_id]["updated"] = now
         else:
             session["phase"] = "working"
             session["waiting_reason"] = None
             session["activity"] = description
         if tool in ("Agent", "Task") and (inp.get("description") or inp.get("subagent_type")):
             session.setdefault("pending_agents", []).append(
-                {"description": short(inp.get("description"), 100), "type": inp.get("subagent_type")}
+                {"description": short(inp.get("description"), 100), "type": inp.get("subagent_type"),
+                 "parent": agent_id if agent_id in agents else None}
             )
             session["pending_agents"] = session["pending_agents"][-20:]
     elif name in ("PostToolUse", "PostToolUseFailure"):
         session["tools"] = int(session.get("tools") or 0) + 1
-        if not (agent_id and agent_id in agents):
+        if agent_id and agent_id in agents:
+            agents[agent_id]["updated"] = now
+        else:
             if session.get("phase") == "waiting":
                 session["phase"] = "working"
                 session["waiting_reason"] = None
@@ -236,8 +246,10 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
         agents[agent_id] = {
             "title": (match or {}).get("description") or agent_type or "subagent",
             "type": agent_type,
+            "parent": (match or {}).get("parent"),
             "state": "running",
             "started": now,
+            "updated": now,
             "ended": None,
             "activity": None,
         }
@@ -248,6 +260,7 @@ def apply_event(session: dict, event: dict, now: str) -> dict:
         )
         agent["state"] = "done"
         agent["ended"] = now
+        agent["updated"] = now
         agent["activity"] = None
     elif name == "SessionEnd":
         session["phase"] = "ended"
