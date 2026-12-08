@@ -18,6 +18,9 @@ import (
 //go:embed pi/devmonitor.ts
 var piTemplate string
 
+//go:embed opencode/devmonitor.js
+var opencodeTemplate string
+
 // PiPlaceholder is replaced by the devmonitor binary path in the Pi extension.
 const PiPlaceholder = "__DEVMONITOR__"
 
@@ -104,7 +107,8 @@ func mergeHooksKey(data map[string]any, ourGroups map[string]any) error {
 func Target(agent string) (string, bool) {
 	t, ok := map[string]string{"codex": ".codex/hooks.json", "gemini": ".gemini/settings.json",
 		"droid": ".factory/settings.local.json", "kiro": ".kiro/hooks/devmonitor.json",
-		"antigravity": ".agents/hooks.json", "pi": ".pi/extensions/devmonitor.ts"}[agent]
+		"antigravity": ".agents/hooks.json", "pi": ".pi/extensions/devmonitor.ts",
+		"opencode": ".opencode/plugins/devmonitor.js"}[agent]
 	return t, ok
 }
 
@@ -143,9 +147,13 @@ func ParsePayloadStrict(raw []byte) (any, error) {
 // (empty when the file does not exist). Foreign entries stay.
 func RenderTarget(agent, current, binary string) (string, error) {
 	switch agent {
-	case "pi":
+	case "pi", "opencode":
 		quoted, _ := json.Marshal(binary)
-		return strings.ReplaceAll(piTemplate, PiPlaceholder, strings.Trim(string(quoted), `"`)), nil
+		template := piTemplate
+		if agent == "opencode" {
+			template = opencodeTemplate
+		}
+		return strings.ReplaceAll(template, PiPlaceholder, strings.Trim(string(quoted), `"`)), nil
 	case "kiro":
 		var hooks []any
 		for _, t := range []string{"SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse",
@@ -279,7 +287,7 @@ func Install(project, agent, binary string, dryRun bool) (string, error) {
 	return fmt.Sprintf("%s adapter: %s", agent, path), nil
 }
 
-// Uninstall removes devmonitor's entries (or its whole file for kiro and pi) from a
+// Uninstall removes devmonitor's entries (or its whole file for kiro, pi and opencode) from a
 // project. Returns a note, or "" when there was nothing to remove.
 func Uninstall(project, agent string) (string, error) {
 	rel, ok := Target(agent)
@@ -291,10 +299,14 @@ func Uninstall(project, agent string) (string, error) {
 	if err != nil {
 		return "", nil
 	}
-	if agent != "pi" && !IsOurs(string(b)) {
+	whole := agent == "kiro" || agent == "pi" || agent == "opencode"
+	if (agent == "pi" || agent == "opencode") && !strings.Contains(string(b), "devmonitor adapter for") {
 		return "", nil
 	}
-	if agent == "kiro" || agent == "pi" {
+	if agent != "pi" && agent != "opencode" && !IsOurs(string(b)) {
+		return "", nil
+	}
+	if whole {
 		if err := os.Remove(path); err != nil {
 			return "", err
 		}

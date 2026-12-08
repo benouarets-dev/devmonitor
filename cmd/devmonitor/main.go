@@ -7,7 +7,6 @@ import (
 	"bufio"
 	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -16,6 +15,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/benouarets-dev/devmonitor/internal/adapters"
 	"github.com/benouarets-dev/devmonitor/internal/agents"
 	"github.com/benouarets-dev/devmonitor/internal/config"
 	"github.com/benouarets-dev/devmonitor/internal/engine"
@@ -124,8 +124,9 @@ func cmdEvent(cfg *config.Config, stdin io.Reader, startedMs int64) int {
 		if len(bytes.TrimSpace(line)) == 0 {
 			continue
 		}
-		var v any
-		if err := json.Unmarshal(line, &v); err != nil {
+		// Whole numbers stay int64 (pid, token counts), as in the adapters' payloads.
+		v, err := adapters.ParsePayloadStrict(line)
+		if err != nil {
 			hook.LogError(cfg, err, nil)
 			continue
 		}

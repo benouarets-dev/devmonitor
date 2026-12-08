@@ -184,8 +184,8 @@ Agent, Amp, Qwen Code, Crush, Factory Droid and Kiro next to Claude Code:
   agent as a session with `"source": "process"` (state `running`, phase `unknown`, its
   project from the working directory). Turn it off with `process_agents = false`.
 - **With an adapter** (see [`adapters/README.md`](adapters/README.md)): Codex, Gemini CLI,
-  Factory Droid, Kiro, Antigravity and Pi get per-project hook files (git-excluded),
-  Hermes a config snippet. `devmonitor install agent <agent> --project DIR` installs one;
+  Factory Droid, Kiro, Antigravity and Pi get per-project hook files and OpenCode 2 a
+  plugin (`.opencode/plugins/devmonitor.js`), all git-excluded; Hermes a config snippet. `devmonitor install agent <agent> --project DIR` installs one;
   the engine's hook sync installs them for every agent found on the machine. The agent's
   own hooks call `<binary> adapter <agent>`, which maps them onto neutral events. Those
   sessions get the same runs, tool calls, usage, remote push and messages as Claude

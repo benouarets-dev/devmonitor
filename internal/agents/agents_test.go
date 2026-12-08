@@ -74,3 +74,21 @@ func TestAdapterEventsUseTheSamePipeline(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestTodosOfAdapterAgents(t *testing.T) {
+	_, ev, _, err := ToHookEvent(map[string]any{"agent": "opencode", "session_id": "ses_1", "event": "tool_end",
+		"tool": "todowrite", "tool_use_id": "c1", "todos": []any{
+			map[string]any{"content": "Write tests", "status": "in_progress", "priority": "high", "id": "1"},
+			"junk",
+			map[string]any{"content": "Ship", "status": "pending"},
+		}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	inp := ev["tool_input"].(map[string]any)
+	todos := inp["todos"].([]any)
+	if ev["tool_name"] != "TodoWrite" || len(todos) != 2 ||
+		todos[0].(map[string]any)["content"] != "Write tests" || todos[0].(map[string]any)["priority"] != nil {
+		t.Fatalf("%v", ev)
+	}
+}

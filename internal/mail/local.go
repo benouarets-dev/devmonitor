@@ -125,6 +125,36 @@ func OwnSession(cfg *config.Config) map[string]any {
 	return nil
 }
 
+// OwnAgentAddress is the address name of the adapter-reported agent session this process
+// runs under: the session whose pid is an ancestor; when several sessions share that pid
+// (one OpenCode server runs many), the one that is working, else the most recent. "" if none.
+func OwnAgentAddress(cfg *config.Config) string {
+	byPid := map[int64][]map[string]any{}
+	for _, s := range store.ListSessions(cfg.SessionsDir()) {
+		if pid, ok := s["pid"].(int64); ok && str(s["agent"]) != "" && str(s["phase"]) != "ended" {
+			byPid[pid] = append(byPid[pid], s)
+		}
+	}
+	if len(byPid) == 0 {
+		return ""
+	}
+	pid := os.Getppid()
+	for i := 0; i < 30 && pid > 1; i++ {
+		if list := byPid[int64(pid)]; len(list) > 0 {
+			best := list[0]
+			for _, s := range list[1:] {
+				bw, sw := str(best["phase"]) == "working", str(s["phase"]) == "working"
+				if sw && !bw || sw == bw && str(s["last_event"]) > str(best["last_event"]) {
+					best = s
+				}
+			}
+			return AddressName(str(best["name"]), str(best["agent"]), str(best["session_id"]))
+		}
+		pid = parentPid(pid)
+	}
+	return ""
+}
+
 // parentPid reads /proc/<pid>/stat (Linux), else asks `ps` (macOS); 0 when unknown.
 func parentPid(pid int) int {
 	if raw, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat"); err == nil {

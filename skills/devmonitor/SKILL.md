@@ -181,17 +181,22 @@ only write `remote-<its host>--*` files. `devmonitor remote off` switches both s
 ## Other coding agents
 
 - Running agents without an adapter appear by process scan (`source: process`).
-- Adapters (`adapters/README.md`): `devmonitor install agent <codex|gemini|droid|kiro|antigravity|pi|hermes|all>
+- Adapters (`adapters/README.md`): `devmonitor install agent <codex|gemini|droid|kiro|antigravity|pi|opencode|hermes|all>
   --project DIR | --all-projects`. The engine's sync installs them for every agent found
   on the machine (`agent_adapters` in the config overrides). Codex needs `/hooks` trust,
   Pi a trusted project, Hermes the printed snippet in `~/.hermes/config.yaml`.
-- Messages reach Codex and Factory Droid sessions at their next Stop; other agents read
-  them with `devmonitor msg inbox --session <agent>-<id>`.
+- Messages reach Codex and Factory Droid sessions at their next Stop. The OpenCode plugin
+  hands them to an idle session itself (`session.prompt`, polled every 3 s), so OpenCode
+  sessions are addressable as `opencode-<slug>`. Other agents read them with
+  `devmonitor msg inbox --session <agent>-<id>` (`--dir` prints the inbox folder).
+- `devmonitor msg send` inside an agent session sends as that session: the sender is the
+  adapter session whose pid is an ancestor (for a shared OpenCode server the working one).
 - Adapters send the neutral event format of
   `internal/agents` to `devmonitor event` (JSON or JSON lines on stdin). Keys:
   agent, session_id, event (session_start, prompt, tool_start, tool_end, tool_error,
   waiting, turn_end, session_end, subagent_start, subagent_end), cwd, name, prompt,
-  tool, tool_use_id, description, model, pid, usage.
+  tool, tool_use_id, description, model, pid, usage, todos ([{content, status}] on tool
+  events, shown like TodoWrite).
 - `description` must be a summary the agent wrote itself, never a command, URL, query,
   file content or error text. Adapters never send tool arguments.
 

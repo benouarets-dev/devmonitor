@@ -316,6 +316,9 @@ func agentInstall(a *args, bin string, remove bool) int {
 	if !remove && contains(agents, "codex") {
 		fmt.Println("Codex: trust the new hooks once with /hooks in each project.")
 	}
+	if !remove && contains(agents, "opencode") {
+		fmt.Println("OpenCode: a running server loads .opencode/plugins/ with its next session in the project.")
+	}
 	if !remove && contains(agents, "pi") {
 		fmt.Println("Pi: trust each project once so it loads .pi/extensions/.")
 	}

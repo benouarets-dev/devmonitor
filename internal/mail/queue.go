@@ -212,6 +212,9 @@ func Send(cfg *config.Config, to, text, sender string, wait time.Duration) (stri
 	if sender == "" {
 		own := str(OwnSession(cfg)["name"])
 		if own == "" {
+			own = OwnAgentAddress(cfg)
+		}
+		if own == "" {
 			own = os.Getenv("USER")
 		}
 		if own == "" {

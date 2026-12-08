@@ -158,7 +158,7 @@ func TestProjectInstallIsExcludedAndReversible(t *testing.T) {
 	os.MkdirAll(filepath.Join(proj, ".codex"), 0o755)
 	os.WriteFile(filepath.Join(proj, ".codex", "hooks.json"), []byte(`{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "python3 -S /r/bin/devmonitor-adapter codex"}]}]}}`), 0o644)
 	bin := "/opt/dev monitor/devmonitor"
-	agents := []string{"codex", "gemini", "droid", "kiro", "antigravity", "pi"}
+	agents := []string{"codex", "gemini", "droid", "kiro", "antigravity", "pi", "opencode"}
 	for _, agent := range agents {
 		note, err := Install(proj, agent, bin, false)
 		if err != nil || !strings.Contains(note, agent) {
@@ -191,6 +191,18 @@ func TestProjectInstallIsExcludedAndReversible(t *testing.T) {
 	if !strings.Contains(string(pi), `const DEVMONITOR = "/opt/dev monitor/devmonitor";`) || strings.Contains(string(pi), PiPlaceholder) {
 		t.Fatal("pi template not rendered")
 	}
+	oc, _ := os.ReadFile(filepath.Join(proj, ".opencode", "plugins", "devmonitor.js"))
+	if !strings.Contains(string(oc), `const DEVMONITOR = "/opt/dev monitor/devmonitor";`) || strings.Contains(string(oc), PiPlaceholder) ||
+		!strings.Contains(string(oc), `export default { id: "devmonitor", setup };`) {
+		t.Fatal("opencode plugin not rendered")
+	}
+	// A foreign plugin of the same name is never removed.
+	foreign := filepath.Join(t.TempDir(), "p")
+	os.MkdirAll(filepath.Join(foreign, ".opencode", "plugins"), 0o755)
+	os.WriteFile(filepath.Join(foreign, ".opencode", "plugins", "devmonitor.js"), []byte("export default {}"), 0o644)
+	if note, err := Uninstall(foreign, "opencode"); note != "" || err != nil || !exists(filepath.Join(foreign, ".opencode", "plugins", "devmonitor.js")) {
+		t.Fatalf("foreign plugin touched: %q %v", note, err)
+	}
 	for _, agent := range agents {
 		if _, err := Uninstall(proj, agent); err != nil {
 			t.Fatal(err)
@@ -203,7 +215,7 @@ func TestProjectInstallIsExcludedAndReversible(t *testing.T) {
 	if !reflect.DeepEqual(gem, want) {
 		t.Fatalf("gemini after uninstall %v", gem)
 	}
-	for _, rel := range []string{".codex/hooks.json", ".kiro/hooks/devmonitor.json", ".pi/extensions/devmonitor.ts",
+	for _, rel := range []string{".codex/hooks.json", ".kiro/hooks/devmonitor.json", ".pi/extensions/devmonitor.ts", ".opencode/plugins/devmonitor.js",
 		".agents/hooks.json", ".factory/settings.local.json"} {
 		if exists(filepath.Join(proj, rel)) {
 			t.Fatalf("%s left behind", rel)

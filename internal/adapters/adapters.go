@@ -13,6 +13,7 @@
 //	kiro         .kiro/hooks/devmonitor.json
 //	antigravity  .agents/hooks.json
 //	pi           .pi/extensions/devmonitor.ts     (trust the project once in Pi)
+//	opencode     .opencode/plugins/devmonitor.js  (OpenCode 2 plugin; messages via session.prompt)
 //
 // Hermes has only a global config: HermesSnippet prints what to add.
 package adapters
@@ -86,7 +87,7 @@ var Hermes = EventMap{{"on_session_start", "session_start"}, {"pre_llm_call", "p
 var StopDelivery = map[string]bool{"codex": true, "droid": true}
 
 // Adapters lists every agent with an adapter.
-var Adapters = []string{"codex", "gemini", "droid", "kiro", "antigravity", "pi", "hermes"}
+var Adapters = []string{"codex", "gemini", "droid", "kiro", "antigravity", "pi", "opencode", "hermes"}
 
 // s returns value when it is a non-empty string, else "".
 func s(value any) string {
@@ -467,6 +468,7 @@ func InstalledAgents(home string) []string {
 		{"kiro", []string{".kiro"}},
 		{"antigravity", []string{".gemini/antigravity", ".gemini/antigravity-cli", ".gemini/antigravity-ide"}},
 		{"pi", []string{".pi/agent"}},
+		{"opencode", []string{".config/opencode", ".local/share/opencode"}},
 	}
 	var out []string
 	for _, c := range checks {

@@ -232,3 +232,23 @@ func TestParentPid(t *testing.T) {
 		t.Fatal("parent pid")
 	}
 }
+
+func TestOwnAgentAddress(t *testing.T) {
+	cfg := testConfig(t, "box")
+	if got := OwnAgentAddress(cfg); got != "" {
+		t.Fatal(got)
+	}
+	// Two sessions of one server process (the test's parent stands in for it): the working
+	// one is the sender.
+	parent := int64(os.Getppid())
+	for sid, v := range map[string][2]string{"opencode-ses_aaa": {"opencode-quiet-fox", "idle"},
+		"opencode-ses_bbb": {"opencode-busy-owl", "working"}, "opencode-ses_ccc": {"", "ended"}} {
+		_ = store.EditSession(cfg.SessionsDir(), sid, func(s map[string]any) error {
+			s["agent"], s["name"], s["phase"], s["pid"], s["last_event"] = "opencode", v[0], v[1], parent, "2026-12-08T10:00:00"
+			return nil
+		})
+	}
+	if got := OwnAgentAddress(cfg); got != "opencode-busy-owl" {
+		t.Fatal(got)
+	}
+}

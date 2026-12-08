@@ -182,10 +182,10 @@ func init() {
 }
 
 func cmdMsg(cfg *config.Config, raw []string, _ int64) int {
-	a := parseArgs(raw, []string{"from", "session"}, []string{"peek"}, nil)
+	a := parseArgs(raw, []string{"from", "session"}, []string{"peek", "dir"}, nil)
 	action := a.arg(0)
 	if len(a.errors) > 0 || !contains([]string{"send", "peers", "inbox"}, action) {
-		fmt.Fprintln(os.Stderr, "usage: devmonitor msg send <name>[@host] <text> [--from ADDR] | peers | inbox [--session ID] [--peek]")
+		fmt.Fprintln(os.Stderr, "usage: devmonitor msg send <name>[@host] <text> [--from ADDR] | peers | inbox [--session ID] [--peek | --dir]")
 		return 2
 	}
 	fail := func(err error) int {
@@ -230,6 +230,10 @@ func cmdMsg(cfg *config.Config, raw []string, _ int64) int {
 		}
 		if sid == "" {
 			return fail(fmt.Errorf("not inside a Claude Code session: pass --session <id>"))
+		}
+		if a.bools["dir"] {
+			fmt.Println(mail.InboxDir(cfg, sid))
+			return 0
 		}
 		msgs := mail.ReadInbox(cfg, sid, !a.bools["peek"])
 		if len(msgs) == 0 {

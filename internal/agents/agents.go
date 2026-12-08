@@ -15,6 +15,8 @@
 //	tool         tool name;  tool_use_id  pairs start and end
 //	description  a short summary the agent itself wrote (like Bash's description).
 //	             Never a command, URL, query, file content or error text.
+//	todos        on tool_* events: the agent's task list [{content, status}] with status
+//	             pending | in_progress | completed (shown like Claude Code's TodoWrite)
 //	subagent_id, subagent_type (subagent_*)
 //	usage        cumulative session totals: {model?, input_tokens, output_tokens,
 //	             cache_read_tokens, cache_creation_tokens}
@@ -95,6 +97,10 @@ func ToHookEvent(raw any) (string, map[string]any, map[string]any, error) {
 		} else {
 			event["tool_input"] = map[string]any{}
 		}
+		if todos, ok := r["todos"].([]any); ok {
+			event["tool_name"] = "TodoWrite"
+			event["tool_input"] = map[string]any{"todos": todoItems(todos)}
+		}
 	}
 	if kind == "waiting" {
 		event["tool_name"] = pyval.Cut(pyval.StrOr(r["tool"]), 60)
@@ -161,3 +167,21 @@ func Handle(cfg *config.Config, raw any, startedMs int64) (string, error) {
 
 // UsageSummary is the usage summary of an agent session from its reported totals, or nil.
 func UsageSummary(session map[string]any) map[string]any { return usage.AgentSummary(session) }
+
+// todoItems keeps only the content and status of at most 100 todo items.
+func todoItems(todos []any) []any {
+	out := []any{}
+	for _, x := range todos {
+		t, ok := x.(map[string]any)
+		if !ok {
+			continue
+		}
+		content, _ := t["content"].(string)
+		status, _ := t["status"].(string)
+		out = append(out, map[string]any{"content": pyval.Cut(content, 140), "status": pyval.Cut(status, 20)})
+		if len(out) == 100 {
+			break
+		}
+	}
+	return out
+}
